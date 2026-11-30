@@ -41,14 +41,15 @@ finds more of the real brightness changes of catalogued stars, flags about 4–5
 <tr><td>Same, with both at v18's number of false flags</td><td class="n">116/160 (73%)</td><td class="n best">135/160 (84%)</td></tr>
 <tr><td>Steady stars wrongly flagged</td><td class="n">404/5149 (7.8%)</td><td class="n best">86/5149 (1.7%)</td></tr>
 <tr><td>Fake detections per field (split-visit null test)</td><td class="n">4.87</td><td class="n best">0.36</td></tr>
-<tr><td>Precision / recall / PR-AUC (7,875 rows)</td><td class="n">0.30 / 0.72 / 0.55</td><td class="n best">0.71 / 0.81 / 0.85</td></tr>
+<tr><td>Precision / recall / PR-AUC (per change: one star between two visits)</td><td class="n">0.30 / 0.74 / 0.56</td><td class="n best">0.70 / 0.82 / 0.86</td></tr>
+<tr><td>Steady comparisons wrongly flagged</td><td class="n">6.1% (434 of 7,083)</td><td class="n best">1.2% (87 of 7,083)</td></tr>
 <tr><td>AUC</td><td class="n">0.863</td><td class="n best">0.910</td></tr>
 <tr><td>Later observations, trained on earlier ones only</td><td class="n">467/635</td><td class="n best">543/635 (0.9 points below training on all times)</td></tr>
 <tr><td>Changes in globular-cluster fields</td><td class="n">17/22</td><td class="n">17/22</td></tr>
 <tr><td>Changes on normal (unsaturated) stars</td><td class="n">18/35</td><td class="n">17/35</td></tr>
 </table></div>
-<p>v19 95% intervals (bootstrap over fields): precision 0.64–0.77, recall 0.74–0.87, PR-AUC 0.79–0.90. On real stars
-the top score band (0.9–1.0) is 88% real. ATLAS's "confirmed" rule is wrong on 0.9% of 300 steady check stars.</p>
+<p>v19 95% intervals (bootstrap over fields): precision 0.63–0.76, recall 0.75–0.87, PR-AUC 0.80–0.90. On real stars
+the top score band (0.9–1.0) is 87% real. ATLAS's "confirmed" rule is wrong on 0.9% of 300 steady check stars.</p>
 
 <h2>How v19 was built</h2>
 <ul>

@@ -147,12 +147,17 @@ def classifier_block():
     if not m:
         return None
     keep = ("precision", "recall", "f1", "pr_auc", "ci95", "pr_curve", "calibration",
-            "confusion", "n", "n_real", "n_fields", "by_region")
+            "confusion", "n", "n_real", "n_steady", "n_fields", "by_region", "steady_flag_rate", "unit", "cut")
     block = {k: m[k] for k in keep if k in m}
     block["split"] = card.get("split", "GroupKFold by field + held-out fields")
     block["model_version"] = card.get("version")
     block["measured_utc"] = card.get("generated_utc")      # the model's held-out test, not this eval run
     met = card.get("metrics", {})
+    # the previous model scored on the SAME test (v19 card: heldout_v18_same_test), for the Accuracy page comparison
+    prev = met.get("heldout_v18_same_test")
+    if prev:
+        block["compare"] = {k: prev[k] for k in ("model_version", "precision", "recall", "f1", "pr_auc", "ci95",
+                                                 "steady_flag_rate", "confusion", "cut") if k in prev}
     if met.get("heldout_by_kind"):
         block["heldout_by_kind"] = met["heldout_by_kind"]
         block["caveat"] = met.get("caveat")

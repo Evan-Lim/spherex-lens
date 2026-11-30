@@ -3015,6 +3015,7 @@ dialog.modal::backdrop {
 .tile-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--md-on-surface-muted); }
 .tile-value { font-size: 28px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--md-on-surface); }
 .tile-ci { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-muted); }
+.tile-prev { margin: 2px 0 0; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-muted); }
 .tile-line { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--md-on-surface-variant); overflow-wrap: anywhere; }
 .acc-charts, .acc-tables, .heat-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 16px; align-items: start;

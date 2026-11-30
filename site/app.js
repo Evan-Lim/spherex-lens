@@ -5166,11 +5166,14 @@ function recallHeatmaps(grid) {
   }).join('');
 }
 
-function accuracyTile(label, value, ci, line) {
+function accuracyTile(label, value, ci, line, prev, ciFmt = pct) {
+  // ciFmt: how the interval's ends are written -- the same way as the value (percent, or 0.00 for PR-AUC)
   const ciText = Array.isArray(ci) && ci.length === 2
-    ? `<span class="tile-ci">95% CI ${pct(ci[0])}–${pct(ci[1])}</span>` : '';
+    ? `<span class="tile-ci">95% CI ${ciFmt(ci[0])}–${ciFmt(ci[1])}</span>` : '';
+  // prev: the previous model on the same test, e.g. "v18 on the same test: 30%"
+  const prevText = prev ? `<p class="tile-prev">${prev}</p>` : '';
   return `<div class="acc-tile"><div class="tile-label">${label}</div>` +
-    `<div class="tile-value">${value}</div>${ciText}<p class="tile-line">${line}</p></div>`;
+    `<div class="tile-value">${value}</div>${ciText}${prevText}<p class="tile-line">${line}</p></div>`;
 }
 
 function modelCard(model, url) {
@@ -5213,32 +5216,53 @@ async function openAccuracy(opener) {
   const p = m.pipeline || {};
   const num2 = (v) => (Number.isFinite(v) ? v.toFixed(2) : '—');
 
+  // The previous model scored on the SAME test (metrics.classifier.compare), so the two can be read side by side.
+  const cmp = c.compare || null;
+  const prevName = cmp && cmp.model_version ? (cmp.model_version.match(/v\d+/) || ['previous model'])[0] : null;
+  const prevLine = (v, f) => (cmp && Number.isFinite(cmp[v]) ? `${prevName} on the same test: ${f(cmp[v])}` : '');
+  const nSteady = c.n_steady ?? (c.confusion ? (c.confusion.fp + c.confusion.tn) : null);
+  const int = (v) => (Number.isFinite(v) ? Math.round(v).toLocaleString('en') : '—');
+  // small rates (a few percent) keep one decimal, so 1.2 % is not shown as "1 %"
+  const pct1 = (v) => (Number.isFinite(v) ? `${(100 * v).toFixed(v < 0.1 ? 1 : 0)}%` : '—');
   const tiles = [
     accuracyTile('Precision', pct(c.precision), ci.precision,
-      Number.isFinite(c.precision) ? `Of everything we flag as real, ${pct(c.precision)} is real.` : 'Not measured yet.'),
+      Number.isFinite(c.precision)
+        ? `Of everything the model flags as a real change, ${pct(c.precision)} is real.` +
+          (Number.isFinite(c.n_real) && Number.isFinite(nSteady)
+            ? ` Real changes are rare: in ${int(c.n_real + nSteady)} comparisons of a star between two visits, ` +
+              `${int(c.n_real)} were real changes, so even a few wrong flags among the steady ones lower this number.`
+            : '')
+        : 'Not measured yet.', prevLine('precision', pct)),
     accuracyTile('Recall', pct(c.recall), ci.recall,
       Number.isFinite(c.recall)
-        ? `Of ${c.n_real ?? 'the'} real brightness changes of catalogued stars, we catch ${pct(c.recall)}.` +
+        ? `Of ${c.n_real ?? 'the'} real brightness changes of catalogued stars, the model catches ${pct(c.recall)}.` +
           (c.by_region && c.by_region.LMC && c.by_region.elsewhere
             ? ` Most of these stars are in the Large Magellanic Cloud, where we catch ${c.by_region.LMC.stars_caught} of ` +
               `${c.by_region.LMC.stars} stars; elsewhere in the sky only ${c.by_region.elsewhere.stars_caught} of ` +
               `${c.by_region.elsewhere.stars}.`
             : '')
-        : 'Not measured yet.'),
-    accuracyTile('F1', num2(c.f1), ci.f1, 'One number that balances the two (1.00 is perfect).'),
-    accuracyTile('PR-AUC', num2(c.pr_auc), ci.pr_auc, 'How well the ML score puts real ones ahead of bogus ones (1.00 is perfect).'),
+        : 'Not measured yet.', prevLine('recall', pct)),
+    accuracyTile('Steady stars flagged', pct1(c.steady_flag_rate), ci.steady_flag_rate,
+      Number.isFinite(c.steady_flag_rate)
+        ? `Of ${int(nSteady)} comparisons where the star did not change, the model wrongly flags ${pct1(c.steady_flag_rate)} ` +
+          (c.confusion ? `(${int(c.confusion.fp)}) ` : '') + '— lower is better.'
+        : 'Not measured yet.', prevLine('steady_flag_rate', pct1), pct1),
+    accuracyTile('PR-AUC', num2(c.pr_auc), ci.pr_auc, 'How well the ML score puts real ones ahead of bogus ones (1.00 is perfect).',
+      prevLine('pr_auc', num2), num2),
   ].join('');
   const facts = [];
   if (Number.isFinite(nt.candidate_false_alarms_per_field)) {
-    // The candidate-level number is what reaches the site; the raw count is every detection before
-    // the automatic checks (mostly leftovers around bright stars), so it is given as context only.
-    facts.push(accuracyTile('False alarms', num2(nt.candidate_false_alarms_per_field), null,
+    // Headline: what is left after the model's check when it is measured; the pipeline-level count before the check and
+    // the raw count (mostly leftovers around bright stars) are context.
+    const after = nt.candidate_false_alarms_per_field_after_model;
+    const headline = Number.isFinite(after) ? after : nt.candidate_false_alarms_per_field;
+    facts.push(accuracyTile(Number.isFinite(after) ? 'False alarms after the ML check' : 'False alarms', num2(headline), null,
       `Fake candidates per field: on ${nt.n_fields ?? 'several'} patches we compared two halves of the same visit` +
       (nt.mode === 'website' ? ', each stacked across all detectors as the site does,' : '') +
-      ` so nothing could really change, and ${num2(nt.candidate_false_alarms_per_field)} fakes per field still came out as ` +
+      ` so nothing could really change. Before the ML check ${num2(nt.candidate_false_alarms_per_field)} fakes per field came out as ` +
       'new candidates or "steady star changed".' +
-      (Number.isFinite(nt.candidate_false_alarms_per_field_after_model)
-        ? ` The ML model agrees with only ${num2(nt.candidate_false_alarms_per_field_after_model)} of them per field, which is what would remain if its check were used to filter (it is shown next to each candidate for now).`
+      (Number.isFinite(after)
+        ? ` The ML model agrees with ${num2(after)} of them per field, which is what remains if its check is used to filter (it is shown next to each candidate for now).`
         : '') +
       (Number.isFinite(nt.false_alarms_per_field)
         ? ` In total there were ${num2(nt.false_alarms_per_field)} fake detections per field; the automatic checks label the rest` +

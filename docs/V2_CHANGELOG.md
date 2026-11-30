@@ -31,8 +31,8 @@ report `docs/ml-report-v19.html`).
 
 On 245 locked fields never used for training: catalogued changes found 76 %
 (v18 73 %), steady stars flagged 1.7 % (v18 7.8 %), fake detections per field
-0.36 (v18 4.87), precision / recall / PR-AUC 0.71 / 0.81 / 0.85
-(v18 0.30 / 0.72 / 0.55). Training data and code: `spherex-ml/v19/train21`
+0.36 (v18 4.87), precision / recall / PR-AUC per change 0.70 / 0.82 / 0.86
+(v18 0.30 / 0.74 / 0.56). Training data and code: `spherex-ml/v19/train21`
 (1,296 SPHEREx fields, real data only, ATLAS-checked labels).
 
 ---

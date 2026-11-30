@@ -101,7 +101,8 @@ trained on (`ml/MODEL_CARD.md`):
 | Catalogued changes found | 73 % | **76 %** (84 % at v18's false-flag level) |
 | Steady stars wrongly flagged | 7.8 % | **1.7 %** |
 | Fake detections per field (split-visit null test) | 4.87 | **0.36** |
-| Precision / recall / PR-AUC | 0.30 / 0.72 / 0.55 | **0.71 / 0.81 / 0.85** |
+| Precision / recall / PR-AUC (per change: one star between two visits) | 0.30 / 0.74 / 0.56 | **0.70 / 0.82 / 0.86** |
+| Steady comparisons wrongly flagged | 6.1 % | **1.2 %** |
 
 What changed since 0.2 %: the significance map is scaled by a
 robust spread so one bright star cannot shrink every other detection; a

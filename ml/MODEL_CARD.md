@@ -29,10 +29,11 @@ Locked test: 245 fields (20% of every kind), chosen before any training and neve
 | steady stars flagged | 404/5149 (7.8%) | **86/5149 (1.7%)** |
 | fake detections per field (split-visit null test) | 4.87 | **0.36** |
 | AUC | 0.863 | **0.910** |
-| precision / recall / PR-AUC (7,875 rows) | 0.30 / 0.72 / 0.55 | **0.71 / 0.81 / 0.85** |
+| precision / recall / PR-AUC (per change: one star between two visits; 250 real, 7,083 steady) | 0.30 / 0.74 / 0.56 | **0.70 / 0.82 / 0.86** |
+| steady comparisons wrongly flagged | 6.1% (434) | **1.2% (87)** |
 | later data, trained on earlier data only (time split) | 467/635 | **543/635** (0.9 points below training on all times) |
 
-v19 95% intervals (bootstrap over fields): precision 0.64-0.77, recall 0.74-0.87, PR-AUC 0.79-0.90. On real stars the top score band (0.9-1.0) is 88% real.
+v19 95% intervals (bootstrap over fields): precision 0.63-0.76, recall 0.75-0.87, PR-AUC 0.80-0.90, steady flagged 1.0-1.5%. On real stars the top score band (0.9-1.0) is 87% real.
 
 ## Limitations
 - Tested on archived SPHEREx data only, not yet on live data or by independent reviewers.
