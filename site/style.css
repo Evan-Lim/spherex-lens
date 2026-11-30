@@ -19,7 +19,7 @@
   /* M3 Ink & Borders */
   --md-on-surface: #e6ecf5;
   --md-on-surface-variant: #9aa7bd;
-  --md-on-surface-muted: #707e96;
+  --md-on-surface-muted: #8a98b0;   /* 5.9:1 on dark cards (was #707e96, 4.2:1) */
   --md-outline: rgba(176, 196, 226, 0.24);
   --md-outline-variant: rgba(176, 196, 226, 0.12);
 
@@ -102,7 +102,7 @@
   /* M3 Ink & Borders */
   --md-on-surface: #141b26;
   --md-on-surface-variant: #46536a;
-  --md-on-surface-muted: #66748c;
+  --md-on-surface-muted: #56637a;   /* 5.4:1 on the light low surface (was #66748c, 4.2:1) */
   --md-outline: rgba(24, 38, 62, 0.22);
   --md-outline-variant: rgba(24, 38, 62, 0.11);
 
@@ -881,7 +881,7 @@ kbd {
   color: var(--md-on-surface);
 }
 .card-hint {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 400;
   color: var(--md-on-surface-muted);
 }
@@ -1544,7 +1544,7 @@ kbd {
   flex-shrink: 0;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.04em;
   background: var(--md-surface-high);
@@ -1924,8 +1924,8 @@ th.sortable.sort-desc::after { content: " \2193"; color: var(--md-primary); }
 .star-btn {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
@@ -2984,6 +2984,36 @@ dialog.modal::backdrop {
   .map-wrap {
     height: 360px;
   }
+
+  /* Phone: five tabs plus More, map before the numbers */
+  .rail-group { display: none; }
+  .rail-nav { overflow: visible; }
+  .rail-more { display: flex; }
+  .rail-more-sheet {
+    display: none;
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    background: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+    box-shadow: var(--md-shadow-3);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    justify-items: center;
+  }
+  .m3-rail.more-open .rail-more-sheet { display: grid; }
+  .rail-mobile-only { display: flex; }
+  .brand-sub,
+  #btn-shortcuts,
+  .telemetry-inline { display: none; }
+  .workspace { display: flex; flex-direction: column; }
+  .public-briefing { order: -2; }
+  .map-layout { order: -1; }
+  .briefing-actions { display: none; }
+  .det-strip-list { grid-auto-flow: column; grid-auto-columns: 88px; grid-template-columns: none; overflow-x: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2993,3 +3023,265 @@ dialog.modal::backdrop {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================================
+   UI/UX pass: calmer Public mode, detections next to the map
+   ===================================================================== */
+
+/* Overflow menu (Demo, Reset) */
+.more-menu { position: relative; }
+.more-menu > summary { list-style: none; cursor: pointer; }
+.more-menu > summary::-webkit-details-marker { display: none; }
+.more-menu:has(#btn-demo.active) > summary {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+.more-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 160px;
+  display: grid;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--md-surface-container);
+  border: 1px solid var(--md-outline-variant);
+  box-shadow: var(--md-shadow-3);
+  z-index: 200;
+}
+.more-menu-item {
+  text-align: left;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--md-on-surface);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.more-menu-item:hover,
+.more-menu-item:focus-visible { background: var(--md-hover); }
+.more-menu-item.active { color: var(--md-primary); }
+
+/* Custom coordinates sit behind a toggle in Public mode */
+.btn-coords { display: none; }
+body[data-uimode="public"] .btn-coords { display: inline-flex; }
+body[data-uimode="public"] .tb-coords:not(.open),
+body[data-uimode="public"] .control-bar .tb-coords:not(.open) + .tb-sep { display: none; }
+body[data-uimode="public"] .telemetry-inline { display: none; }
+
+/* Layer names: plain words in Public mode */
+.lbl-public { display: none; }
+body[data-uimode="public"] .lbl-public { display: inline; }
+body[data-uimode="public"] .lbl-expert { display: none; }
+
+/* Display tools: one button in Public mode, always open in Expert mode */
+.display-tools-btn { display: none; }
+body[data-uimode="public"] .display-tools-btn { display: inline-flex; }
+body[data-uimode="public"] .display-tools-btn[aria-expanded="true"] {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+body[data-uimode="public"] .map-col:not(.tools-open) #snapshot-controls,
+body[data-uimode="public"] .map-col:not(.tools-open) .map-subbar > :not(.zoom-group) { display: none; }
+body[data-uimode="public"] .map-col:not(.tools-open) .map-subbar { justify-content: flex-end; }
+body[data-uimode="public"] .map-col:not(.tools-open) #btn-mosaic { display: none; }
+
+/* Briefing leads in Public mode */
+.briefing-headline {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--md-on-surface);
+  text-wrap: balance;
+}
+.briefing-headline:empty { display: none; }
+.public-briefing { padding: 14px 18px; }
+.public-briefing .briefing-kicker { font-size: 11px; }
+
+/* Rail groups */
+.rail-group {
+  width: 100%;
+  text-align: center;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--md-on-surface-muted);
+  margin-top: 6px;
+}
+.rail-group:first-child { margin-top: 0; }
+.rail-more-sheet { display: contents; }
+.rail-more,
+.rail-mobile-only { display: none; }
+
+/* Detection strip under the map */
+.det-strip {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-low);
+}
+.det-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+}
+.det-strip-all {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--md-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.det-strip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+}
+.det-chip {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.det-chip:hover { border-color: var(--md-outline); }
+.det-chip.selected {
+  border-color: var(--md-primary);
+  box-shadow: inset 0 0 0 1px var(--md-primary);
+}
+.det-chip-stamp {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: var(--radius-xs);
+  image-rendering: pixelated;
+  display: block;
+}
+.det-chip-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.det-chip-snr { font-size: 11px; color: var(--md-on-surface-muted); }
+.det-chip[data-cat="CANDIDATE"] .det-chip-label { color: var(--md-tertiary); }
+.det-chip[data-cat="POSSIBLE_UNKNOWN_ASTEROID"] .det-chip-label { color: var(--md-pink); }
+.det-chip[data-cat="KNOWN_STATIC_CHANGED"] .det-chip-label { color: var(--md-error); }
+.det-chip[data-cat="KNOWN_MOVER"] .det-chip-label { color: var(--md-success); }
+.det-chip[data-cat="KNOWN_ASTEROID"] .det-chip-label { color: var(--md-teal); }
+.det-chip[data-cat="KNOWN_VARIABLE"] .det-chip-label { color: var(--md-primary); }
+
+/* Inspector: verdict sentence reads as the headline, measurements fold away */
+body[data-uimode="public"] .plain-verdict {
+  padding: 2px 0 4px;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.measure-details > summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 12.5px;
+  color: var(--md-primary);
+}
+body[data-uimode="expert"] .measure-details > summary { display: none; }
+
+/* First-visit empty state on the map */
+.map-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--md-surface-low);
+  z-index: 3;
+}
+.map-empty[hidden] { display: none; }
+.map-empty-box { max-width: 460px; display: grid; gap: 10px; }
+.map-empty-title { margin: 0; font-size: 19px; font-weight: 500; color: var(--md-on-surface); }
+.map-empty-text,
+.map-empty-alt { margin: 0; font-size: 13px; color: var(--md-on-surface-variant); }
+.map-empty-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.map-empty-fields:empty { display: none; }
+.map-empty-field {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.map-empty-field:hover { border-color: var(--md-primary); }
+
+/* Table: numbers line up */
+.detections-table td.num { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 840px) {
+  .rail-group { display: none; }
+  .rail-more,
+  .rail-mobile-only { display: flex; }
+  .rail-more-sheet { display: none; }
+  .m3-rail.more-open .rail-more-sheet { display: grid; }
+  .det-strip-list { grid-auto-flow: column; grid-auto-columns: 88px; grid-template-columns: none; overflow-x: auto; }
+}
+
+/* Public mode: the briefing already says the numbers, so the KPI cards step
+   aside and the map, its detections and the inspector fit on one screen. */
+body[data-uimode="public"] .ribbon-row .cards { display: none; }
+body[data-uimode="public"] .ribbon-row .coverage-row { flex: 1 1 100%; }
+body[data-uimode="public"] .map-col:not(.tools-open) .map-info { display: none; }
+@media (min-width: 841px) {
+  body[data-uimode="public"] .map-wrap { height: 360px; }
+}
+
+/* Zoom controls float on the map, so Public mode needs no toolbar row */
+.map-zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--md-surface-container) 88%, transparent);
+  border: 1px solid var(--md-outline-variant);
+}
+body[data-uimode="public"] .map-col:not(.tools-open) .map-subbar { display: none; }
+
+/* Phone header: one row of essentials, field picker on the next */
+@media (max-width: 840px) {
+  .chrome { flex-wrap: nowrap; padding: 6px 12px; }
+  .chrome-left, .chrome-right { flex-wrap: nowrap; gap: 6px; }
+  .chrome-left { min-width: 0; }
+  #btn-cloud-status,
+  #btn-export { display: none; }
+  .control-bar { padding: 6px 12px; }
+  .control-bar > .tb-group:first-child { width: 100%; flex-wrap: wrap; }
+  .control-bar > .tb-group:first-child .tb-label { display: none; }
+  #target-select { flex: 1 1 140px; min-width: 0; }
+  .tb-coords.open { width: 100%; flex-wrap: wrap; }
+  .tb-sep { display: none; }
+}
+.det-strip[hidden] { display: none; }
