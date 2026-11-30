@@ -1,0 +1,46 @@
+Andromeda_M31          total    0  {}
+Baades_Window          total    1  {'lpv': 1}
+Barnards_Star          total    1  {'ew': 1}
+Betelgeuse             total    0  {}
+Bulge_East             total    0  {}
+Bulge_North            total    4  {'lpv': 4}
+Bulge_Plaut            total    0  {}
+Bulge_South            total    0  {}
+Bulge_West             total    1  {'lpv': 1}
+Crab_M1                total    0  {}
+Ecl_000                total    0  {}
+Ecl_030                total    0  {}
+Ecl_150                total    0  {}
+Ecl_180                total    0  {}
+Ecl_210                total    0  {}
+Ecl_330                total    0  {}
+Epsilon_Indi_B         total    0  {}
+Kepler_Field           total    0  {}
+Lagoon_M8              total    3  {'lpv': 3}
+M22                    total    0  {}
+M4                     total    2  {'rr': 2}
+M55                    total    1  {'rr': 1}
+Ophiuchus_Plane        total    0  {}
+Orion_M42              total    0  {}
+Pleiades_M45           total    0  {}
+Proxima_Cen            total    0  {}
+Quasar_3C273           total    0  {}
+RW_Aurigae             total    0  {}
+R_Draconis             total    0  {}
+Ring_M57               total    0  {}
+SMC_Bar                total   10  {'cv': 4, 'lpv': 5, 'yso': 1}
+SMC_Wing               total    1  {'lpv': 1}
+SgrA_star              total    0  {}
+Sirius                 total    0  {}
+Sombrero_M104          total    0  {}
+TRAPPIST_1             total    0  {}
+WISE_0855              total    0  {}
+Whirlpool_M51          total    0  {}
+NEW_Cygnus_plane       total    4  {'lpv': 2, 'yso': 2}
+NEW_Carina_plane       total    2  {'lpv': 2}
+NEW_Scutum_plane       total    0  {}
+NEW_47Tuc              total    0  {}
+NEW_omegaCen           total    1  {'lpv': 1}
+NEW_Taurus_YSO         total    0  {}
+NEW_Serpens_YSO        total    1  {'lpv': 1}
+NEW_Bulge_Plaut2       total    0  {}

@@ -1,0 +1,441 @@
+<title>SPHEREx-Lens v18 Data Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with wide tables scrolling inside their own frames; severity encoded as a left tag, not cards everywhere. */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#161a24; --muted:#5a6072; --line:#dcdfe8;
+  --ir:#c2410c; --ir-soft:#fdeee5; --sky:#2f4fa8; --sky-soft:#e8edfa;
+  --crit:#b42318; --crit-soft:#fde8e6; --high:#b45309; --high-soft:#fdf1df; --med:#4d5b7c; --med-soft:#eceff6; --ok:#15803d; --ok-soft:#e4f4e9;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f121a; --surface:#161b26; --fg:#e6e9f2; --muted:#9aa2b8; --line:#2a3142;
+  --ir:#fb8a4c; --ir-soft:#3a2216; --sky:#8fa8f0; --sky-soft:#1c2440;
+  --crit:#f87171; --crit-soft:#3b1717; --high:#fbbf24; --high-soft:#352a12; --med:#a9b4d0; --med-soft:#222a3b; --ok:#4ade80; --ok-soft:#14301f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f121a; --surface:#161b26; --fg:#e6e9f2; --muted:#9aa2b8; --line:#2a3142;
+  --ir:#fb8a4c; --ir-soft:#3a2216; --sky:#8fa8f0; --sky-soft:#1c2440;
+  --crit:#f87171; --crit-soft:#3b1717; --high:#fbbf24; --high-soft:#352a12; --med:#a9b4d0; --med-soft:#222a3b; --ok:#4ade80; --ok-soft:#14301f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;gap:44px}
+section{display:grid;gap:16px;min-width:0}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.1rem;letter-spacing:-.01em}
+h2{font-size:1.5rem;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.12rem}
+p{margin:0;max-width:70ch}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:4px;max-width:70ch}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ir)}
+.sub{color:var(--muted)}
+.mono,code{font-family:var(--f-mono);font-size:.88em}
+.num{font-variant-numeric:tabular-nums}
+.lede{font-size:1.08rem}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ir);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.crit{background:var(--crit-soft);color:var(--crit)} .high{background:var(--high-soft);color:var(--high)} .med{background:var(--med-soft);color:var(--med)} .ok{background:var(--ok-soft);color:var(--ok)} .ir{background:var(--ir-soft);color:var(--ir)} .sky{background:var(--sky-soft);color:var(--sky)}
+/* cycle strip */
+.cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.82rem}
+.cycle span.s{background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:6px}
+.cycle span.a{color:var(--muted)}
+/* question blocks */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;min-width:0}
+.q-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.ladder{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ladder li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
+.ladder b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ladder li.smart{background:var(--sky-soft);border-radius:6px;padding:8px 10px}
+.ladder li.smart b{color:var(--sky)}
+.loop{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.loop div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.loop div b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ir);font-weight:500}
+@media (max-width:560px){.ladder li,.loop div{grid-template-columns:1fr;gap:2px}}
+/* problem register */
+.prob{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prob:last-child{border-bottom:0}
+.prob .id{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);padding-top:2px}
+.prob .body{display:grid;gap:8px;min-width:0}
+.prob .title{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.prob .title strong{font-family:var(--f-display);font-size:1.05rem;font-weight:600}
+.prob ul{font-size:.94rem}
+.evid{font-size:.86rem;color:var(--muted)}
+.group-label{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(120px,200px) 1fr 64px;gap:10px;align-items:center;font-size:.86rem}
+.bar .track{height:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ir)}
+.bar .fill.sky{background:var(--sky)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (max-width:560px){.bar{grid-template-columns:1fr 56px}.bar .track{grid-column:1/-1;grid-row:2}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.op{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.op h3{display:flex;gap:8px;align-items:baseline}
+a{color:var(--sky)}
+a:focus-visible{outline:2px solid var(--ir);outline-offset:2px}
+footer{color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · data-centric review · v18 → v19 · 25 Nov 2026</div>
+  <h1>v18 data audit: the six business problems, measured</h1>
+  <p class="lede sub">The six "don't trust yet" points about v18, each turned into a quality question and answered with data. Includes every problem found in v18 from major to minor, new data sources, and the data work to do before v19 is trained. No model was trained for this review, and nothing in the repo, the website or the cloud changed.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p>v18's models are good on the data they were tested on. The bigger risk is <b>which data that is</b>. The live website runs an older pipeline (image <code>v2-fix-20261114</code>, built from GitHub <code>main</code> on 14 Nov, before the validity-fix commit <code>ac8918b</code> of 16 Nov, which was never pushed) that still has the two bugs the v16 study fixed: no wavelength matching, and real asteroids erased by the outlier mask. A classifier separates the website's cached detections from the training detections perfectly (<b>AUC 1.00</b>).</p>
+    <p>Two more findings change the plan. The "needs review" tier as defined is about <b>99% junk</b> (30 asteroids against roughly 3,000 unexplained detections). And the unexplained public flags look like a <b>detector-D4 artefact</b>, not undiscovered asteroids. v19 should be data work in and on the website's own pipeline, with an independent check, before any new training.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The six business problems, measured</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Business problem</th><th>What the data shows</th><th>Severity</th></tr></thead>
+    <tbody>
+      <tr><td>1. Never run in the website pipeline</td><td>Live site runs pre-fix code (the fixes exist only in unpushed commit <code>ac8918b</code>). Website vs training features: AUC 1.00. Median S/N 86 vs 13. Two features filled on the site are always empty in training.</td><td><span class="pill crit">critical</span></td></tr>
+      <tr><td>2. Never seen live data</td><td>The archive's newest exposure (about 11 Oct, MJD 61322) is already used. A time split (DR1 → QR3) is available and unused.</td><td><span class="pill crit">critical</span></td></tr>
+      <tr><td>3. One in three public flags unexplained</td><td>524 unexplained vs 1,209 asteroids. Their rate doesn't follow known-asteroid density. <b>38% are on D4</b>, which has 13% of asteroids. The review band is about 1% asteroids.</td><td><span class="pill crit">critical</span></td></tr>
+      <tr><td>4. Variable detector is narrow</td><td>77 stars, 86% LMC, 262 of 281 rows are long-period giants, 12 faint negatives, quiet-vs-steady AUC 0.62.</td><td><span class="pill high">high</span></td></tr>
+      <tr><td>5. Hidden label shortcuts</td><td>Every class is defined by something the features can see (star / no star / flags). Single features still reach AUC 0.85 against the realistic negatives.</td><td><span class="pill high">high</span></td></tr>
+      <tr><td>6. No independent check</td><td>0 human-reviewed candidates, 5 votes. Unexplained flags were never compared with any outside detection list.</td><td><span class="pill crit">critical</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>How this review was done</h2>
+  <div class="cycle" aria-label="Analysis cycle">
+    <span class="s">Initial question</span><span class="a">→</span><span class="s">Explore data</span><span class="a">→</span><span class="s">Tidy data</span><span class="a">→</span><span class="s">Analyse</span><span class="a">→</span><span class="s">Refine question</span><span class="a">↺</span>
+  </div>
+  <p class="sub">Examined: v18 out-of-fold scores on the asteroid exam (36,041 detections, 2,095 fields, 117 sky groups), the variable exam (23,178 detections), the website's own feature cache (160 detections scored by the live pipeline), the deployed refresh-job image, both repo branches, the live IRSA archive, and the MPC, OGLE and Zooniverse documentation.</p>
+</section>
+
+<section>
+  <h2>1. Quality questions</h2>
+
+  <div class="q">
+    <div class="q-head"><h3>Q1 · Will v18 see the same data on the website that it learned from?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Can v18 run on the website?</span></li>
+      <li><b>Focused</b><span>Does the website's pipeline make the same detections and features as the training data?</span></li>
+      <li class="smart"><b>SMART</b><span>For the same exposures, do website-computed features match training features to within 1e-6 per detection? And can a classifier separate website detections from training detections drawn the same way at AUC ≤ 0.60?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>The website's feature cache (160 detections, 4 patches) against 674 training detections from the same patches. The deployed image tag and both branches.</span></div>
+      <div><b>Tidy</b><span>Matched by patch, all 22 production features compared.</span></div>
+      <div><b>Analyse</b><span><b>AUC 1.00.</b> S/N median 86 vs 13 (KS 0.76). psf_chi2 975 vs 100. Kind mostly "brightening" vs mixed. <code>n_pairs_seen</code> and <code>asteroid_match</code> are filled on the site and empty in training. The live image predates the validity fixes, so it has no <code>lvf.py</code> and the OUTLIER bit is still in <code>BAD_BITS</code>.</span></div>
+      <div><b>Refine</b><span>Part of the gap is selection, because the cache holds only shown candidates. The pipeline difference alone already breaks v18's assumptions. v19's training rows must come <b>from the website's own (fixed) pipeline code</b>.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q2 · How would v18 do on data from the future?</h3><span class="pill crit">untested</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Does v18 work on new data?</span></li>
+      <li><b>Focused</b><span>Is any SPHEREx data newer than what v18 used, or can new data be imitated honestly?</span></li>
+      <li class="smart"><b>SMART</b><span>Trained only on DR1 (surveys 1–2) and tested only on QR3 (surveys 3–4): is asteroid recall at the public tier ≥ 90%, and variable-star recall ≥ 85%, with the lower 95% bound reported? And later, on the first weekly QR3 drop after 11 Oct?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Live IRSA queries for LMC_South and M4: newest exposures MJD 61322 and 61289. Our data reaches 61324, so nothing newer exists yet.</span></div>
+      <div><b>Analyse</b><span>Every v18 number is cross-validation on the same 42 patches and 2,095 fields. The public threshold (0.319) was chosen on the same out-of-fold scores it's reported on.</span></div>
+      <div><b>Refine</b><span>Use a <b>time split</b> now, and new weekly drops as a live test when they appear.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q3 · What are the unexplained public flags?</h3><span class="pill crit">likely a D4 artefact</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Why is one in three public flags unexplained?</span></li>
+      <li><b>Focused</b><span>Are they undiscovered asteroids, or artefacts?</span></li>
+      <li class="smart"><b>SMART</b><span>For a stratified sample of ≥ 300 unexplained public flags: what share matches any known object (numbered, unnumbered or comet) in MPChecker/astcheck, what share do ≥ 3 independent reviewers call real, and is the D4 share above the D4 asteroid share (13%)?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>524 unexplained and 1,209 asteroid flags at the public tier.</span></div>
+      <div><b>Tidy</b><span>Grouped by known-asteroid density per field, detector, blob type and flag type.</span></div>
+      <div><b>Analyse</b><span>If they were undiscovered asteroids, their rate would rise with known-asteroid density. It doesn't (0.30 → 0.24 → 0.13 per field as density rises). <b>D4 has 200 of 524 (38%)</b> but only 13% of asteroids. They're fainter (S/N 8.7 vs 14.7). 458 sit on no instrument flag at all.</span></div>
+      <div><b>Refine</b><span>The next question is specific: what D4 artefact makes asteroid-like blobs? Check detector-fixed recurrence (the same pixel in other exposures) and the Explanatory Supplement's D4 notes.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q4 · Is the review tier worth a volunteer's time?</h3><span class="pill crit">not as defined</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Does the two-tier design work?</span></li>
+      <li><b>Focused</b><span>What fraction of review-band items are real?</span></li>
+      <li class="smart"><b>SMART</b><span>Is the asteroid share of the review band ≥ 10%, with ≤ 2 items per field, so a volunteer sees a real object at least once every 10 items?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>The band 0.012–0.319 holds 30 asteroids and about 3,040 unexplained detections (1.45 per field), so <b>about 1% are asteroids</b>. Almost every real asteroid is already in the public tier (1,209 of 1,254).</span></div>
+      <div><b>Refine</b><span>The review band must be set by its <i>own</i> real-object share, not by a flag budget, or it will waste volunteers' goodwill.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q5 · Can each class be guessed from how its label was defined?</h3><span class="pill high">partly</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Are there more hidden shortcuts?</span></li>
+      <li><b>Focused</b><span>Does any single feature tied to a label rule separate the classes?</span></li>
+      <li class="smart"><b>SMART</b><span>Against realistic negatives (checked-unlabelled), does any single feature reach AUC ≥ 0.80? And is quiet-vs-steady for the variable head inside 0.45–0.55?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>Asteroids vs unexplained: psf_chi2 0.85, bright_star_dist 0.81, noise_ratio 0.79. Variables: G mag 0.94, dominance 0.22, quiet-vs-steady 0.62. Asteroid fields were chosen "brightest asteroid first", which can tie field properties to the label.</span></div>
+      <div><b>Refine</b><span>Each of these needs a counter-test, for example the same feature on injected asteroids near bright stars. Shortcut checks should become automatic tests.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q6 · Has anyone outside the pipeline confirmed any of it?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Would an independent expert agree?</span></li>
+      <li><b>Focused</b><span>Which outside sources can confirm or reject candidates without trusting our own rules?</span></li>
+      <li class="smart"><b>SMART</b><span>On ≥ 300 candidates per head, do ≥ 3 independent reviewers (or an external catalogue) agree with v18 at ≥ 80%, and is inter-reviewer agreement ≥ 80%?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Votes: 5. Reviewed candidates: 0. External checks available: MPChecker / astcheck (includes unnumbered objects and comets), the MPC observations API, OGLE maps, Gaia DR4 (planned 2 Dec), and the Zooniverse Project Builder (free, with beta review).</span></div>
+      <div><b>Refine</b><span>The independent check is a data source to build, with a fixed sample and a written protocol.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Problem register, major to minor</h2>
+
+  <div class="group-label">Critical</div>
+  <div>
+    <div class="prob"><span class="id">P1</span><div class="body">
+      <div class="title"><strong>The website isn't the pipeline v18 learned from</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>The live refresh job runs <code>v2-fix-20261114</code> (GitHub <code>main</code>, 14 Nov). It has no wavelength matching, and OUTLIER is still in <code>BAD_BITS</code>. Both fixes exist only in commit <code>ac8918b</code> on the local <code>exec-plan-v1</code>, never pushed. It applies to GitHub <code>main</code> with one conflict (<code>site/index.html</code>), and 270 tests pass.</li>
+        <li>Website-cached vs training detections from the same 4 patches: AUC 1.00.</li>
+        <li>S/N median 86 vs 13; psf_chi2 975 vs 100; fwhm_ratio 0.96 vs 1.24; masked_frac 0.27 vs 0.</li>
+        <li><code>n_pairs_seen</code> and <code>asteroid_match</code> are filled on the site but have been 100% empty in training since v16.</li>
+        <li>The feature cache holds only 160 shown candidates, so there's no full detection list from the site to compare.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P2</span><div class="body">
+      <div class="title"><strong>No test on unseen time</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>The newest archive exposure (about 11 Oct) is already in the training data.</li>
+        <li>All numbers are cross-validated on the same patches and fields.</li>
+        <li>The deployment thresholds were picked on the same out-of-fold scores they're reported with.</li>
+        <li>A DR1-train / QR3-test split exists but hasn't been run.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P3</span><div class="body">
+      <div class="title"><strong>Unexplained public flags</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>524 unexplained against 1,209 asteroids (30% of public flags).</li>
+        <li>Their rate doesn't follow known-asteroid density, so they're unlikely to be mostly undiscovered asteroids.</li>
+        <li>D4 holds 38% of them against 13% of asteroids, which points to a detector-specific artefact.</li>
+        <li>They're fainter (S/N 8.7 vs 14.7), and 458 of 524 carry no instrument flag.</li>
+        <li>Only numbered asteroids were checked. Unnumbered objects and comets were never matched.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P4</span><div class="body">
+      <div class="title"><strong>The review tier is about 1% real</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>The 0.012–0.319 band holds 30 asteroids and about 3,040 unexplained detections (1.45 per field).</li>
+        <li>The tier was set by a flag budget, not by its own purity.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P5</span><div class="body">
+      <div class="title"><strong>No independent confirmation</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Every label, rule and test was written inside this project. There have been 0 human reviews, and there are 5 votes.</li>
+        <li>External catalogues (MPChecker, OGLE maps, Gaia DR4) haven't been used as <i>judges</i>, only as label inputs.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">High</div>
+  <div>
+    <div class="prob"><span class="id">P6</span><div class="body">
+      <div class="title"><strong>The variable detector is narrow</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>77 stars; 243 of 281 rows in the LMC; 262 long-period giants; 6 pulsators; 11 eclipsing.</li>
+        <li>Only 12 non-changing stars at G 15.5–17, where 166 positives sit.</li>
+        <li>129 of 281 positives are blended. The pipeline detects only 13.7% of measured changes.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P7</span><div class="body">
+      <div class="title"><strong>Labels defined by visible properties</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Asteroid means "JPL position and no Gaia star"; steady means "Gaia star"; glitch means "flagged pixels". Each rule is visible to the features.</li>
+        <li>Remaining single-feature AUCs against realistic negatives: psf_chi2 0.85, bright_star_dist 0.81. Variables: G mag 0.94, quiet-vs-steady 0.62.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P8</span><div class="body">
+      <div class="title"><strong>Glitch data quality</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Half the real glitch labels (2,099 of 3,999) are chance-level types and were dropped.</li>
+        <li>Simulated glitches vs real: AUC 0.96 (masked_frac, d_psf_corr).</li>
+        <li>Co-add glitch labels: only 153, 69% "overflow".</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P9</span><div class="body">
+      <div class="title"><strong>The variable rule can't discover anything</strong><span class="pill high">high</span></div>
+      <ul><li>It applies only on catalogued stars, so new variables or transients away from a catalogue star never get the variable path.</li></ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Medium</div>
+  <div>
+    <div class="prob"><span class="id">P10</span><div class="body">
+      <div class="title"><strong>Faint asteroids</strong><span class="pill med">medium</span></div>
+      <ul><li>V ≥ 18 has only 110 asteroids, and V ≥ 18.9 is unreachable in one exposure (no shift-and-add).</li></ul>
+    </div></div>
+    <div class="prob"><span class="id">P11</span><div class="body">
+      <div class="title"><strong>One global threshold</strong><span class="pill med">medium</span></div>
+      <ul><li>The same cut-off for all six detectors and all field densities, though the unexplained rate differs a lot by detector.</li></ul>
+    </div></div>
+    <div class="prob"><span class="id">P12</span><div class="body">
+      <div class="title"><strong>Model housekeeping</strong><span class="pill med">medium</span></div>
+      <ul><li>The two heads sit in different folders with different structures (the variable head is still 3 experts + 5 judges). Gaia DR4 isn't used yet.</li></ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Low / checked</div>
+  <div>
+    <div class="prob"><span class="id">P13</span><div class="body">
+      <div class="title"><strong>Checked and fine</strong><span class="pill ok">no action</span></div>
+      <ul>
+        <li>Object leakage across sky groups (201 objects) does <i>not</i> inflate recall: 96.3% for single-group objects vs 96.6% for multi-group.</li>
+        <li>The NumPy tree export is exact. The brightness-change sign convention is verified.</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Data sources for v19</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Fixes</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>The website's own pipeline</b> (fixed branch code, run on the same patches)</td><td>Training rows made exactly as they'll be served</td><td>P1</td><td><span class="pill ok">first choice</span></td></tr>
+      <tr><td><b>Time split</b>: DR1 for training, QR3 for testing. Later, weekly QR3 drops after 11 Oct.</td><td>Honest "future" test</td><td>P2</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>MPChecker / Project Pluto astcheck</b></td><td>All known minor planets <i>and</i> comets at a position and time, including unnumbered objects</td><td>P3, P5</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>MPC observations API</b></td><td>Other surveys' measurements of the same identified objects (ATLAS, Pan-STARRS, Rubin X05)</td><td>P5</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>OGLE-III photometric maps</b> (about 35 M LMC stars; SMC and bulge maps; free with acknowledgement)</td><td>Mean VI photometry of faint stars, to pick constant, isolated comparison stars</td><td>P6</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>Gaia DR4</b> (planned 2 Dec 2026)</td><td>Light curves for every source: proof of steadiness, plus star types</td><td>P6, P7</td><td><span class="pill ok">use when out</span></td></tr>
+      <tr><td><b>Zooniverse Project Builder</b></td><td>Free hosted labelling with volunteer beta review. Exports classifications.</td><td>P5, P4</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>SPHEREx Explanatory Supplement v2</b>, D4 and known-issue sections</td><td>Documented detector artefacts</td><td>P3</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>Kaggle</b> (checked in v18)</td><td>Nothing relevant without a login</td><td>—</td><td><span class="pill crit">skip</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>4. Data-centric plan for v19 (no training yet)</h2>
+  <div class="grid2">
+    <div class="op">
+      <h3><span class="pill ir">Clean</span></h3>
+      <ul>
+        <li><b>C1</b> Rebuild all training rows with the website's fixed pipeline and feature code. <i>Done when</i> features match to 1e-6 per detection and website-vs-training AUC ≤ 0.60. (P1)</li>
+        <li><b>C2</b> Compute <code>n_pairs_seen</code> and <code>asteroid_match</code> in training exactly as the site does, or remove them from the site. (P1)</li>
+        <li><b>C3</b> Record whether each detection would be <i>shown</i> on the site, so selection effects are visible. (P1)</li>
+        <li><b>C4</b> Drop the chance-level glitch types permanently, with one model registry and naming scheme. (P8, P12)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Label consistently</span></h3>
+      <ul>
+        <li><b>L1</b> Every unexplained public flag checked with MPChecker/astcheck (numbered, unnumbered, comets). (P3)</li>
+        <li><b>L2</b> A ≥ 300-item stratified review set (asteroid head, variable head, unexplained, review band), each item labelled by ≥ 3 reviewers through Zooniverse or a small expert panel, using one written label guide. (P4, P5)</li>
+        <li><b>L3</b> A D4 artefact taxonomy, built from unexplained D4 flags plus recurrence at fixed detector pixels. (P3)</li>
+        <li><b>L4</b> Faint steady negatives (G 15.5–17) from OGLE maps and Gaia DR4. (P6)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Augment</span></h3>
+      <ul>
+        <li><b>A1</b> Time-split data sets: DR1 for training, QR3 for testing, built by the fixed pipeline. (P2)</li>
+        <li><b>A2</b> Real-glitch copy-paste: cut out real high-confidence glitches and place them into other real frames, giving realistic glitch augmentation. <i>Done when</i> simulated vs real glitch AUC ≤ 0.75. (P8)</li>
+        <li><b>A3</b> More non-LMC variable fields (OGLE bulge eclipsing and RR Lyrae brighter than I 16). <i>Done when</i> ≥ 60 non-LMC stars (27 today). (P6)</li>
+        <li><b>A4</b> Counterfactual sets for the shortcut tests: injected asteroids near bright stars and on top of faint stars, and quiet catalogued variables matched in brightness to steady stars. (P7)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Engineer features</span></h3>
+      <ul>
+        <li><b>E1</b> Fixed-pixel recurrence: does a blob sit on the same detector pixel in other exposures? Persistence, hot pixels and D4 artefacts do; asteroids don't. (P3)</li>
+        <li><b>E2</b> Per-detector noise level as a feature, and per-detector thresholds. (P3, P11)</li>
+        <li><b>E3</b> An MPChecker match as a <i>check</i> column, never a feature, so it can't leak. (P3)</li>
+        <li><b>E4</b> A blend fraction from OGLE maps for variable candidates. (P6)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Algorithm changes for v19</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Why, in SPHEREx-Lens terms</th><th>Fixes</th></tr></thead>
+    <tbody>
+      <tr><td><b>M1</b> Thresholds chosen on the time-split holdout, never on the out-of-fold scores being reported</td><td>Removes the optimism in the published tiers.</td><td>P2</td></tr>
+      <tr><td><b>M2</b> Review tier set by its own purity (≥ 10% real) and size (≤ 2 per field)</td><td>Volunteers stay useful and motivated.</td><td>P4</td></tr>
+      <tr><td><b>M3</b> Per-detector thresholds and calibration</td><td>D4 behaves differently from D1–D3.</td><td>P3, P11</td></tr>
+      <tr><td><b>M4</b> Shortcut checks as automatic tests (single-feature AUC limits, quiet-vs-steady band, counterfactual sets)</td><td>Catches the next "no star = asteroid" before it ships.</td><td>P7</td></tr>
+      <tr><td><b>M5</b> Variable head simplified to one model plus the measurement rule, if it matches the 3-expert version on the time split</td><td>Less to serve and test; the measurement does most of the work.</td><td>P12</td></tr>
+      <tr><td><b>M6</b> Shadow mode as a formal evaluation stage: v19 scores logged next to v16 on the live site before any public change</td><td>The only true live-data test.</td><td>P1, P2</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. Gates before v19 training and release</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Gate</th><th>v18 today</th><th>v19 target</th></tr></thead>
+    <tbody>
+      <tr><td>Website vs training features (same detections)</td><td class="num">AUC 1.00</td><td class="num">max diff ≤ 1e-6; AUC ≤ 0.60</td></tr>
+      <tr><td>Live site runs the fixed pipeline</td><td class="num">no (14 Nov image, before <code>ac8918b</code>)</td><td class="num">yes, before shadow mode</td></tr>
+      <tr><td>Time-split asteroid recall (public tier)</td><td class="num">not measured</td><td class="num">≥ 90%, lower bound reported</td></tr>
+      <tr><td>Time-split variable-star recall</td><td class="num">not measured</td><td class="num">≥ 85%</td></tr>
+      <tr><td>Asteroid share of public flags</td><td class="num">70%</td><td class="num">≥ 85%</td></tr>
+      <tr><td>Real share of the review band</td><td class="num">≈ 1%</td><td class="num">≥ 10%</td></tr>
+      <tr><td>Unexplained flags checked with MPChecker</td><td class="num">0</td><td class="num">100%</td></tr>
+      <tr><td>Independent review</td><td class="num">0 items</td><td class="num">≥ 300 items, ≥ 3 reviewers, agreement ≥ 80%</td></tr>
+      <tr><td>Faint (G 15.5–17) steady negatives</td><td class="num">12</td><td class="num">≥ 200</td></tr>
+      <tr><td>Non-LMC changing stars</td><td class="num">27</td><td class="num">≥ 60</td></tr>
+      <tr><td>Simulated vs real glitches (AUC)</td><td class="num">0.96</td><td class="num">≤ 0.75</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Blockers to flag: C1 and A1 need the fixed pipeline on the website code path, so the validity fixes on <code>exec-plan-v1</code> have to be merged and deployed. That's your decision and your deployment. L2 needs people: Zooniverse beta review or named expert reviewers. L4 partly waits for Gaia DR4. IRSA, JPL and Gaia outages hit every data run in v18.</p>
+</section>
+
+<section>
+  <h2>7. Limits of this review</h2>
+  <ul>
+    <li>The website comparison uses 160 cached, shown candidates, so part of the AUC 1.00 is selection. A full website detection list wasn't available.</li>
+    <li>"Unexplained ≠ asteroid" rests on density and detector patterns, not on a direct MPChecker check (not run yet).</li>
+    <li>Only two patches were queried for newer exposures. Other patches could differ slightly.</li>
+    <li>No model was trained or retrained for this review.</li>
+  </ul>
+</section>
+
+<footer>
+  <div><b>Sources:</b>
+    <a href="https://docs.minorplanetcenter.net/mpc-ops-docs/faqs/">MPC FAQ (MPChecker)</a> ·
+    <a href="https://docs.minorplanetcenter.net/tutorials/notebooks/mpc_tutorial_api_observations/">MPC Observations API</a> ·
+    <a href="https://projectpluto.com/astcheck.htm">astcheck</a> ·
+    <a href="https://astroquery.readthedocs.io/en/stable/mpc/mpc.html">astroquery.mpc</a> ·
+    <a href="https://arxiv.org/pdf/0807.3889">OGLE-III LMC photometric maps</a> ·
+    <a href="https://ogle.astrouw.edu.pl/ogle/ogle3/maps/lmc/pap.pdf">OGLE maps (archive)</a> ·
+    <a href="https://www.zooniverse.org/help">Zooniverse Project Builder</a> ·
+    <a href="https://help.zooniverse.org/getting-started/lab-policies/">Zooniverse lab policies</a> ·
+    <a href="https://www.cosmos.esa.int/web/gaia/dr4">Gaia DR4</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/SPHEREx/docs/SPHEREx_Expsupp_QR_v2.0.pdf">SPHEREx Explanatory Supplement v2</a>
+  </div>
+  <div>Analysis: <span class="mono">C:\Users\User\spherex-ml\v18\audit19\</span>. v18 results: <span class="mono">v18\RESULTS_v18.md</span>.</div>
+</footer>
+</div>

@@ -1,0 +1,323 @@
+{
+ "tag": "smoke23",
+ "share": {
+  "real": 1.0,
+  "planted": 0.5,
+  "fake": 0.25,
+  "sim": 0.25
+ },
+ "drops": {
+  "changed_contradicted": 0,
+  "steady_confirmed": 0
+ },
+ "cut_from_training": 0.76,
+ "fake_target": 0.3,
+ "dropped_features": [
+  "abs_ecl_lat_deg",
+  "col0",
+  "col1",
+  "ctx2",
+  "e1_bprp",
+  "e1_w1w2"
+ ],
+ "dev": {
+  "LMC": {
+   "v18": {
+    "changed": [
+     61,
+     70
+    ],
+    "steady_flagged": [
+     113,
+     169
+    ]
+   },
+   "cand": {
+    "changed": [
+     45,
+     70
+    ],
+    "steady_flagged": [
+     50,
+     169
+    ]
+   }
+  },
+  "SMC": {
+   "v18": {
+    "changed": [
+     5,
+     5
+    ],
+    "steady_flagged": [
+     13,
+     67
+    ]
+   },
+   "cand": {
+    "changed": [
+     2,
+     5
+    ],
+    "steady_flagged": [
+     2,
+     67
+    ]
+   }
+  },
+  "bulge": {
+   "v18": {
+    "changed": [
+     9,
+     26
+    ],
+    "steady_flagged": [
+     27,
+     346
+    ]
+   },
+   "cand": {
+    "changed": [
+     9,
+     26
+    ],
+    "steady_flagged": [
+     10,
+     346
+    ]
+   }
+  },
+  "new_blazar": {
+   "v18": {
+    "changed": [
+     2,
+     2
+    ],
+    "steady_flagged": [
+     1,
+     36
+    ]
+   },
+   "cand": {
+    "changed": [
+     2,
+     2
+    ],
+    "steady_flagged": [
+     0,
+     36
+    ]
+   }
+  },
+  "new_gc": {
+   "v18": {
+    "changed": [
+     4,
+     28
+    ],
+    "steady_flagged": [
+     18,
+     583
+    ]
+   },
+   "cand": {
+    "changed": [
+     1,
+     28
+    ],
+    "steady_flagged": [
+     0,
+     583
+    ]
+   }
+  },
+  "new_lpv": {
+   "v18": {
+    "changed": [
+     32,
+     38
+    ],
+    "steady_flagged": [
+     107,
+     960
+    ]
+   },
+   "cand": {
+    "changed": [
+     31,
+     38
+    ],
+    "steady_flagged": [
+     48,
+     960
+    ]
+   }
+  },
+  "new_nep": {
+   "v18": {
+    "changed": [
+     0,
+     0
+    ],
+    "steady_flagged": [
+     4,
+     14
+    ]
+   },
+   "cand": {
+    "changed": [
+     0,
+     0
+    ],
+    "steady_flagged": [
+     0,
+     14
+    ]
+   }
+  },
+  "new_rrl": {
+   "v18": {
+    "changed": [
+     1,
+     2
+    ],
+    "steady_flagged": [
+     7,
+     102
+    ]
+   },
+   "cand": {
+    "changed": [
+     1,
+     2
+    ],
+    "steady_flagged": [
+     2,
+     102
+    ]
+   }
+  },
+  "new_yso": {
+   "v18": {
+    "changed": [
+     2,
+     8
+    ],
+    "steady_flagged": [
+     9,
+     64
+    ]
+   },
+   "cand": {
+    "changed": [
+     1,
+     8
+    ],
+    "steady_flagged": [
+     2,
+     64
+    ]
+   }
+  },
+  "other_old": {
+   "v18": {
+    "changed": [
+     3,
+     7
+    ],
+    "steady_flagged": [
+     10,
+     149
+    ]
+   },
+   "cand": {
+    "changed": [
+     2,
+     7
+    ],
+    "steady_flagged": [
+     3,
+     149
+    ]
+   }
+  },
+  "ALL": {
+   "v18": {
+    "changed": [
+     119,
+     186
+    ],
+    "steady_flagged": [
+     309,
+     2490
+    ]
+   },
+   "cand": {
+    "changed": [
+     94,
+     186
+    ],
+    "steady_flagged": [
+     117,
+     2490
+    ]
+   }
+  },
+  "uncat_all": {
+   "v18": [
+    14,
+    80
+   ],
+   "cand": [
+    11,
+    80
+   ]
+  },
+  "planted_by_snr": {
+   "0-10": {
+    "v18": [
+     280,
+     321
+    ],
+    "cand": [
+     285,
+     321
+    ]
+   },
+   "10-20": {
+    "v18": [
+     171,
+     176
+    ],
+    "cand": [
+     166,
+     176
+    ]
+   },
+   "20-60": {
+    "v18": [
+     80,
+     80
+    ],
+    "cand": [
+     74,
+     80
+    ]
+   },
+   "60-1000000000.0": {
+    "v18": [
+     8,
+     8
+    ],
+    "cand": [
+     8,
+     8
+    ]
+   }
+  },
+  "fakes_per_field_train": {
+   "v18": 0.761,
+   "cand": 0.293
+  }
+ }
+}

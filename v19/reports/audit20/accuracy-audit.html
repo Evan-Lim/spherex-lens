@@ -1,0 +1,583 @@
+<title>SPHEREx-Lens Accuracy Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with wide tables scrolling inside their own frames; severity encoded as a left tag, not cards everywhere. */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#161a24; --muted:#5a6072; --line:#dcdfe8;
+  --ir:#c2410c; --ir-soft:#fdeee5; --sky:#2f4fa8; --sky-soft:#e8edfa;
+  --crit:#b42318; --crit-soft:#fde8e6; --high:#b45309; --high-soft:#fdf1df; --med:#4d5b7c; --med-soft:#eceff6; --ok:#15803d; --ok-soft:#e4f4e9;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f121a; --surface:#161b26; --fg:#e6e9f2; --muted:#9aa2b8; --line:#2a3142;
+  --ir:#fb8a4c; --ir-soft:#3a2216; --sky:#8fa8f0; --sky-soft:#1c2440;
+  --crit:#f87171; --crit-soft:#3b1717; --high:#fbbf24; --high-soft:#352a12; --med:#a9b4d0; --med-soft:#222a3b; --ok:#4ade80; --ok-soft:#14301f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f121a; --surface:#161b26; --fg:#e6e9f2; --muted:#9aa2b8; --line:#2a3142;
+  --ir:#fb8a4c; --ir-soft:#3a2216; --sky:#8fa8f0; --sky-soft:#1c2440;
+  --crit:#f87171; --crit-soft:#3b1717; --high:#fbbf24; --high-soft:#352a12; --med:#a9b4d0; --med-soft:#222a3b; --ok:#4ade80; --ok-soft:#14301f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;gap:44px}
+section{display:grid;gap:16px;min-width:0}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.1rem;letter-spacing:-.01em}
+h2{font-size:1.5rem;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.12rem}
+p{margin:0;max-width:70ch}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:4px;max-width:70ch}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ir)}
+.sub{color:var(--muted)}
+.mono,code{font-family:var(--f-mono);font-size:.88em}
+.num{font-variant-numeric:tabular-nums}
+.lede{font-size:1.08rem}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ir);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.crit{background:var(--crit-soft);color:var(--crit)} .high{background:var(--high-soft);color:var(--high)} .med{background:var(--med-soft);color:var(--med)} .ok{background:var(--ok-soft);color:var(--ok)} .ir{background:var(--ir-soft);color:var(--ir)} .sky{background:var(--sky-soft);color:var(--sky)}
+/* cycle strip */
+.cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.82rem}
+.cycle span.s{background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:6px}
+.cycle span.a{color:var(--muted)}
+/* question blocks */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;min-width:0}
+.q-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.ladder{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ladder li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
+.ladder b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ladder li.smart{background:var(--sky-soft);border-radius:6px;padding:8px 10px}
+.ladder li.smart b{color:var(--sky)}
+.loop{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.loop div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.loop div b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ir);font-weight:500}
+@media (max-width:560px){.ladder li,.loop div{grid-template-columns:1fr;gap:2px}}
+/* problem register */
+.prob{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prob:last-child{border-bottom:0}
+.prob .id{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);padding-top:2px}
+.prob .body{display:grid;gap:8px;min-width:0}
+.prob .title{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.prob .title strong{font-family:var(--f-display);font-size:1.05rem;font-weight:600}
+.prob ul{font-size:.94rem}
+.evid{font-size:.86rem;color:var(--muted)}
+.group-label{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(120px,200px) 1fr 64px;gap:10px;align-items:center;font-size:.86rem}
+.bar .track{height:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ir)}
+.bar .fill.sky{background:var(--sky)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (max-width:560px){.bar{grid-template-columns:1fr 56px}.bar .track{grid-column:1/-1;grid-row:2}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.op{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.op h3{display:flex;gap:8px;align-items:baseline}
+a{color:var(--sky)}
+a:focus-visible{outline:2px solid var(--ir);outline-offset:2px}
+footer{color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · data-centric review · Accuracy page → v19 · 25 Nov 2026</div>
+  <h1>Why the four Accuracy numbers don't move, and what data would fix them</h1>
+  <p class="lede sub">Every problem behind the Accuracy page, from the most to the least serious, across the test design, the detection system, the sorting rules and the v18 model. Each one is turned into a quality question and answered with data. Then come the data sources and the data work for v19. No model was trained for this review, and nothing in the repo, the website or the cloud changed.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p><b>The four numbers measure the detection step, the sorting rules and the test design. The v18 model is not used in any of them.</b> So training a better model, by itself, cannot move them.</p>
+    <p><b>The biggest problems are in the test.</b></p>
+    <ul>
+      <li><b>Fake candidates are undercounted.</b> The fake-candidate number counts only about 7% of the fakes the website would list as candidates: <b>1.89 versus 27.4 per field</b>.</li>
+      <li><b>A third of the planted sources can never be found.</b> They are slow movers that shift less than SPHEREx's blur between visits.</li>
+      <li><b>The planted sources' brightness label is unreliable.</b> A source called "S/N 5" comes out between 5.5 and 340 depending on the field.</li>
+      <li><b>The answer key is weak.</b> It contains no real movers, and it never checks whether a catalogued variable star actually changed between the two visits.</li>
+    </ul>
+    <p><b>The detection step has one real defect.</b> The same-wavelength rule is not enforced: in 13 of 18 fields at least one detector compares the two visits at different wavelengths.</p>
+    <p><b>Where the model helps (measured):</b> if v18's score were used in the sorting step, the website's fakes in the empty-sky test would fall from <b>27.4 to 0.69 per field</b>. It would still keep <b id="keep-rate">97.2%</b> of the planted sources the pipeline finds (4,312 found sources in 18 fields).</p>
+  </div>
+</section>
+
+<section>
+  <h2>The four numbers, re-measured</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Number</th><th>Page shows</th><th>What it really measures</th><th>Re-measured</th></tr></thead>
+    <tbody>
+      <tr><td>Fake candidates per field</td><td class="num">1.89</td><td>Only the CANDIDATE label. The website also lists "static changed" detections as candidates, and those are 93% of the fakes.</td><td class="num"><b>27.4</b> as the website shows them; <b>0.69</b> with v18 ≥ 0.5</td></tr>
+      <tr><td>Raw false alarms per field</td><td class="num">59.1</td><td>Every detection when one image is compared with one image in a single detector band. The website compares 12 stacked images with 12.</td><td class="num">1.87 with v18 ≥ 0.5 (same test)</td></tr>
+      <tr><td>Planted sources found</td><td class="num">67.3%</td><td>A third of the planted movers can't be resolved by SPHEREx, the S/N 3 row sits below the 6σ cut by design, and the S/N label varies 60× between fields.</td><td class="num"><b>88.6%</b> of findable sources; <b>93.9%</b> at S/N ≥ 7</td></tr>
+      <tr><td>Known variables seen</td><td class="num">7%</td><td>Detection of 100 catalogued variables, whether or not they changed between these two visits. Movers: none in the key.</td><td class="num">Unknown until each star's change is measured. Only 4 confirmed changes exist in these 18 fields.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>How this review was done</h2>
+  <div class="cycle" aria-label="Analysis cycle">
+    <span class="s">Initial question</span><span class="a">→</span><span class="s">Explore data</span><span class="a">→</span><span class="s">Tidy data</span><span class="a">→</span><span class="s">Analyse</span><span class="a">→</span><span class="s">Refine question</span><span class="a">↺</span>
+  </div>
+  <p class="sub">Everything below was examined and measured:</p>
+  <ul class="sub">
+    <li>The re-run evaluation on the re-downloaded 18 fields, plus a 5σ re-run.</li>
+    <li>8,930 empty-sky detections, each re-sorted by the website's rules and scored by v18.</li>
+    <li>Planted sources re-run with the evaluation's own code, recording the signal at every source and scoring every found source with v18.</li>
+    <li>The wavelength each exposure sees at the field centre and 5′ off-centre, for all 18 fields.</li>
+    <li>The answer key's movers and variables.</li>
+    <li>The website pipeline run on all 18 fields.</li>
+    <li>The sorting rules (<span class="mono">step4_triage.py</span>) and the website's grouping code.</li>
+    <li>Outside data catalogues and their documentation (sources at the end).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>1. Quality questions</h2>
+
+  <div class="q">
+    <div class="q-head"><h3>Q1 · Does the fake-candidate number count what the website shows as a candidate?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the false-alarm number trustworthy?</span></li>
+      <li><b>Focused</b><span>Which sorting labels reach a visitor as "something new", and does the test count all of them?</span></li>
+      <li class="smart"><b>SMART</b><span>In the empty-sky test (18 fields, 228 splits), how many fakes per field get a label the website groups as "candidate"? Is that within 10% of the 1.89 on the page?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>The website's filter (<span class="mono">static/app.js:6253</span>) puts CANDIDATE <i>and</i> KNOWN_STATIC_CHANGED in "candidate". The test (<span class="mono">null_test._count_candidates</span>) counts only CANDIDATE and POSSIBLE_UNKNOWN_ASTEROID.</span></div>
+      <div><b>Tidy</b><span>All 8,930 empty-sky detections re-sorted with the same rules, catalogues and dates. Rates are scaled to a full field the same way the test does it.</span></div>
+      <div><b>Analyse</b><span>The labels split as follows: static changed 4,321; bright-star 2,053; known variable 2,031; CANDIDATE 317; known mover 208. That is <b>27.4 fakes per field in the website's candidate group, against 1.89 on the page</b>. A further 12.0 per field show as "known variable" and 1.17 as "known mover", although nothing changed or moved.</span></div>
+      <div><b>Refine</b><span>The page must count what the website shows. Next question: what creates "static changed" fakes on catalogued stars? (Q10)</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q2 · Does the empty-sky test compare images the way the website does?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the empty-sky test a fair stand-in for the website?</span></li>
+      <li><b>Focused</b><span>How many images, from which detectors, go into each side of the comparison?</span></li>
+      <li class="smart"><b>SMART</b><span>Does each empty-sky split use the same number of images per side and the same 6 detectors as the website's visit comparison (12 against 12 for most fields)?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span><span class="mono">eligible_groups</span> groups by (visit, detector band). With 2 images per slot, each half is <b>1 image in 1 band</b>.</span></div>
+      <div><b>Analyse</b><span>The website stacks 12 images across 6 detectors per visit; the test compares 1 against 1. So noise, blur and wavelength all differ from what the website does. Per-field fake rates range from 13 to 242.</span></div>
+      <div><b>Refine</b><span>Build the empty-sky test from half of each visit's images across all detectors (6 against 6). Then repeat Q1 and Q8 in that mode.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q3 · Is a planted "S/N 5" source equally hard to find in every field?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Why does "planted sources found" range from 37% to 82% between fields?</span></li>
+      <li><b>Focused</b><span>Does the brightness label mean the same thing everywhere?</span></li>
+      <li class="smart"><b>SMART</b><span>For 30 brightening sources per field at nominal S/N 5 and 10, what signal does the difference map show at each source? Is the field-to-field spread within 1.5×?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>The evaluation's own <span class="mono">run_strict_injection</span>, with a hook reading the difference map at each planted source.</span></div>
+      <div><b>Analyse</b><span>Nominal S/N 5 comes out as <b>5.5 in TRAPPIST-1</b> and 7.0 in Quasar, but <b>60–340 in Andromeda, Crab and Whirlpool</b>. The test measures noise on the image itself, and in busy fields that "noise" includes galaxy and star structure, so the planted sources come out far brighter than labelled. Recall at nominal S/N 5 is 27% in TRAPPIST-1 and 100% in Andromeda.</span></div>
+      <div><b>Refine</b><span>Define S/N in difference-map units, so every field plants at the same real difficulty, and report each field's calibration factor.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q4 · How much of the planted-source test can SPHEREx physically pass?</h3><span class="pill crit">two thirds</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is 67% bad?</span></li>
+      <li><b>Focused</b><span>Which planted sources can't be found with SPHEREx's blur and our visit gaps?</span></li>
+      <li class="smart"><b>SMART</b><span>Of the 12,240 planted sources, what share move less than one blur width (about 11″) between visits? And what is recall on the rest, and on the rest at S/N ≥ 7?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>The test grid: 6 brightness levels; movers at 2, 5, 10 and 20 ″/yr; visit gaps of 0.45–1.0 years.</span></div>
+      <div><b>Analyse</b><span>Movers at 2 and 5 ″/yr shift only 1–5″, well below the 11″ blur. They are <b>4,080 of 12,240 sources (33%)</b>, and only 24.5% of them are found. On findable sources recall is <b>88.6%</b>, and <b>93.9% at S/N ≥ 7</b>. Brightening and fading: 94.9%. Movers at 10–20 ″/yr: 82.4%.</span></div>
+      <div><b>Refine</b><span>Report slow movers separately, as "below SPHEREx's resolution", instead of mixing them into the headline.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q5 · Did the new download make Quasar 3C273 worse?</h3><span class="pill ok">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Why did "planted sources found" fall from 69.3% to 67.3%?</span></li>
+      <li><b>Focused</b><span>Is the drop in one field, and is it caused by the images or by the code?</span></li>
+      <li class="smart"><b>SMART</b><span>With today's code, is Quasar's recall on the old image set within 5 points of its recall on the new set?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>Old images: 46.1%. New images: 47.9%. On 13 Nov only 12 of Quasar's 24 images were on disk, and that run gave 76%. Leaving Quasar out, recall barely moved (68.9% → 68.5%).</span></div>
+      <div><b>Refine</b><span>The old baseline came from an incomplete field. A gate needs per-field checks and must flag image-count changes.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q6 · Are the two visits really compared at the same wavelength?</h3><span class="pill crit">not everywhere</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Did the wavelength fix work?</span></li>
+      <li><b>Focused</b><span>Is the 0.012 limit (1.2% in wavelength) met per detector, and away from the field centre?</span></li>
+      <li class="smart"><b>SMART</b><span>For each field and detector, is the best-matched pair within 0.012 in ln λ at the centre? What share of image pairs stays within it 5′ off-centre, where most stars sit?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Archive footprints for every downloaded image, plus the wavelength-map tables in <span class="mono">lvf.py</span>.</span></div>
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>Best pair:</b> over the limit on at least one detector in <b>13 of 18 fields</b>. The worst is Epsilon Indi B at 0.164; Orion is over on 5 of 6 detectors.</li>
+          <li><b>All image pairs:</b> centre median 0.007–0.05. At 5′ off-centre, 46–100% of pairs exceed the limit, and the worst 10% reach 0.04–0.19.</li>
+          <li><b>The cause:</b> the limit only <i>sorts</i> images; nothing rejects a mismatched one, and wavelength is checked only at the centre.</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>Enforce the limit, or record the mismatch at every detection's own position, then ask how much of the "static changed" fakes it explains (Q10).</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q7 · Does the real-sky answer key test real movers and real changes?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>What does "known variables seen 7%" tell us?</span></li>
+      <li><b>Focused</b><span>Which real objects are in the answer key, and do we know they changed?</span></li>
+      <li class="smart"><b>SMART</b><span>How many real movers with ≥ 5″ displacement are in the key across 18 fields? And for how many of the 100 variables is a change between the two SPHEREx dates measured?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>Movers: 0.</b> Only Barnard's Star moves enough (5.6″), and it drops out because its saturated core is masked. Proxima moves 2.1″.</li>
+          <li><b>Variables:</b> 100, picked by a <i>visible-light</i> amplitude of at least 0.5 mag. Infrared amplitudes are usually smaller.</li>
+          <li><b>Measured changes:</b> none of the 100 has a change measured between the two visits.</li>
+          <li><b>Labels for these fields:</b> only 4 confirmed real changes and 22 confirmed steady stars.</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>Label every key star "changed / steady / unknown" from light curves taken during the SPHEREx visits. Add real movers using longer visit gaps.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q8 · Could v18 remove the fakes without losing real finds?</h3><span class="pill ok">yes (first measurement)</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Can the ML model improve these numbers?</span></li>
+      <li><b>Focused</b><span>If the sorting step showed a candidate only when v18 agrees, what would happen to fakes and to real finds?</span></li>
+      <li class="smart"><b>SMART</b><span>At v18 ≥ 0.5: does the website's candidate group in the empty-sky test fall below 1 per field, while at least 95% of found planted sources are kept?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>Website-candidate fakes go from <b>27.4 to 0.69</b> per field (−97%); "known variable" fakes from 12.0 to 0.16; all raw fakes from 59.1 to 1.87. Found planted sources kept: <b id="keep-rate-2">97.2%</b> of 4,312 (movers 96.6%, brightening 98.3%, fading 97.4%). Share of fakes scored ≥ 0.5, by label: CANDIDATE 11%, bright-star 4.6%, static changed 1.9%, known variable 1.3%, known mover 0%.</span></div>
+      <div><b>Refine</b><span>The empty-sky test isn't the website's comparison mode (Q2), and the planted sources resemble v18's simulated training data. Repeat both after C1 and on real changes (A4).</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q9 · Does the website feed v18 the same kind of data it learned from?</h3><span class="pill ok">yes</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is v18's score meaningful on the website?</span></li>
+      <li class="smart"><b>SMART</b><span>Can a classifier tell website detections from training detections in the same 18 fields, selected the same way (top 10 by S/N), at AUC ≤ 0.60?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span><b>AUC 0.46</b> (0.57 without matching the selection). It was 1.00 against the old live pipeline. Of 118 detections found by both pipelines, 103 get the same verdict.</span></div>
+      <div><b>Refine</b><span>Closed for the feature data. Still open: how accurate v18 is on real changes found by the website (only 4 confirmed changes exist here).</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q10 · What creates the "static changed" fakes on catalogued stars?</h3><span class="pill high">open</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Why do steady stars look changed when nothing changed?</span></li>
+      <li><b>Focused</b><span>Is it wavelength mismatch, blur mismatch, or crowding?</span></li>
+      <li class="smart"><b>SMART</b><span>For static-changed fakes, does the fractional change correlate (|r| ≥ 0.5) with the predicted change from wavelength mismatch × the star's spectral slope (Gaia BP−RP, WISE W1−W2)?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>Within one visit the two images always differ by about 2.3% in wavelength. Because it's the same everywhere, a field-level test is blind (correlation 0.00). The fake rate follows how crowded and bright the field is: 0 in Betelgeuse, Orion and SgrA, where everything is masked as bright-star, and 700 in Crab.</span></div>
+      <div><b>Refine</b><span>Answer per detection with feature E1 in the next cycle.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Problem register, major to minor</h2>
+  <p class="sub">Each problem is tagged with where it lives: <b>Test</b> (how the numbers are measured), <b>Detection</b> (finding changes), <b>Sorting</b> (the fixed rules that label detections), <b>v18</b> (the model), <b>Data</b> (inputs).</p>
+
+  <div class="group-label">Critical</div>
+  <div>
+    <div class="prob"><span class="id">P1</span><div class="body">
+      <div class="title"><strong>Test · The fake-candidate number counts the wrong thing</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>It counts CANDIDATE only. The website lists KNOWN_STATIC_CHANGED as a candidate too (<span class="mono">static/app.js:6253</span>).</li>
+        <li>Empty-sky fakes: 317 CANDIDATE against 4,321 static changed, which is 1.89 against 27.4 per field.</li>
+        <li>12.0 fakes per field are shown as "known variable" and 1.17 as "known mover", though nothing changed.</li>
+        <li>So the Accuracy page reports about 7% of what a visitor would see.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P2</span><div class="body">
+      <div class="title"><strong>Sorting · The ML score plays no part in what becomes a candidate</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Sorting uses catalogues only. A candidate means "no catalogue entry within the match radius".</li>
+        <li>With 700 to 50,000 Gaia stars around each field, most fakes land near a star and become "static changed", with the same top priority as a candidate.</li>
+        <li>v18 is computed and shown as a label, but nothing decides by it. Measured: v18 ≥ 0.5 would remove 97% of these fakes (Q8).</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P3</span><div class="body">
+      <div class="title"><strong>Test · The empty-sky test isn't the website's comparison</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>It compares 1 image against 1, in a single detector band. The website compares 12 stacked images against 12, across 6 detectors.</li>
+        <li>Noise, blur and wavelength all differ from the website's. Per-field rates range from 13 to 242.</li>
+        <li>v18's scores on these detections are outside its training mode, which is stacked images.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P4</span><div class="body">
+      <div class="title"><strong>Detection · The same-wavelength rule is not enforced</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>The 0.012 limit only sorts images. A mismatched image is still used if it's the closest available.</li>
+        <li>Wavelength is checked only at the field centre. A cut-out is 12′ wide, and the filter's wavelength changes across the detector.</li>
+        <li>Best pair over the limit on at least one detector in 13 of 18 fields (worst 0.164). Off-centre, the worst 10% of pairs reach 0.04–0.19.</li>
+        <li>With 2 images per slot, the stacked image mixes a well-matched and a poorly matched exposure.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P5</span><div class="body">
+      <div class="title"><strong>Test · The planted sources' brightness label isn't the same in every field</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Noise is measured on the image itself (<span class="mono">EVAL_SNR_MODE = "empirical"</span>), so galaxy and star structure count as noise.</li>
+        <li>"S/N 5" gives a signal of 5.5 (TRAPPIST-1) to 340 (Andromeda) in the difference map.</li>
+        <li>Busy fields are too easy and quiet fields are honest. Field recall of 37–82% mostly reflects this.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P6</span><div class="body">
+      <div class="title"><strong>Test · A third of the planted sources can't be found</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Movers at 2 and 5 ″/yr shift 1–5″ between visits, below SPHEREx's 11″ blur. They are 4,080 of 12,240 sources, and 24.5% are found.</li>
+        <li>The S/N 3 row sits below the 6σ cut by design. Its 51.6% recall comes only from busy fields (P5).</li>
+        <li>On findable sources recall is 88.6% (93.9% at S/N ≥ 7), but the page shows 67.3%.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">High</div>
+  <div>
+    <div class="prob"><span class="id">P7</span><div class="body">
+      <div class="title"><strong>Test · The answer key has no real movers</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>In all 18 fields only Barnard's Star moves ≥ 5″ between visits (5.6″), and it drops out because its saturated core is masked.</li>
+        <li>Proxima Cen moves 2.1″. No real mover is tested anywhere on the page.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P8</span><div class="body">
+      <div class="title"><strong>Test · "Known variables seen" doesn't know which stars changed</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Stars are picked by visible-light amplitude (VSX ≥ 0.5 mag). Infrared amplitudes are smaller for most types.</li>
+        <li>No star has a measured change between the two SPHEREx dates. A star at the same phase in both visits counts as a miss.</li>
+        <li>Only 4 confirmed real changes exist in these 18 fields.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P9</span><div class="body">
+      <div class="title"><strong>Detection · Movers are lost when only one blob is found, or when the blobs overlap</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>A mover whose second blob is below 6σ is labelled "brightening": 5–9 of 120 resolvable movers per field.</li>
+        <li>Short visit gaps make the two blobs overlap: Andromeda (0.45 yr) has 22 of 120 with a signal above 6σ but no detection within 1.5 pixels.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P10</span><div class="body">
+      <div class="title"><strong>Detection · Faint changes in quiet fields fall below 6σ</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>TRAPPIST-1: 44 of 120 resolvable movers are below 6σ.</li>
+        <li>Lowering the cut to 5σ alone adds 1.8 points of recall but 36% more fakes (1.89 → 2.57). This needs the ML filter (P2).</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P11</span><div class="body">
+      <div class="title"><strong>v18 · Untested on real changes the website finds</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>The 4 confirmed changes in these fields aren't in the website's top-10 lists, so none was scored by the website.</li>
+        <li>Training data is still 86% from the LMC (carried over from v18). The asteroid model isn't served.</li>
+        <li>The planted sources look like v18's simulated training data, so the 97.2% keep rate may be optimistic for real changes.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P12</span><div class="body">
+      <div class="title"><strong>Sorting · Bright-star masks hide whole fields</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>In Betelgeuse, Orion and SgrA, every empty-sky detection is labelled bright-star artefact (633, 180 and 378), with 0 of any other label.</li>
+        <li>The mask radius reaches 600″, so a real change anywhere in those fields can never become a candidate.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Medium</div>
+  <div>
+    <div class="prob"><span class="id">P13</span><div class="body">
+      <div class="title"><strong>Data · The 18 fields are famous objects, not a test set</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>Bright stars and nebulae dominate the fakes. There are few labelled changes, and very different numbers of images per field (4 to 12 per visit).</li>
+        <li>Quasar's earlier 76% came from 12 of its 24 images, so the baseline itself was unreliable.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P14</span><div class="body">
+      <div class="title"><strong>Test · The regression gate is blind to per-field changes</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>One fixed tolerance (0.02) on the overall recall. One field moved 28 points and caused the whole failure.</li>
+        <li>No check on image counts per field, and no per-category check.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P15</span><div class="body">
+      <div class="title"><strong>Test · The automatic threshold choice always fails</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>Raw empty-sky peaks are too many for any σ to meet the target, so 6σ is set by hand.</li>
+        <li>Fixed today: the record now states the 6σ in use instead of leaving it blank.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P16</span><div class="body">
+      <div class="title"><strong>Data · The download can wipe the star catalogues</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li><span class="mono">--skip-catalogs</span> overwrote Gaia, WISE and VSX with empty lists (restored from backup today).</li>
+        <li>Nothing guards against it.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Low / checked</div>
+  <div>
+    <div class="prob"><span class="id">P17</span><div class="body">
+      <div class="title"><strong>Checked and fine</strong><span class="pill ok">no action</span></div>
+      <ul>
+        <li>Website vs training features: AUC 0.46.</li>
+        <li>The fixed pipeline didn't hurt detection (68.9% → 68.5% without Quasar).</li>
+        <li>Blur width is the same everywhere (3.5–3.8 px).</li>
+        <li>The difference map is noise-calibrated in every field (spread 1.00).</li>
+        <li>The visit gap doesn't explain field recall (correlation 0.08).</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Data sources for v19</h2>
+  <ol class="ladder" style="margin-bottom:14px">
+    <li><b>Broad</b><span>Which outside data tells us what really happened in our fields?</span></li>
+    <li><b>Focused</b><span>Light curves taken <i>during</i> the SPHEREx visits; infrared variable types and amplitudes; real fast-moving stars; the exact wavelength at each pixel.</span></li>
+    <li class="smart"><b>Precise</b><span>For each of the 100 answer-key stars: a brightness measurement within ±3 days of both SPHEREx dates. Plus at least 5 real movers, and the wavelength at every detection's position.</span></li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Fixes</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>ATLAS forced photometry</b> (2015 to now, whole sky, any position; free registration)</td><td>Brightness at any position and date, so we know whether each star changed between the two SPHEREx dates. Also covers dates after ZTF stops.</td><td>P8</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>ASAS-SN Sky Patrol v2</b> (111 M targets, g &lt; 18, still updated; Python client; ask the team for more than 100 objects)</td><td>Same purpose, for bright stars. Most answer-key variables are brighter than mag 14.</td><td>P8</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>ZTF DR24</b> (released 22 Jan 2026, observations to 22 Oct 2025, north of −30°) and <b>ZVAR DR1</b> (ZTF variability archive, Nov 2026)</td><td>Light curves overlapping the first SPHEREx visits; variable classes in the north</td><td>P8, P11</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>VarWISE</b> (Paz et al. 2026, IRSA): 457,080 high-confidence and 1.9 M extended infrared variables, with type and period, from NEOWISE 2010–2024</td><td>Infrared amplitudes instead of visible-light ones; variables outside the LMC; star types for steady comparison stars. NEOWISE ended in 2024, so it can't confirm changes during SPHEREx.</td><td>P8, P11</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>CatWISE2020</b> (1.89 B sources with infrared motions) with <b>Gaia DR3</b></td><td>Real fast-moving stars. Across the DR1 → QR3 gap (about 1 year), stars faster than about 5 ″/yr give testable shifts.</td><td>P7</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>SPHEREx per-pixel spectral calibration</b> (Hui et al. 2026, IPAC: band centre for every pixel, 68 sub-channels per detector)</td><td>The exact wavelength at every star's position, not just the centre</td><td>P4, Q10</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>Our own website-mode empty-sky detections</b> (8,930 today; more once C1 is done)</td><td>Thousands of real fakes, across every sorting label, as negatives</td><td>P1–P3</td><td><span class="pill ok">first choice</span></td></tr>
+      <tr><td><b>Gaia DR4</b> (planned 2 Dec 2026)</td><td>Light curves for steady and variable stars (Gaia stopped observing in Jan 2025)</td><td>P8, P11</td><td><span class="pill ok">use when out</span></td></tr>
+      <tr><td><b>Kaggle</b> (searched again)</td><td>No real/bogus difference-image data. PLAsTiCC is simulated light curves, not images.</td><td>—</td><td><span class="pill crit">skip</span></td></tr>
+      <tr><td><b>ZTF braai training set</b></td><td>About 30,000 labelled optical cut-outs, but not confirmed public, and from a different instrument and wavelength.</td><td>—</td><td><span class="pill med">only if obtained</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>4. Data-centric plan for v19 (no training yet)</h2>
+  <div class="grid2">
+    <div class="op">
+      <h3><span class="pill ir">Clean</span></h3>
+      <ul>
+        <li><b>C1</b> Rebuild the empty-sky test in website mode: split each visit's images into halves across all detectors (6 against 6). <i>Done when</i> it compares the same way the website does. (P3)</li>
+        <li><b>C2</b> Enforce the wavelength limit at each detection's own position, or flag the detection, and store the mismatch with every detection. <i>Done when</i> at least 16 of 18 fields pass on every detector. (P4)</li>
+        <li><b>C3</b> The download must refuse to replace non-empty catalogues with empty ones, with a test. (P16)</li>
+        <li><b>C4</b> Move slow movers (below the blur) out of the headline into their own row. (P6)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Label consistently</span></h3>
+      <ul>
+        <li><b>L1</b> One meaning of "candidate" in the website, the test and the model: CANDIDATE, static changed and possible unknown asteroid. (P1)</li>
+        <li><b>L2</b> One meaning of S/N: measured in difference-map units for planted sources, detection and model features. Report each field's calibration factor. (P5)</li>
+        <li><b>L3</b> Separate "catalogued variable" from "changed between these visits": label every key star changed, steady or unknown, from ATLAS, ASAS-SN and ZTF at the two SPHEREx dates plus SPHEREx brightness measurement. (P8)</li>
+        <li><b>L4</b> Label movers by shift against the blur: resolvable (≥ 11″), partial (3–11″), unresolvable (&lt; 3″). (P6, P7)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Augment</span></h3>
+      <ul>
+        <li><b>A1</b> Website-mode empty-sky fakes as training negatives, every label included, weighted by field. (P1–P3)</li>
+        <li><b>A2</b> Planted sources focused on quiet fields near the cut (true S/N 5–8), where the decision is hard. (P5, P10)</li>
+        <li><b>A3</b> Real movers: the fastest stars over the longest visit gaps (DR1 → QR3). <i>Done when</i> at least 5 are in the answer key. (P7)</li>
+        <li><b>A4</b> Real changes through the website path: run the website pipeline on fields full of known variables (LMC and bulge fields from the v18 labels). <i>Done when</i> at least 100 confirmed changes are scored by the website pipeline. (P11, P13)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Engineer features</span></h3>
+      <ul>
+        <li><b>E1</b> Expected fake change from wavelength mismatch: mismatch at the detection × the star's spectral slope (Gaia BP−RP, WISE W1−W2). (P4, Q10)</li>
+        <li><b>E2</b> Local noise check: difference-map scatter in a ring around the detection. (P5)</li>
+        <li><b>E3</b> Mover shape: shift divided by blur width, and the second blob's S/N. (P9)</li>
+        <li><b>E4</b> Distance to a bright star in units of that star's mask radius, so the model learns the halo instead of the hard mask. (P12)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Algorithm changes for v19</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Why, in SPHEREx-Lens terms</th><th>Fixes</th></tr></thead>
+    <tbody>
+      <tr><td><b>M1</b> The sorting step uses the score: a detection is shown as a candidate only when v19 agrees; otherwise it's "low confidence"</td><td>Measured on v18: 27.4 → 0.69 fakes per field, keeping 97.2% of found planted sources</td><td>P1, P2</td></tr>
+      <tr><td><b>M2</b> Detect at 5σ, then filter with the model, with the cut chosen at an equal fake rate</td><td>Finds more faint changes without more fakes reaching visitors</td><td>P10</td></tr>
+      <tr><td><b>M3</b> Mover pairing accepts a second blob at ≥ 3σ when the first is ≥ 6σ</td><td>Recovers movers now labelled "brightening"</td><td>P9</td></tr>
+      <tr><td><b>M4</b> Bright-star handling: a measured halo profile per detector instead of a fixed radius up to 600″, plus feature E4</td><td>Real changes near bright stars can be reported at all</td><td>P12</td></tr>
+      <tr><td><b>M5</b> Gate on honest numbers: findable planted sources, per category, per field, with an image-count check</td><td>One incomplete field can't fake an improvement or a regression</td><td>P13, P14</td></tr>
+      <tr><td><b>M6</b> Training rows come from the website path, reusing today's website-test scripts</td><td>Keeps the 0.46 result true as the pipeline changes</td><td>P11</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. Targets for v19</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th class="r">Today</th><th class="r">v19 target</th></tr></thead>
+    <tbody>
+      <tr><td>Website-candidate fakes per field (empty-sky test in website mode)</td><td class="num r">27.4 (1-vs-1 test)</td><td class="num r">≤ 1.0</td></tr>
+      <tr><td>Page's fake number counts the website's candidate group</td><td class="num r">no</td><td class="num r">yes</td></tr>
+      <tr><td>Planted sources found, findable only</td><td class="num r">88.6%</td><td class="num r">≥ 92%</td></tr>
+      <tr><td>Planted, findable, true S/N ≥ 7, quiet fields</td><td class="num r">not measured</td><td class="num r">≥ 90%</td></tr>
+      <tr><td>S/N label spread between fields</td><td class="num r">60×</td><td class="num r">≤ 1.5×</td></tr>
+      <tr><td>Fields with every detector within the wavelength limit</td><td class="num r">5 / 18</td><td class="num r">≥ 16 / 18</td></tr>
+      <tr><td>Real movers in the answer key</td><td class="num r">0</td><td class="num r">≥ 5</td></tr>
+      <tr><td>Key variables with a measured change between visits</td><td class="num r">0 / 100</td><td class="num r">100 / 100 labelled; ≥ 80% of the changed ones seen</td></tr>
+      <tr><td>Confirmed real changes scored through the website pipeline</td><td class="num r">0 (4 exist)</td><td class="num r">≥ 100</td></tr>
+      <tr><td>Found planted sources kept by the model filter</td><td class="num r" id="keep-rate-3">97.2%</td><td class="num r">≥ 95%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub"><b>Blockers:</b></p>
+  <ul class="sub">
+    <li>ATLAS needs a free account, which is yours to make.</li>
+    <li>ASAS-SN asks to be contacted for more than 100 objects.</li>
+    <li>Using the score in the sorting step (M1) changes what visitors see, so it is your decision and your deployment.</li>
+    <li>VarWISE, CatWISE and SPHEREx data come through IRSA, which has had outages.</li>
+    <li>Gaia DR4 is due 2 Dec 2026.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Limits of this review</h2>
+  <ul>
+    <li>The model-filter numbers (Q8) come from the 1-against-1 empty-sky test, which isn't v18's training mode. They must be repeated after C1.</li>
+    <li>Planted sources are clean simulated blurs, similar to v18's simulated training data, so the keep rate may be optimistic for real changes.</li>
+    <li>Wavelengths come from archive footprints and the wavelength-map tables (median error 0.27%), not per-pixel calibration.</li>
+    <li>The cause of "static changed" fakes (Q10) isn't proven yet. Wavelength mismatch is a measured suspect.</li>
+    <li>No model was trained or retrained.</li>
+  </ul>
+</section>
+
+<footer>
+  <div><b>Sources:</b>
+    <a href="https://irsa.ipac.caltech.edu/data/WISE/VarWISE/overview.html">VarWISE overview (IRSA)</a> ·
+    <a href="https://arxiv.org/pdf/2605.19059">Paz et al. 2026, VarWISE</a> ·
+    <a href="https://arxiv.org/pdf/2012.13084">CatWISE2020 (Marocco et al.)</a> ·
+    <a href="https://ipac.caltech.edu/doi/10.26131/IRSA551">CatWISE2020 at IRSA</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/dr24/">ZTF DR24</a> ·
+    <a href="https://arxiv.org/pdf/2611.16166">ZVAR DR1</a> ·
+    <a href="https://github.com/lukeshingles/atlasserver">ATLAS forced photometry server</a> ·
+    <a href="https://arxiv.org/abs/2304.03791v1">ASAS-SN Sky Patrol v2 (Hart et al.)</a> ·
+    <a href="https://www.astronomy.ohio-state.edu/asassn/public">ASAS-SN public data</a> ·
+    <a href="https://arxiv.org/pdf/2602.09139">Spectral response of SPHEREx (Hui et al.)</a> ·
+    <a href="https://arxiv.org/pdf/2611.12846">SPHEREx LVF forward modelling</a> ·
+    <a href="https://arxiv.org/pdf/1907.11259">ZTF braai (Duev et al.)</a> ·
+    <a href="https://arxiv.org/pdf/1810.00001v1">PLAsTiCC</a> ·
+    <a href="https://www.kaggle.com/datasets/divyansh22/dummy-astronomy-data">Kaggle (closest hit, not suitable)</a>
+  </div>
+  <div>Analysis: <span class="mono">C:\Users\User\spherex-ml\v19\investigate\</span> (snrloss, moverfail, lvf_offcentre, lvf_null, ml_filter_null, ml_filter_inj) and <span class="mono">v19\webtest\</span>.</div>
+</footer>
+</div>

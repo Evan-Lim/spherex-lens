@@ -1,0 +1,547 @@
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · data-centric review · real changing stars · 26 Nov 2026</div>
+  <h1>Why the candidate lost to v18, and what data would fix real-change detection</h1>
+  <p class="lede sub">Every problem in how SPHEREx-Lens detects real changing stars, from the most to the least serious, measured with data. Covers why the rejected candidate model was worse than v18, the data sources to collect next, and the data work before the next v19 attempt. No model was trained for this review.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p><b>v18 partly learned "looks like the LMC sky = changing star".</b> In its training data, 86% of the changing-star rows come from the Large Magellanic Cloud but only 9% of the non-changing rows. Sky position alone (ecliptic latitude) separates the two at AUC 0.88. Held out, v18 catches 48 of 50 changing stars in the LMC but only 14 of 27 elsewhere.</p>
+    <p><b>The root cause is SPHEREx's observing pattern, not a lack of variable stars elsewhere.</b> The LMC sits next to the south ecliptic pole, which SPHEREx passes over and over: 52–64 visit pairs per patch, against 3 in the Galactic bulge. Each extra visit pair turns the same LMC stars into more training rows.</p>
+    <p><b>The candidate model lost for three data reasons:</b></p>
+    <ul>
+      <li>It got no new real changing stars.</li>
+      <li>Its 5,807 new "fake" examples can be recognised by how they were made (two halves of one visit), so the model learned that recipe instead of what junk looks like.</li>
+      <li>Its new colour measurement recognises star <i>type</i> (red giants), not change.</li>
+    </ul>
+    <p><b>The fix is data, not a new algorithm:</b></p>
+    <ul>
+      <li>Count each star once.</li>
+      <li>Add steady stars inside the LMC.</li>
+      <li>Add changing stars outside it, from the north ecliptic pole and many bulge and Milky Way fields.</li>
+      <li>Confirm each label with light curves taken on the SPHEREx dates.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Why the candidate was worse than v18</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Reason</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>W1</td><td><b>No new real changing stars.</b> The 226 "website path" changing rows are the same 56 stars v18 already learned from.</td><td class="num">0 new changing stars; 5,807 new non-changes; 1,820 synthetic</td></tr>
+      <tr><td>W2</td><td><b>The fakes are recognisable by how they were made.</b> Two halves of one visit carry a built-in 2.3% wavelength gap and different bright-star geometry.</td><td class="num">Fakes vs real non-changing stars: AUC 0.95 (bright-star distance 57%, wavelength gap 26% of the decision)</td></tr>
+      <tr><td>W3</td><td><b>The fakes are from different sky.</b> They come from the 18 website fields; real changes are mostly LMC.</td><td class="num">Fakes vs real changes: AUC 0.98, three quarters of it from ecliptic latitude</td></tr>
+      <tr><td>W4</td><td><b>The new colour measurement recognises star type.</b> W1−W2 colour picks out red giants.</td><td class="num">Alone separates changing vs non-changing at AUC 0.92; missing for 72% of fakes but 4% of real changes</td></tr>
+      <tr><td>W5</td><td><b>Too much weight on made-up examples.</b> Fakes got the same total weight as all real stars, planted sources half of it.</td><td class="num">At equal fakes: real stars 41 vs v18's 43; steady stars flagged 27 vs 7</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>How this review was done</h2>
+  <div class="cycle" aria-label="Analysis cycle">
+    <span class="s">Initial question</span><span class="a">→</span><span class="s">Explore data</span><span class="a">→</span><span class="s">Tidy data</span><span class="a">→</span><span class="s">Analyse</span><span class="a">→</span><span class="s">Refine question</span><span class="a">↺</span>
+  </div>
+  <p class="sub">Examined:</p>
+  <ul class="sub">
+    <li>v18's 623 labelled real-sky rows (281 changing, 77 stars) with v18's own held-out scores.</li>
+    <li>The website-path rows: 404 labelled, 5,807 empty-sky fakes, 1,820 planted.</li>
+    <li>Shortcut tests: classifiers trained to tell data sources apart, and single measurements tested inside each sky region.</li>
+    <li>Visit counts per sky patch.</li>
+    <li>VarWISE queried live at IRSA for 46 candidate fields.</li>
+    <li>The ATLAS labelling results, and the OGLE catalogue documentation.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>1. Quality questions</h2>
+
+  <div class="q">
+    <div class="q-head"><h3>Q1 · Does v18 depend on where in the sky a star is?</h3><span class="pill crit">yes</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is v18 fair to all kinds of sky?</span></li>
+      <li><b>Focused</b><span>Are changing and non-changing training stars from the same places?</span></li>
+      <li class="smart"><b>SMART</b><span>On v18's 623 labelled rows: what share of each class is in the LMC? Does sky position alone separate them at AUC ≥ 0.80? And does held-out recall in the LMC differ from elsewhere by more than 15 points?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>The 623 rows with patch names, v18's held-out scores and its 61 measurements.</span></div>
+      <div><b>Tidy</b><span>Split into LMC (273 rows) and elsewhere (350 rows); one AUC per measurement overall and inside each region.</span></div>
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>Class balance by region:</b> changing rows are 86% LMC (243/281); non-changing rows only 9% (30/342).</li>
+          <li><b>Sky position:</b> ecliptic latitude alone separates the two at AUC 0.88. Changing stars have a median of 85°, non-changing ones 7°.</li>
+          <li><b>Strong only across regions:</b> a crowding measurement ("ctx2") scores 0.85 overall but 0.50 (chance) inside other regions.</li>
+          <li><b>Held-out recall:</b> LMC 48/50 stars (96%), elsewhere 14/27 (52%).</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>Next questions: why is the LMC so dominant (Q2), and which measurements are location in disguise? Fix: steady stars inside the LMC, changing stars outside it, and region-balanced tests.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q2 · Why does the LMC dominate the changing-star labels?</h3><span class="pill crit">observing pattern</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Are there simply more variable stars in the LMC?</span></li>
+      <li><b>Focused</b><span>How many SPHEREx visit pairs does each patch have, and how many rows does each star produce?</span></li>
+      <li class="smart"><b>SMART</b><span>Per patch: visit pairs, catalogued variables (VarWISE), and changing rows. Is the rows-per-star ratio in the LMC at least 3× that elsewhere?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Visit pairs from the website-path runs; VarWISE counts within 0.1° of each patch; changing rows per patch.</span></div>
+      <div><b>Analyse</b><span>LMC_Bar_W: 64 visit pairs, 111 changing rows from 16 stars (6.9 per star). LMC_South: 52 pairs, 84 rows from 9 stars (9.3 per star). Bulge patches: 3 pairs, 1–7 rows, about 1.4 per star. VarWISE doesn't show a variable-star deficit outside the LMC: the extended catalogue has 15–36 variables per bulge or cluster cut-out (294 in LMC_Bar_W, 46 in LMC_South).</span></div>
+      <div><b>Refine</b><span>The LMC is next to the south ecliptic pole, which SPHEREx revisits constantly. The north ecliptic pole gets the same treatment and holds Milky Way stars: it's the best "second LMC". Training should count stars, not visit pairs.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q3 · Which kinds of changing star are missing?</h3><span class="pill crit">most kinds</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Does the model know all kinds of variable star?</span></li>
+      <li><b>Focused</b><span>How are the 77 changing stars spread over type, brightness, direction and size of change?</span></li>
+      <li class="smart"><b>SMART</b><span>Is every type with ≥ 10 stars caught at ≥ 80% (held out)? Are bright (G &lt; 14) changing stars caught at ≥ 80%?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>By type:</b> long-period giants 62 stars (52 caught); eclipsing binaries 7 (4 caught); pulsators 6 (5); eruptive 2 (1). No young stars, no flares, no supernovae, no quasars.</li>
+          <li><b>By brightness:</b> bright changing stars (G &lt; 14) 6/14 caught; 14–16: 33/34; fainter than 17: 10/10.</li>
+          <li><b>Direction:</b> balanced enough (59 got brighter, 37 fainter).</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>Bright stars and every non-giant type need examples. The strongly varying young star RW Aurigae scores only 0.34 for the same reason.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q4 · Are the non-changing examples like the changing ones in everything except change?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the comparison fair?</span></li>
+      <li><b>Focused</b><span>Do the two classes differ in brightness and region?</span></li>
+      <li class="smart"><b>SMART</b><span>In every brightness band holding ≥ 20 changing rows, are there at least as many non-changing rows?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>Non-changing rows: 235 brighter than G 14, 101 at 14–16, but only 5 fainter than G 16. Changing rows: 151 at 14–16 and 105 fainter than 16. In the faint band there's 1 non-changing row per 21 changing ones.</span></div>
+      <div><b>Refine</b><span>The model can learn "faint = changing". Faint steady stars must be added, especially in the LMC and at the north ecliptic pole.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q5 · Are the empty-sky fakes a fair kind of "not a change"?</h3><span class="pill crit">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Did the new fakes teach the model what junk looks like?</span></li>
+      <li><b>Focused</b><span>Can the fakes be recognised from how they were made?</span></li>
+      <li class="smart"><b>SMART</b><span>Can a classifier tell the fakes from real-pair non-changing stars (held out by field) at AUC ≤ 0.65? If not, which measurements give them away?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>AUC 0.95: the fakes are easy to recognise. The give-aways are bright-star distance (57%) and the wavelength gap (26%); every half-visit pair has the same 2.3% gap. Against real changes the fakes give AUC 0.98, mostly from sky position.</span></div>
+      <div><b>Refine</b><span>Use fakes made from <i>real visit pairs</i> (detections on steady stars between two visits) instead of half-visit splits. Match their wavelength gap, and give them a small weight.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q6 · Do the 11 new measurements describe change, or star type?</h3><span class="pill high">mostly type</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Did the new measurements help?</span></li>
+      <li class="smart"><b>SMART</b><span>Does any new measurement separate changing from non-changing stars at AUC ≥ 0.80 on its own, or have a missing rate that differs by more than 20 points between classes?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>W1−W2 colour:</b> AUC 0.92 on its own (red giants), and missing for 72% of fakes vs 4% of changing stars.</li>
+          <li><b>Signal against local noise:</b> 0.77.</li>
+          <li><b>Opposite-sign signal nearby:</b> 0.82.</li>
+          <li><b>Bright-star halo:</b> missing for 96% of changing stars vs 44% of fakes.</li>
+          <li><b>Wavelength mismatch:</b> only 0.58–0.66.</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>Drop star-type measurements (raw colours) from the change decision. Keep wavelength mismatch only as <i>expected fake change</i>, mismatch × the star's spectral slope compared with the measured change, not as a raw value. Add explicit "missing" flags.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q7 · How many changes can outside light curves confirm?</h3><span class="pill high">few so far</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Can other telescopes tell us which stars really changed?</span></li>
+      <li class="smart"><b>SMART</b><span>Of the 198 catalogued variables in the 18 website fields, how many can ATLAS label changed or steady between the two SPHEREx dates? Is it at least 50%?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>Labelled:</b> 32 of 198 (16%), 30 steady and 2 changed.</li>
+          <li><b>Too bright for ATLAS:</b> about 70.</li>
+          <li><b>ATLAS measurement failed:</b> 53, in the Orion Nebula and the crowded SgrA field.</li>
+          <li><b>Too small or noisy to call:</b> 45.</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>ATLAS works for faint stars in quiet fields. Bright stars need ASAS-SN or TESS. Crowded fields need SPHEREx's own wavelength-matched brightness measurement (the Track 4 method), which already labelled the 77 stars.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q8 · Can VarWISE alone supply changing stars outside the LMC?</h3><span class="pill high">no</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Where do we find many changing stars outside the LMC?</span></li>
+      <li class="smart"><b>SMART</b><span>Within one SPHEREx cut-out (0.1° radius), how many high-confidence VarWISE variables with an infrared amplitude ≥ 0.2 mag are there in 38 existing and 8 new candidate fields? Is it ≥ 10 in at least 5 fields?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>0–10 per field: SMC_Bar 10, Bulge_North 4, Cygnus plane 4, most bulge fields 0–1. The extended catalogue gives 15–36 per field. The LMC itself has only 3–7 high-confidence variables, yet Track 4 found 16 changing stars in one LMC patch using OGLE.</span></div>
+      <div><b>Refine</b><span>VarWISE helps for type and infrared amplitude, but OGLE (bulge, SMC) and ZTF / ASAS-SN (Milky Way) find far more variables per field. The yield comes from <i>many fields with few visits</i> plus the <i>north ecliptic pole with many visits</i>.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q9 · Are the labels consistent?</h3><span class="pill high">not yet</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Does "changed" mean the same thing everywhere?</span></li>
+      <li class="smart"><b>SMART</b><span>Do the label rules agree on the definition of change (≥ 10% at ≥ 3σ, SPHEREx band), and how many detections sit in no class?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b>
+        <ul>
+          <li><b>Track 4:</b> "changed" means ≥ 10% at ≥ 3σ, measured in SPHEREx's own band at matched wavelength.</li>
+          <li><b>ATLAS:</b> "changed" means ≥ 0.10 mag at ≥ 3σ, measured in visible light.</li>
+          <li><b>Unused detections:</b> 2,342 "grey zone" rows (changes too uncertain to call) and 8,977 unlabelled website-path detections.</li>
+          <li><b>Quiet variables count as "not changed":</b> catalogued variables measured as quiet count as non-changing, though some changed below 10%.</li>
+        </ul>
+      </div>
+      <div><b>Refine</b><span>One label rule, in SPHEREx's band, with visible-light labels converted by star type. Grey-zone rows get soft labels (their measured probability of change), not a hard 0 or 1.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q10 · Does the detector even find the changing stars?</h3><span class="pill high">63%</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the model the only limit?</span></li>
+      <li class="smart"><b>SMART</b><span>Of the labelled changing stars, what share does the website's own detection find at 6σ, and how much do red/blue stacks add?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>Website-style detection finds 44 of 70 labelled changes in 6 patches (63%). Adding red (D4–D6) and blue (D1–D3) stacks raises it to 56 of 70 (80%), at twice the raw detections. Very red objects drown in the 6-detector stack (WISE 0855: 0.2σ there vs 4–5σ in D5).</span></div>
+      <div><b>Refine</b><span>The next model must be trained on the detections the website will actually make. If red/blue stacks are added, training data must come from them too.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Problem register, major to minor</h2>
+
+  <div class="group-label">Critical</div>
+  <div>
+    <div class="prob"><span class="id">P1</span><div class="body">
+      <div class="title"><strong>The model partly learned sky position</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Changing rows are 86% LMC; non-changing rows 9%.</li>
+        <li>Ecliptic latitude alone gives AUC 0.88 (medians 85° vs 7°).</li>
+        <li>Crowding measures give 0.85 overall but 0.50 inside a region.</li>
+        <li>Held out: LMC 96% of stars, elsewhere 52%.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P2</span><div class="body">
+      <div class="title"><strong>Rows counted per visit pair, not per star</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>LMC patches have 52–64 visit pairs; bulge patches 3.</li>
+        <li>One LMC star gives 7–9 rows; a bulge star about 1.4.</li>
+        <li>The model sees 281 "changing" rows but only 77 distinct stars; 7 stars carry ≥ 10 rows each (up to 29).</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P3</span><div class="body">
+      <div class="title"><strong>Almost no steady stars inside the LMC, and almost no changing stars outside it</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>LMC: 243 changing vs 30 non-changing rows.</li>
+        <li>Elsewhere: 38 changing vs 312 non-changing rows.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P4</span><div class="body">
+      <div class="title"><strong>One kind of changing star</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>62 of 77 changing stars are long-period giants.</li>
+        <li>7 eclipsing binaries (4 caught), 6 pulsators, 2 eruptive.</li>
+        <li>No young stars, flares, supernovae or quasars.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P5</span><div class="body">
+      <div class="title"><strong>Brightness differs by class</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Fainter than G 16: 105 changing rows vs 5 non-changing.</li>
+        <li>Bright changing stars (G &lt; 14) caught only 6/14.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">High</div>
+  <div>
+    <div class="prob"><span class="id">P6</span><div class="body">
+      <div class="title"><strong>Empty-sky fakes are recognisable by their recipe</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Half-visit fakes vs real non-changing stars: AUC 0.95.</li>
+        <li>Built-in 2.3% wavelength gap.</li>
+        <li>Different fields from the real changes (AUC 0.98).</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P7</span><div class="body">
+      <div class="title"><strong>Star-type measurements stand in for change</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>W1−W2 colour alone gives AUC 0.92, with very different missing rates by class.</li>
+        <li>v18's own "bright star magnitude" gives 0.91 overall but 0.63 outside the LMC.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P8</span><div class="body">
+      <div class="title"><strong>Few confirmed labels from outside light curves</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>ATLAS labelled 32 of 198 key variables.</li>
+        <li>Bright stars saturate; nebulae and crowded fields fail.</li>
+        <li>ZTF stops on 22 Oct 2025 and covers only the north.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P9</span><div class="body">
+      <div class="title"><strong>The detector misses a third of real changes</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>63% found with the 6-detector stack; 80% with red/blue stacks added.</li>
+        <li>Very red objects vanish in the full stack.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P10</span><div class="body">
+      <div class="title"><strong>Labels mean different things</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>SPHEREx-band 10% (Track 4) vs visible 0.10 mag (ATLAS).</li>
+        <li>2,342 grey-zone rows unused.</li>
+        <li>Quiet catalogued variables treated as certain non-changes.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Medium</div>
+  <div>
+    <div class="prob"><span class="id">P11</span><div class="body">
+      <div class="title"><strong>Too few non-LMC test stars to measure progress</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>27 held-out changing stars outside the LMC: a 95% range of about ±19 points.</li>
+        <li>A real gain can't be told from luck.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P12</span><div class="body">
+      <div class="title"><strong>Weights not tied to how real a source is</strong><span class="pill med">medium</span></div>
+      <ul><li>Equal total weight for 5,807 made-up fakes and all real stars; synthetic planted sources at half.</li></ul>
+    </div></div>
+    <div class="prob"><span class="id">P13</span><div class="body">
+      <div class="title"><strong>Website shows only catalogued-star changes as "variable"</strong><span class="pill med">medium</span></div>
+      <ul><li>Changes away from any catalogued star never take the variable path, so new variables are only "candidates".</li></ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Low</div>
+  <div>
+    <div class="prob"><span class="id">P14</span><div class="body">
+      <div class="title"><strong>Training images differ slightly from the website's</strong><span class="pill ok">low</span></div>
+      <ul><li>Track 4 matched wavelengths more strictly (0.006 vs 0.012) and used every matching image. The website uses 1–2 per detector. Features still look alike (AUC 0.46).</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Data sources for real changing stars</h2>
+  <ol class="ladder" style="margin-bottom:14px">
+    <li><b>Broad</b><span>Where can we get more real changing and steady stars?</span></li>
+    <li><b>Focused</b><span>Stars outside the LMC (Milky Way, bulge, SMC, north ecliptic pole), steady stars inside the LMC, bright stars, non-giant types, and light curves on the SPHEREx dates.</span></li>
+    <li class="smart"><b>Precise</b><span>For the next attempt: ≥ 150 changing stars outside the LMC (now 27) across ≥ 4 types with ≥ 15 stars each, ≥ 150 steady LMC stars (now 30 rows), ≥ 100 steady stars fainter than G 16 (now 5 rows), each label confirmed in the SPHEREx band.</span></li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Fixes</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><b>SPHEREx itself</b>: north ecliptic pole region, via NASA's public AWS copy</td><td>Many visits, like the LMC, but Milky Way stars, with fast downloads. Labels from SPHEREx's own matched-wavelength brightness (Track 4 method).</td><td>P1–P3</td><td><span class="pill ok">ready (AWS checked: HTTP 200)</span></td></tr>
+      <tr><td><b>SPHEREx itself</b>: many bulge, SMC, Milky Way plane and cluster cut-outs</td><td>Each field adds a few changing stars (15–36 catalogued variables per cut-out)</td><td>P1, P3, P4</td><td><span class="pill ok">ready</span></td></tr>
+      <tr><td><b>OGLE Collection of Variable Stars</b> (whole collection public)</td><td>Bulge: over 450,000 eclipsing binaries and 38,000 RR Lyrae. Whole collection: 404,000 long-period variables and 526,000 eclipsing binaries, with periods. Phase prediction says which stars <i>should</i> have changed on the SPHEREx dates.</td><td>P3, P4</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>OGLE photometric maps</b> (LMC, SMC, bulge)</td><td>Mean brightness of every star, to pick steady comparison stars inside the LMC and in the bulge</td><td>P3, P5</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>VarWISE</b> (IRSA; 457,080 high-confidence + 1.9 M extended)</td><td>Type, period and <b>infrared</b> amplitude for each star, to pick stars likely to change visibly in SPHEREx's band</td><td>P4, P10</td><td><span class="pill ok">use (queried live)</span></td></tr>
+      <tr><td><b>ATLAS forced photometry</b> (your account)</td><td>Changed / steady on the SPHEREx dates for faint stars in quiet fields</td><td>P8</td><td><span class="pill ok">working</span></td></tr>
+      <tr><td><b>ASAS-SN Sky Patrol v2</b></td><td>Light curves for bright stars (where ATLAS saturates), still observing</td><td>P5, P8</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>ZTF DR24</b> (to 22 Oct 2025) + <b>ZTF variability archive</b></td><td>Northern changes during the first SPHEREx visits; classes for Milky Way variables</td><td>P4, P8</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>TESS full-frame light curves</b></td><td>Bright stars, and its long-watched zones overlap the ecliptic poles</td><td>P5, P8</td><td><span class="pill med">to verify coverage of the SPHEREx dates</span></td></tr>
+      <tr><td><b>Gaia DR3 variability</b> (2022) and <b>Gaia DR4</b> (due 2 Dec 2026)</td><td>DR3: millions of classified variables. DR4: light curves for every star, the best proof of <i>steady</i> (no change over about 10 years).</td><td>P3, P5</td><td><span class="pill ok">DR3 now, DR4 when out</span></td></tr>
+      <tr><td><b>Kaggle</b></td><td>Searched three times this project: no SPHEREx, real/bogus, or contemporaneous light-curve data. Classification sets are optical and unrelated to the SPHEREx dates.</td><td>—</td><td><span class="pill crit">skip</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>4. Data-centric plan (no training yet)</h2>
+  <div class="grid2">
+    <div class="op">
+      <h3><span class="pill ir">Clean</span></h3>
+      <ul>
+        <li><b>C1</b> One row per star per <i>distinct</i> visit gap (or weight 1/pairs per star), so constantly revisited patches stop dominating. <i>Done when</i> no star carries more than 5% of the changing weight. (P2)</li>
+        <li><b>C2</b> Remove sky-position measurements (ecliptic latitude, raw crowding) from the change decision; keep them only for asteroid work. <i>Done when</i> no single measurement exceeds AUC 0.70 inside both LMC and non-LMC subsets for the wrong reason. (P1, P7)</li>
+        <li><b>C3</b> Explicit "missing" flags for every new measurement. <i>Done when</i> missing rates differ by &lt; 20 points between classes. (P7)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Label consistently</span></h3>
+      <ul>
+        <li><b>L1</b> One rule: changed = SPHEREx-band change ≥ 10% at ≥ 3σ at matched wavelength. Visible-light labels converted by star type (e.g. long-period giants vary about 3× less in the infrared). (P10)</li>
+        <li><b>L2</b> Grey-zone rows get soft labels (the measured probability of change), not dropped. (P10)</li>
+        <li><b>L3</b> "Quiet" catalogued variables labelled steady only if the change is below 5% at 3σ; otherwise grey. (P10)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Augment</span></h3>
+      <ul>
+        <li><b>A1</b> North ecliptic pole fields (many visits, Milky Way stars): changing and steady stars labelled by SPHEREx brightness. (P1–P3)</li>
+        <li><b>A2</b> Many bulge, SMC, plane and cluster cut-outs, chosen by OGLE / VarWISE / ZTF variable density, from AWS. <i>Done when</i> ≥ 150 changing stars outside the LMC. (P3, P4)</li>
+        <li><b>A3</b> Steady stars inside the LMC from OGLE maps, matched in brightness to the LMC changing stars. <i>Done when</i> ≥ 150. (P3, P5)</li>
+        <li><b>A4</b> Phase-predicted changes for eclipsing binaries and RR Lyrae with OGLE / ZTF periods: pick visit pairs where the star must be at different brightness. <i>Done when</i> ≥ 15 stars per type. (P4)</li>
+        <li><b>A5</b> Realistic fakes from real visit pairs on steady stars, instead of half-visit splits. <i>Done when</i> fakes vs real non-changing AUC ≤ 0.65. (P6)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Engineer features</span></h3>
+      <ul>
+        <li><b>E1</b> Expected fake change = wavelength gap × the star's spectral slope, and the measured change minus it. This describes change, not star type. (P6, P7)</li>
+        <li><b>E2</b> SPHEREx matched-wavelength brightness change at the catalogue position (the Track 4 measurement) as a model input; it caught 270 of 281 changes together with the model. (P9, P10)</li>
+        <li><b>E3</b> Consistency across visit pairs: a real variable changes in step across pairs, artefacts don't. (P2, P6)</li>
+        <li><b>E4</b> Per-detector change pattern (does the change follow a stellar spectrum?), using red/blue stacks. (P9)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Algorithm changes</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Why, in SPHEREx-Lens terms</th><th>Fixes</th></tr></thead>
+    <tbody>
+      <tr><td><b>M1</b> Region-balanced validation: hold out whole regions (LMC / bulge / north pole / plane), not just patches, and report each</td><td>A model that only knows the LMC can't hide behind an LMC-heavy average</td><td>P1, P11</td></tr>
+      <tr><td><b>M2</b> Star-level weighting and star-level metrics (a star counts once)</td><td>77 stars, not 281 rows, is the real sample size</td><td>P2</td></tr>
+      <tr><td><b>M3</b> Source-aware weights: real &gt; realistic fakes &gt; synthetic; synthetic capped at a small share</td><td>The candidate overfit made-up data</td><td>P12</td></tr>
+      <tr><td><b>M4</b> Shortcut checks built into training: refuse a model whose region-held-out recall gap exceeds 15 points, or whose top single measurement is a location or type proxy</td><td>Catches the next "LMC = changing" automatically</td><td>P1, P7</td></tr>
+      <tr><td><b>M5</b> Combine the model score with the SPHEREx brightness measurement (both must agree, or either above a strict cut)</td><td>The measurement doesn't care where the star is</td><td>P1, P9</td></tr>
+      <tr><td><b>M6</b> A new model version only if it beats v18 on the region-balanced test at equal fake rate</td><td>Your rule: never ship a worse model</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. Targets for the next v19 attempt</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th class="r">Now</th><th class="r">Target</th></tr></thead>
+    <tbody>
+      <tr><td>Changing stars outside the LMC (labelled)</td><td class="num r">27</td><td class="num r">≥ 150</td></tr>
+      <tr><td>Steady stars inside the LMC</td><td class="num r">30 rows</td><td class="num r">≥ 150 stars</td></tr>
+      <tr><td>Steady stars fainter than G 16</td><td class="num r">5 rows</td><td class="num r">≥ 100 stars</td></tr>
+      <tr><td>Types with ≥ 15 changing stars</td><td class="num r">1 (giants)</td><td class="num r">≥ 4</td></tr>
+      <tr><td>Share of changing weight from LMC</td><td class="num r">86%</td><td class="num r">≤ 50%</td></tr>
+      <tr><td>Sky position alone, changing vs non-changing (AUC)</td><td class="num r">0.88</td><td class="num r">≤ 0.65</td></tr>
+      <tr><td>Held-out stars caught outside the LMC</td><td class="num r">52% (14/27)</td><td class="num r">≥ 80%</td></tr>
+      <tr><td>Held-out stars caught in the LMC</td><td class="num r">96%</td><td class="num r">≥ 90% (no big loss)</td></tr>
+      <tr><td>Fake candidates per field after the model</td><td class="num r">0.57</td><td class="num r">≤ 0.6</td></tr>
+      <tr><td>Fakes recognisable from real non-changing (AUC)</td><td class="num r">0.95</td><td class="num r">≤ 0.65</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub"><b>Blockers:</b></p>
+  <ul class="sub">
+    <li>The north-pole and extra fields need downloads (AWS removes IRSA's "busy" problem, but labelling is still work).</li>
+    <li>TESS coverage of the SPHEREx dates is unverified (the web search tool hit its limit during this review).</li>
+    <li>Gaia DR4 is due 2 Dec 2026.</li>
+    <li>Whether to add red/blue stacks to the website changes which detections the model must learn from. That's your decision.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Conclusion: data sources for the next v19 training</h2>
+  <div class="callout">
+    <p><b>Each source has one job.</b></p>
+    <ul>
+      <li><b>SPHEREx images</b> are what every training row is measured on.</li>
+      <li><b>Star catalogues</b> say which stars to look at.</li>
+      <li><b>Light curves</b> from the SPHEREx dates say whether each star really changed.</li>
+    </ul>
+    <p>A star enters training only after a catalogue picks it <i>and</i> its change (or steadiness) is confirmed. Training is counted per star, not per visit pair.</p>
+  </div>
+
+  <h3>A. Images: where the training rows come from</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Source</th><th>What we take</th><th>Fixes</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>SPHEREx images, north ecliptic pole fields</b> (NASA's public AWS copy <span class="mono">nasa-irsa-spherex</span>)</td><td>Many visits like the LMC, but Milky Way stars. Changing <i>and</i> steady stars from the same sky, so position stops giving the answer.</td><td>P1, P2, P3</td><td><span class="pill ok">ready (HTTP 200)</span></td></tr>
+      <tr><td>2</td><td><b>SPHEREx images, many bulge, SMC, Milky Way plane and cluster cut-outs</b> (same AWS copy)</td><td>A few changing stars per field (15–36 catalogued variables per cut-out), chosen by variable density from OGLE / VarWISE / ZTF</td><td>P1, P3, P4</td><td><span class="pill ok">ready</span></td></tr>
+      <tr><td>3</td><td><b>SPHEREx images, existing LMC patches</b> (already downloaded)</td><td>New <i>steady</i> LMC stars (now only 30 rows); the 77 known changing stars stay, counted once each</td><td>P3, P5</td><td><span class="pill ok">have it</span></td></tr>
+      <tr><td>4</td><td><b>The website's own detections on real visit pairs</b></td><td>Realistic "not a change" examples: detections on steady stars between two real visits. They replace half-visit fakes as the main fakes.</td><td>P6, P14</td><td><span class="pill ok">pipeline ready</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>B. Catalogues: which stars to look at</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Source</th><th>What we take</th><th>Fixes</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td><b>OGLE Collection of Variable Stars</b></td><td>Variable stars in bulge, LMC and SMC with type and period: eclipsing binaries, RR Lyrae, Cepheids, long-period giants. Periods let us predict which stars <i>must</i> differ between two SPHEREx dates.</td><td>P3, P4</td><td><span class="pill ok">public</span></td></tr>
+      <tr><td>6</td><td><b>OGLE photometric maps</b></td><td>Mean brightness of every star in LMC, SMC and bulge, to pick steady comparison stars matched in brightness, including faint ones (G &gt; 16)</td><td>P3, P5</td><td><span class="pill ok">public</span></td></tr>
+      <tr><td>7</td><td><b>VarWISE</b> (IRSA)</td><td>Infrared amplitude and type, to pick stars that change visibly <i>in SPHEREx's band</i>, and to balance star types</td><td>P4, P10</td><td><span class="pill ok">queried live</span></td></tr>
+      <tr><td>8</td><td><b>Gaia DR3</b> (IRSA, <span class="mono">gaia_dr3_source</span> + variability)</td><td>Brightness for matching changing and steady stars; "not flagged variable" as a first steady-star filter; motion, to exclude moving stars</td><td>P5</td><td><span class="pill ok">in use</span></td></tr>
+      <tr><td>9</td><td><b>ZTF variability archive</b> (ZVAR DR1)</td><td>Classified Milky Way variables in the north, including the north ecliptic pole</td><td>P4</td><td><span class="pill ok">public</span></td></tr>
+      <tr><td>10</td><td><b>VSX</b> (already in the answer key)</td><td>Cross-check of names and types, so one star has one consistent type label</td><td>P10</td><td><span class="pill ok">in use</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>C. Labels: did the star really change between the two SPHEREx dates?</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Source</th><th>What we take</th><th>Fixes</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>11</td><td><b>SPHEREx's own matched-wavelength brightness</b> (the Track 4 method)</td><td>The <b>main label</b>: changed = ≥ 10% at ≥ 3σ in SPHEREx's band; steady = &lt; 5%; in between = soft label. Works in crowded fields where other telescopes fail.</td><td>P8, P10</td><td><span class="pill ok">code exists</span></td></tr>
+      <tr><td>12</td><td><b>ATLAS forced photometry</b></td><td>Independent check on the SPHEREx dates, faint stars in quiet fields</td><td>P8</td><td><span class="pill ok">your account works</span></td></tr>
+      <tr><td>13</td><td><b>ASAS-SN Sky Patrol v2</b></td><td>Independent check for bright stars, where ATLAS saturates (bright stars are now caught only 6/14)</td><td>P5, P8</td><td><span class="pill ok">public</span></td></tr>
+      <tr><td>14</td><td><b>ZTF DR24 light curves</b></td><td>Independent check in the north for SPHEREx dates up to 22 Oct 2025</td><td>P8</td><td><span class="pill ok">public</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>D. Later, or still to check</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Source</th><th>What we would take</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>15</td><td><b>Gaia DR4</b></td><td>About 10-year light curves for every star: the strongest proof that a "steady" star really is steady</td><td><span class="pill med">due 2 Dec 2026</span></td></tr>
+      <tr><td>16</td><td><b>TESS light curves</b></td><td>Bright-star check near the ecliptic poles</td><td><span class="pill med">to verify the dates match SPHEREx</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>E. Kept with less weight, or not used</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>Decision</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>v18's 77 labelled changing stars</td><td><span class="pill ok">keep</span></td><td>Real and confirmed; now weighted once per star, not per visit pair</td></tr>
+      <tr><td>Planted (synthetic) sources</td><td><span class="pill med">small weight</span></td><td>Useful for weak signals, but the candidate overfit to them</td></tr>
+      <tr><td>Half-visit empty-sky fakes</td><td><span class="pill med">small weight, only after matching</span></td><td>Recognisable by recipe (AUC 0.95); kept only if made to look like real visit pairs</td></tr>
+      <tr><td>Kaggle</td><td><span class="pill crit">not used</span></td><td>No SPHEREx data, no light curves on the SPHEREx dates</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="sub"><b>Test set.</b> Whole regions are held out: LMC, bulge, north ecliptic pole, Milky Way plane. The next model must beat v18 in each of them at the same fake rate before it can be called v19.</p>
+</section>
+
+<section>
+  <h2>8. Limits of this review</h2>
+  <ul>
+    <li>The region analysis rests on 77 changing stars; the non-LMC numbers (27 stars) have wide uncertainty.</li>
+    <li>VarWISE counts are a yield estimate only. OGLE / ZTF counts per SPHEREx field weren't queried yet.</li>
+    <li>The north ecliptic pole's visit count is inferred from SPHEREx's survey pattern (the LMC's many visits), not yet measured per field.</li>
+    <li>Some source facts (TESS dates, Gaia DR3 table sizes) couldn't be re-checked because the search tool hit its limit.</li>
+    <li>No model was trained.</li>
+  </ul>
+</section>
+
+<footer>
+  <div><b>Sources:</b>
+    <a href="https://arxiv.org/pdf/2509.08894">The Variable Sky Through the OGLE Eye (2025)</a> ·
+    <a href="https://arxiv.org/pdf/1701.03105">OGLE: 450,000 bulge eclipsing binaries</a> ·
+    <a href="https://arxiv.org/pdf/1410.1542">OGLE: 38,000 bulge RR Lyrae</a> ·
+    <a href="https://arxiv.org/pdf/1712.01307">OGLE bulge Cepheids</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/WISE/VarWISE/overview.html">VarWISE (IRSA)</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/dr24/">ZTF DR24</a> ·
+    <a href="https://arxiv.org/pdf/2611.16166">ZVAR DR1</a> ·
+    <a href="https://github.com/lukeshingles/atlasserver">ATLAS forced photometry</a> ·
+    <a href="https://arxiv.org/abs/2304.03791v1">ASAS-SN Sky Patrol v2</a> ·
+    <a href="https://www.astrouw.edu.pl/ogle/ogle4/OCVS/">OGLE collection</a>
+  </div>
+  <div>Analysis files: <span class="mono">C:\Users\User\spherex-ml\v19\audit21\</span> (a_population, b_shortcuts, c_v18_shortcuts, d_varwise_yield, e_varwise_calib).</div>
+</footer>
+</div>

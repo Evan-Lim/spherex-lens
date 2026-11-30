@@ -1,0 +1,39 @@
+labelled rows 623 changed rows 281 changed stars 77
+-- class
+   LPV                    rows  262 stars  62  v18 held-out stars kept 52/62  rows kept 246/262
+   eclipsing              rows   11 stars   7  v18 held-out stars kept 4/7  rows kept 7/11
+   pulsator               rows    6 stars   6  v18 held-out stars kept 5/6  rows kept 5/6
+   eruptive               rows    2 stars   2  v18 held-out stars kept 1/2  rows kept 1/2
+-- region
+   LMC                    rows  243 stars  50  v18 held-out stars kept 48/50  rows kept 236/243
+   bulge                  rows   21 stars  15  v18 held-out stars kept 9/15  rows kept 14/21
+   other                  rows    9 stars   8  v18 held-out stars kept 2/8  rows kept 2/9
+   SMC                    rows    8 stars   4  v18 held-out stars kept 3/4  rows kept 7/8
+-- Gaia G
+   14-16                  rows  151 stars  34  v18 held-out stars kept 33/34  rows kept 148/151
+   16-17                  rows   77 stars  14  v18 held-out stars kept 10/14  rows kept 71/77
+   >=17                   rows   28 stars  10  v18 held-out stars kept 10/10  rows kept 28/28
+   <14                    rows   16 stars  14  v18 held-out stars kept 6/14  rows kept 6/16
+   no Gaia                rows    9 stars   5  v18 held-out stars kept 3/5  rows kept 6/9
+-- direction
+   brighter               rows  178 stars  59  v18 held-out stars kept 47/59  rows kept 164/178
+   fainter                rows  103 stars  37  v18 held-out stars kept 32/37  rows kept 95/103
+-- size of change
+   20-50%                 rows  160 stars  38  v18 held-out stars kept 34/38  rows kept 153/160
+   <20%                   rows   63 stars  45  v18 held-out stars kept 36/45  rows kept 51/63
+   >=50%                  rows   58 stars  21  v18 held-out stars kept 18/21  rows kept 55/58
+-- detector
+   D6                     rows  105 stars  44  v18 held-out stars kept 37/44  rows kept 96/105
+   D5                     rows   59 stars  25  v18 held-out stars kept 23/25  rows kept 57/59
+   D3                     rows   40 stars  17  v18 held-out stars kept 16/17  rows kept 39/40
+   D1                     rows   29 stars  23  v18 held-out stars kept 18/23  rows kept 22/29
+   D2                     rows   25 stars  18  v18 held-out stars kept 18/18  rows kept 25/25
+   D4                     rows   21 stars  15  v18 held-out stars kept 12/15  rows kept 18/21
+                          rows    2 stars   1  v18 held-out stars kept 1/1  rows kept 2/2
+rows per changed star: median 1 max 29 stars with >=10 rows 7
+-- NOT-changed by G
+   <14                    rows  235 stars 186  v18 held-out stars kept 2/186  rows kept 2/235
+   14-16                  rows  101 stars  86  v18 held-out stars kept 5/86  rows kept 5/101
+   16-17                  rows    3 stars   3  v18 held-out stars kept 1/3  rows kept 1/3
+   no Gaia                rows    2 stars   1  v18 held-out stars kept 0/1  rows kept 0/2
+   >=17                   rows    1 stars   1  v18 held-out stars kept 0/1  rows kept 0/1

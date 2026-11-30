@@ -1,0 +1,8 @@
+{
+ "asteroid_head_thresholds": {
+  "public_0.25_per_field": 0.31927937547081264,
+  "review_1.7_per_field": 0.012071476310432015
+ },
+ "note": "set on out-of-fold scores so that unexplained (checked, no known asteroid) flags per field = 0.25 (public) and 1.7 (review band floor)",
+ "variable_rule": "detection on a Gaia/VSX/OGLE star AND (variable-head ML >= 0.5 OR |fc_B| >= 7% at >= 2 sigma)"
+}

@@ -1,0 +1,273 @@
+{
+ "tag": "cand21",
+ "share": {
+  "real": 1.0,
+  "fake": 0.25,
+  "sim": 0.5
+ },
+ "dropped_features": [
+  "abs_ecl_lat_deg",
+  "ctx2",
+  "e1_bprp",
+  "e1_w1w2"
+ ],
+ "equal_fake_rate": {
+  "v18_cut": 0.5,
+  "v18_fakes_per_field": 0.67,
+  "cand_cut": 0.18,
+  "cand_fakes_per_field": 0.649,
+  "cand_fakes_per_field@0.5": 0.138,
+  "no_model_fakes_per_field": 12.003
+ },
+ "by_region": {
+  "LMC": {
+   "v18": {
+    "changed_stars_kept": "61/70",
+    "not_changed_stars_flagged": "113/169",
+    "auc": 0.894
+   },
+   "cand": {
+    "changed_stars_kept": "63/70",
+    "not_changed_stars_flagged": "103/169",
+    "auc": 0.901
+   },
+   "rows": {
+    "changed": 267,
+    "not_changed": 319
+   }
+  },
+  "SMC": {
+   "v18": {
+    "changed_stars_kept": "5/5",
+    "not_changed_stars_flagged": "13/67",
+    "auc": 0.977
+   },
+   "cand": {
+    "changed_stars_kept": "3/5",
+    "not_changed_stars_flagged": "2/67",
+    "auc": 0.944
+   },
+   "rows": {
+    "changed": 9,
+    "not_changed": 102
+   }
+  },
+  "bulge": {
+   "v18": {
+    "changed_stars_kept": "9/26",
+    "not_changed_stars_flagged": "27/346",
+    "auc": 0.767
+   },
+   "cand": {
+    "changed_stars_kept": "15/26",
+    "not_changed_stars_flagged": "78/346",
+    "auc": 0.74
+   },
+   "rows": {
+    "changed": 33,
+    "not_changed": 414
+   }
+  },
+  "other_old": {
+   "v18": {
+    "changed_stars_kept": "3/7",
+    "not_changed_stars_flagged": "10/149",
+    "auc": 0.679
+   },
+   "cand": {
+    "changed_stars_kept": "3/7",
+    "not_changed_stars_flagged": "18/149",
+    "auc": 0.865
+   },
+   "rows": {
+    "changed": 9,
+    "not_changed": 227
+   }
+  },
+  "new_lpv": {
+   "v18": {
+    "changed_stars_kept": "32/38",
+    "not_changed_stars_flagged": "107/960",
+    "auc": 0.963
+   },
+   "cand": {
+    "changed_stars_kept": "35/38",
+    "not_changed_stars_flagged": "159/960",
+    "auc": 0.985
+   },
+   "rows": {
+    "changed": 68,
+    "not_changed": 1442
+   }
+  },
+  "new_yso": {
+   "v18": {
+    "changed_stars_kept": "2/8",
+    "not_changed_stars_flagged": "9/64",
+    "auc": 0.694
+   },
+   "cand": {
+    "changed_stars_kept": "5/8",
+    "not_changed_stars_flagged": "11/64",
+    "auc": 0.826
+   },
+   "rows": {
+    "changed": 14,
+    "not_changed": 93
+   }
+  },
+  "new_blazar": {
+   "v18": {
+    "changed_stars_kept": "2/2",
+    "not_changed_stars_flagged": "1/36",
+    "auc": 1.0
+   },
+   "cand": {
+    "changed_stars_kept": "2/2",
+    "not_changed_stars_flagged": "2/36",
+    "auc": 1.0
+   },
+   "rows": {
+    "changed": 3,
+    "not_changed": 46
+   }
+  },
+  "new_nep": {
+   "v18": {
+    "changed_stars_kept": "0/0",
+    "not_changed_stars_flagged": "4/14"
+   },
+   "cand": {
+    "changed_stars_kept": "0/0",
+    "not_changed_stars_flagged": "1/14"
+   },
+   "rows": {
+    "changed": 0,
+    "not_changed": 14
+   }
+  },
+  "ALL_NOT_LMC": {
+   "v18": {
+    "changed_stars_kept": "53/86",
+    "not_changed_stars_flagged": "171/1636",
+    "auc": 0.869
+   },
+   "cand": {
+    "changed_stars_kept": "63/86",
+    "not_changed_stars_flagged": "271/1636",
+    "auc": 0.913
+   },
+   "rows": {
+    "changed": 136,
+    "not_changed": 2338
+   }
+  },
+  "ALL_NEW": {
+   "v18": {
+    "changed_stars_kept": "36/48",
+    "not_changed_stars_flagged": "121/1074",
+    "auc": 0.926
+   },
+   "cand": {
+    "changed_stars_kept": "42/48",
+    "not_changed_stars_flagged": "173/1074",
+    "auc": 0.965
+   },
+   "rows": {
+    "changed": 85,
+    "not_changed": 1595
+   }
+  },
+  "ALL": {
+   "v18": {
+    "changed_stars_kept": "114/156",
+    "not_changed_stars_flagged": "284/1805",
+    "auc": 0.93
+   },
+   "cand": {
+    "changed_stars_kept": "126/156",
+    "not_changed_stars_flagged": "374/1805",
+    "auc": 0.944
+   },
+   "rows": {
+    "changed": 403,
+    "not_changed": 2657
+   }
+  }
+ },
+ "changed_found_only_in_blue": {
+  "v18": "5/11",
+  "cand": "6/11"
+ },
+ "changed_found_only_in_red": {
+  "v18": "7/21",
+  "cand": "12/21"
+ },
+ "shortcut_lmc_vs_rest_among_not_changed_auc": {
+  "v18": 0.867,
+  "cand": 0.76
+ },
+ "top_gain": [
+  [
+   "d_psf_corr",
+   0.18
+  ],
+  [
+   "col7",
+   0.097
+  ],
+  [
+   "ctx9",
+   0.056
+  ],
+  [
+   "s_red",
+   0.043
+  ],
+  [
+   "masked_frac",
+   0.041
+  ],
+  [
+   "col1",
+   0.031
+  ],
+  [
+   "bright_star_gmag",
+   0.031
+  ],
+  [
+   "e3_opposite_peak",
+   0.028
+  ],
+  [
+   "col6",
+   0.026
+  ],
+  [
+   "col8",
+   0.021
+  ],
+  [
+   "fwhm_ratio",
+   0.02
+  ],
+  [
+   "col3",
+   0.018
+  ],
+  [
+   "d_ring_ratio",
+   0.017
+  ],
+  [
+   "col0",
+   0.017
+  ],
+  [
+   "ctx4",
+   0.017
+  ]
+ ],
+ "stack_feature_gain_share": 0.076
+}

@@ -1,0 +1,164 @@
+[
+ {
+  "field": "Andromeda_M31",
+  "best_pair_centre_max": 0.0071,
+  "n_det_best_over_0012": 0,
+  "centre_median": 0.0173,
+  "off5_median": 0.0154,
+  "off5_p90": 0.0455,
+  "off5_frac_over_0012": 0.65
+ },
+ {
+  "field": "Barnards_Star",
+  "best_pair_centre_max": 0.0234,
+  "n_det_best_over_0012": 2,
+  "centre_median": 0.0234,
+  "off5_median": 0.0229,
+  "off5_p90": 0.0444,
+  "off5_frac_over_0012": 0.75
+ },
+ {
+  "field": "Betelgeuse",
+  "best_pair_centre_max": 0.0068,
+  "n_det_best_over_0012": 0,
+  "centre_median": 0.0089,
+  "off5_median": 0.0099,
+  "off5_p90": 0.0718,
+  "off5_frac_over_0012": 0.46
+ },
+ {
+  "field": "Crab_M1",
+  "best_pair_centre_max": 0.0434,
+  "n_det_best_over_0012": 1,
+  "centre_median": 0.0183,
+  "off5_median": 0.0197,
+  "off5_p90": 0.0703,
+  "off5_frac_over_0012": 0.64
+ },
+ {
+  "field": "Epsilon_Indi_B",
+  "best_pair_centre_max": 0.1643,
+  "n_det_best_over_0012": 2,
+  "centre_median": 0.0427,
+  "off5_median": 0.0431,
+  "off5_p90": 0.1875,
+  "off5_frac_over_0012": 0.75
+ },
+ {
+  "field": "Orion_M42",
+  "best_pair_centre_max": 0.0716,
+  "n_det_best_over_0012": 5,
+  "centre_median": 0.0482,
+  "off5_median": 0.048,
+  "off5_p90": 0.0931,
+  "off5_frac_over_0012": 0.82
+ },
+ {
+  "field": "Pleiades_M45",
+  "best_pair_centre_max": 0.0248,
+  "n_det_best_over_0012": 1,
+  "centre_median": 0.0165,
+  "off5_median": 0.0181,
+  "off5_p90": 0.0539,
+  "off5_frac_over_0012": 0.58
+ },
+ {
+  "field": "Proxima_Cen",
+  "best_pair_centre_max": 0.0724,
+  "n_det_best_over_0012": 4,
+  "centre_median": 0.034,
+  "off5_median": 0.0342,
+  "off5_p90": 0.0996,
+  "off5_frac_over_0012": 0.76
+ },
+ {
+  "field": "Quasar_3C273",
+  "best_pair_centre_max": 0.005,
+  "n_det_best_over_0012": 0,
+  "centre_median": 0.0072,
+  "off5_median": 0.0125,
+  "off5_p90": 0.0418,
+  "off5_frac_over_0012": 0.52
+ },
+ {
+  "field": "RW_Aurigae",
+  "best_pair_centre_max": 0.0038,
+  "n_det_best_over_0012": 0,
+  "centre_median": 0.015,
+  "off5_median": 0.0167,
+  "off5_p90": 0.0581,
+  "off5_frac_over_0012": 0.59
+ },
+ {
+  "field": "R_Draconis",
+  "best_pair_centre_max": 0.0401,
+  "n_det_best_over_0012": 1,
+  "centre_median": 0.0321,
+  "off5_median": 0.0304,
+  "off5_p90": 0.0547,
+  "off5_frac_over_0012": 0.75
+ },
+ {
+  "field": "Ring_M57",
+  "best_pair_centre_max": 0.03,
+  "n_det_best_over_0012": 1,
+  "centre_median": 0.0268,
+  "off5_median": 0.0267,
+  "off5_p90": 0.0728,
+  "off5_frac_over_0012": 0.88
+ },
+ {
+  "field": "SgrA_star",
+  "best_pair_centre_max": 0.0066,
+  "n_det_best_over_0012": 0,
+  "centre_median": 0.0082,
+  "off5_median": 0.0109,
+  "off5_p90": 0.0399,
+  "off5_frac_over_0012": 0.47
+ },
+ {
+  "field": "Sirius",
+  "best_pair_centre_max": 0.0193,
+  "n_det_best_over_0012": 1,
+  "centre_median": 0.0207,
+  "off5_median": 0.0213,
+  "off5_p90": 0.0689,
+  "off5_frac_over_0012": 0.64
+ },
+ {
+  "field": "Sombrero_M104",
+  "best_pair_centre_max": 0.0605,
+  "n_det_best_over_0012": 2,
+  "centre_median": 0.0506,
+  "off5_median": 0.0447,
+  "off5_p90": 0.101,
+  "off5_frac_over_0012": 1.0
+ },
+ {
+  "field": "TRAPPIST_1",
+  "best_pair_centre_max": 0.0138,
+  "n_det_best_over_0012": 1,
+  "centre_median": 0.0123,
+  "off5_median": 0.0149,
+  "off5_p90": 0.0532,
+  "off5_frac_over_0012": 0.54
+ },
+ {
+  "field": "WISE_0855",
+  "best_pair_centre_max": 0.0896,
+  "n_det_best_over_0012": 3,
+  "centre_median": 0.0405,
+  "off5_median": 0.0405,
+  "off5_p90": 0.1169,
+  "off5_frac_over_0012": 0.83
+ },
+ {
+  "field": "Whirlpool_M51",
+  "best_pair_centre_max": 0.0192,
+  "n_det_best_over_0012": 2,
+  "centre_median": 0.0154,
+  "off5_median": 0.0231,
+  "off5_p90": 0.0681,
+  "off5_frac_over_0012": 0.59
+ }
+]

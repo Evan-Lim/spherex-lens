@@ -1,0 +1,751 @@
+{
+ "totals": {
+  "changed_real": 43,
+  "steady": 239,
+  "catalogued_quiet": 94,
+  "grey_zone": 2328,
+  "none": 3347
+ },
+ "changed_by_vclass": {
+  "LPV": 34,
+  "pulsator": 1,
+  "eclipsing": 4,
+  "eruptive": 4,
+  "other": 0,
+  "none": 0
+ },
+ "changed_by_vclass_phase_targeted": {
+  "LPV": 0,
+  "pulsator": 0,
+  "eclipsing": 0,
+  "eruptive": 0,
+  "other": 0,
+  "none": 0
+ },
+ "changed_unique_stars": 31,
+ "patches_with_changed": 10,
+ "patches_ge5_changed": [
+  [
+   "Baades_Window",
+   8,
+   7
+  ],
+  [
+   "Bulge_East",
+   7,
+   5
+  ],
+  [
+   "SMC_Wing",
+   6,
+   2
+  ],
+  [
+   "Bulge_Plaut",
+   5,
+   2
+  ],
+  [
+   "M22",
+   5,
+   4
+  ]
+ ],
+ "mode": {
+  "coadd": 6051
+ },
+ "detector": {
+  "D6": 1800,
+  "D1": 462,
+  "D5": 1490,
+  "": 1368,
+  "D4": 202,
+  "D2": 430,
+  "D3": 299
+ },
+ "changed_by_collections": {
+  "dr1": 22,
+  "dr1,qr3": 21
+ },
+ "per_patch": {
+  "Baades_Window": {
+   "rows": 342,
+   "changed_real": 8,
+   "steady": 4,
+   "catalogued_quiet": 27,
+   "grey_zone": 185,
+   "none": 118,
+   "uniq_pos": 7,
+   "phase_pos": 0
+  },
+  "Bulge_East": {
+   "rows": 283,
+   "changed_real": 7,
+   "steady": 23,
+   "catalogued_quiet": 9,
+   "grey_zone": 102,
+   "none": 142,
+   "uniq_pos": 5,
+   "phase_pos": 0
+  },
+  "Bulge_North": {
+   "rows": 109,
+   "changed_real": 1,
+   "steady": 0,
+   "catalogued_quiet": 0,
+   "grey_zone": 22,
+   "none": 86,
+   "uniq_pos": 1,
+   "phase_pos": 0
+  },
+  "Bulge_Plaut": {
+   "rows": 269,
+   "changed_real": 5,
+   "steady": 7,
+   "catalogued_quiet": 14,
+   "grey_zone": 140,
+   "none": 103,
+   "uniq_pos": 2,
+   "phase_pos": 0
+  },
+  "Bulge_South": {
+   "rows": 294,
+   "changed_real": 2,
+   "steady": 23,
+   "catalogued_quiet": 14,
+   "grey_zone": 119,
+   "none": 136,
+   "uniq_pos": 2,
+   "phase_pos": 0
+  },
+  "Bulge_West": {
+   "rows": 270,
+   "changed_real": 0,
+   "steady": 0,
+   "catalogued_quiet": 0,
+   "grey_zone": 142,
+   "none": 128,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "Kepler_Field": {
+   "rows": 902,
+   "changed_real": 0,
+   "steady": 18,
+   "catalogued_quiet": 0,
+   "grey_zone": 206,
+   "none": 678,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "Lagoon_M8": {
+   "rows": 148,
+   "changed_real": 0,
+   "steady": 0,
+   "catalogued_quiet": 0,
+   "grey_zone": 45,
+   "none": 103,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "M22": {
+   "rows": 336,
+   "changed_real": 5,
+   "steady": 48,
+   "catalogued_quiet": 21,
+   "grey_zone": 148,
+   "none": 114,
+   "uniq_pos": 4,
+   "phase_pos": 0
+  },
+  "M4": {
+   "rows": 307,
+   "changed_real": 0,
+   "steady": 41,
+   "catalogued_quiet": 0,
+   "grey_zone": 137,
+   "none": 129,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "M55": {
+   "rows": 302,
+   "changed_real": 0,
+   "steady": 29,
+   "catalogued_quiet": 0,
+   "grey_zone": 159,
+   "none": 114,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "Ophiuchus_Plane": {
+   "rows": 213,
+   "changed_real": 0,
+   "steady": 30,
+   "catalogued_quiet": 6,
+   "grey_zone": 84,
+   "none": 93,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "Orion_M42": {
+   "rows": 89,
+   "changed_real": 4,
+   "steady": 0,
+   "catalogued_quiet": 0,
+   "grey_zone": 27,
+   "none": 58,
+   "uniq_pos": 3,
+   "phase_pos": 0
+  },
+  "Proxima_Cen": {
+   "rows": 262,
+   "changed_real": 0,
+   "steady": 11,
+   "catalogued_quiet": 2,
+   "grey_zone": 107,
+   "none": 142,
+   "uniq_pos": 0,
+   "phase_pos": 0
+  },
+  "SMC_Bar": {
+   "rows": 608,
+   "changed_real": 3,
+   "steady": 5,
+   "catalogued_quiet": 1,
+   "grey_zone": 310,
+   "none": 289,
+   "uniq_pos": 3,
+   "phase_pos": 0
+  },
+  "SMC_Wing": {
+   "rows": 988,
+   "changed_real": 6,
+   "steady": 0,
+   "catalogued_quiet": 0,
+   "grey_zone": 312,
+   "none": 670,
+   "uniq_pos": 2,
+   "phase_pos": 0
+  },
+  "SgrA_star": {
+   "rows": 329,
+   "changed_real": 2,
+   "steady": 0,
+   "catalogued_quiet": 0,
+   "grey_zone": 83,
+   "none": 244,
+   "uniq_pos": 2,
+   "phase_pos": 0
+  }
+ },
+ "visits_before_after_totals": {
+  "pairs_before": 26,
+  "pairs_after": 82,
+  "phase_pairs": 0,
+  "visits_before": 43,
+  "visits_after": 66
+ },
+ "funnel_all": {
+  "group": "all (regular visit pairs)",
+  "rows": 11505,
+  "measurable": 7530,
+  "changed": 279,
+  "detected_rows": 1089,
+  "changed_detected": 43,
+  "detection_rate": 0.154,
+  "undet_no_detection_run": 0,
+  "undet_S_below_thr": 150,
+  "changed_sign_agree_S": 114,
+  "undet_S_nan_masked_or_edge": 2,
+  "undet_S_above_thr_det_within6": 7,
+  "undet_S_above_thr_no_det_within6": 77,
+  "undet_det_within6_any": 7,
+  "undet_det_within6to9": 18,
+  "undet_S_above_thr_sign_disagree": 11,
+  "undet_absS_ge5_lt_thr": 0,
+  "undet_absS_ge4_lt_thr": 13,
+  "median_absfc_changed": 0.596394471058044,
+  "median_S_changed_undet": 2.895708388428241,
+  "median_S_changed_det": 90.44066337469569
+ },
+ "funnel_phase": {
+  "group": "phase-targeted runs",
+  "rows": 0,
+  "measurable": 0,
+  "changed": 0,
+  "detected_rows": 0,
+  "changed_detected": 0,
+  "detection_rate": 0.0,
+  "undet_no_detection_run": 0,
+  "undet_S_below_thr": 0,
+  "changed_sign_agree_S": 0,
+  "undet_S_nan_masked_or_edge": 0,
+  "undet_S_above_thr_det_within6": 0,
+  "undet_S_above_thr_no_det_within6": 0,
+  "undet_det_within6_any": 0,
+  "undet_det_within6to9": 0,
+  "undet_S_above_thr_sign_disagree": 0,
+  "undet_absS_ge5_lt_thr": 0,
+  "undet_absS_ge4_lt_thr": 0,
+  "median_absfc_changed": null,
+  "median_S_changed_undet": null,
+  "median_S_changed_det": null
+ },
+ "unique_catvar_rows": {
+  "rows": 11505,
+  "unique_stars": 2768
+ },
+ "parity": {
+  "M4": {
+   "n_new": 307,
+   "n_old": 74,
+   "medians": {
+    "X.snr": [
+     12.8449,
+     14.2375
+    ],
+    "X.snr_minus": [
+     13.5249,
+     13.8842
+    ],
+    "X.fwhm_ratio": [
+     1.3735,
+     1.3974
+    ],
+    "X.ellipticity": [
+     0.29,
+     0.2579
+    ],
+    "X.psf_chi2": [
+     122.9602,
+     109.5884
+    ],
+    "X.dipole_symmetry": [
+     0.13,
+     0.1441
+    ],
+    "X.dipole_sep_px": [
+     5.0,
+     5.2421
+    ],
+    "X.kind_dipole": [
+     0.0,
+     0.0
+    ],
+    "X.kind_monopole": [
+     1.0,
+     0.0
+    ],
+    "X.kind_monopole_negative": [
+     0.0,
+     0.0
+    ],
+    "X.bright_star_dist_arcsec": [
+     4.5285,
+     4.6028
+    ],
+    "X.bright_star_gmag": [
+     12.9592,
+     13.0341
+    ],
+    "X.masked_frac": [
+     0.0,
+     0.0918
+    ],
+    "X.noise_ratio": [
+     1.5068,
+     1.5267
+    ],
+    "X.exposure_quality": [
+     0.9943,
+     0.9963
+    ],
+    "X.abs_ecl_lat_deg": [
+     4.878,
+     4.879
+    ],
+    "CF.ens_n": [
+     100.0,
+     100.0
+    ],
+    "CF.ens_alpha_med": [
+     0.008,
+     0.008
+    ],
+    "CF.ens_alpha_sd": [
+     0.0057,
+     0.0057
+    ],
+    "CF.alpha_z": [
+     0.1104,
+     -0.4464
+    ],
+    "CF.ens_shift": [
+     0.0148,
+     0.015
+    ],
+    "CF.shift_proj": [
+     0.9425,
+     0.9336
+    ],
+    "CF.shift_cos": [
+     0.768,
+     0.9229
+    ],
+    "CF.ens_r2flux_med": [
+     0.1032,
+     0.1233
+    ],
+    "CF.r2flux_rel": [
+     0.0048,
+     -0.0198
+    ],
+    "CF.ens_alpha_absq90": [
+     0.313,
+     0.3057
+    ],
+    "COL.bprp": [
+     1.4828,
+     1.4825
+    ],
+    "COL.g_w1": [
+     3.444,
+     3.4573
+    ],
+    "COL.star_sep": [
+     2.9377,
+     3.0679
+    ],
+    "COL.dominance": [
+     0.1255,
+     0.1005
+    ],
+    "COL.col_slope": [
+     0.0265,
+     -0.053
+    ],
+    "COL.col_expected": [
+     0.0085,
+     0.0186
+    ],
+    "COL.frac_raw": [
+     0.0213,
+     0.0454
+    ],
+    "COL.frac_colcorr": [
+     0.0092,
+     0.026
+    ],
+    "COL.z_col": [
+     0.4256,
+     0.7926
+    ],
+    "kind_dipole_share": [
+     0.274,
+     0.405
+    ]
+   }
+  },
+  "Bulge_East": {
+   "n_new": 283,
+   "n_old": 73,
+   "medians": {
+    "X.snr": [
+     10.709,
+     12.0033
+    ],
+    "X.snr_minus": [
+     11.7905,
+     12.1217
+    ],
+    "X.fwhm_ratio": [
+     1.3055,
+     1.3448
+    ],
+    "X.ellipticity": [
+     0.2224,
+     0.213
+    ],
+    "X.psf_chi2": [
+     98.6937,
+     103.1535
+    ],
+    "X.dipole_symmetry": [
+     0.1108,
+     0.0745
+    ],
+    "X.dipole_sep_px": [
+     4.2426,
+     5.0
+    ],
+    "X.kind_dipole": [
+     0.0,
+     0.0
+    ],
+    "X.kind_monopole": [
+     0.0,
+     0.0
+    ],
+    "X.kind_monopole_negative": [
+     1.0,
+     0.0
+    ],
+    "X.bright_star_dist_arcsec": [
+     4.6836,
+     5.1831
+    ],
+    "X.bright_star_gmag": [
+     14.0353,
+     14.1844
+    ],
+    "X.masked_frac": [
+     0.0,
+     0.0
+    ],
+    "X.noise_ratio": [
+     1.2262,
+     1.2957
+    ],
+    "X.exposure_quality": [
+     0.7711,
+     0.7711
+    ],
+    "X.abs_ecl_lat_deg": [
+     5.6029,
+     5.6139
+    ],
+    "CF.ens_n": [
+     100.0,
+     100.0
+    ],
+    "CF.ens_alpha_med": [
+     0.0011,
+     0.0029
+    ],
+    "CF.ens_alpha_sd": [
+     0.0069,
+     0.006
+    ],
+    "CF.alpha_z": [
+     -0.1483,
+     -0.4842
+    ],
+    "CF.ens_shift": [
+     0.009,
+     0.0108
+    ],
+    "CF.shift_proj": [
+     0.9486,
+     0.7599
+    ],
+    "CF.shift_cos": [
+     0.7282,
+     0.7806
+    ],
+    "CF.ens_r2flux_med": [
+     0.0479,
+     0.0479
+    ],
+    "CF.r2flux_rel": [
+     0.0457,
+     0.055
+    ],
+    "CF.ens_alpha_absq90": [
+     0.4436,
+     0.475
+    ],
+    "COL.bprp": [
+     1.714,
+     1.6763
+    ],
+    "COL.g_w1": [
+     4.9693,
+     5.3504
+    ],
+    "COL.star_sep": [
+     3.0789,
+     2.6771
+    ],
+    "COL.dominance": [
+     0.2156,
+     0.2188
+    ],
+    "COL.col_slope": [
+     -0.0118,
+     -0.0153
+    ],
+    "COL.col_expected": [
+     -0.0068,
+     0.006
+    ],
+    "COL.frac_raw": [
+     -0.0073,
+     0.0241
+    ],
+    "COL.frac_colcorr": [
+     0.0001,
+     0.0299
+    ],
+    "COL.z_col": [
+     0.0019,
+     0.4388
+    ],
+    "kind_dipole_share": [
+     0.194,
+     0.233
+    ]
+   }
+  },
+  "Kepler_Field": {
+   "n_new": 902,
+   "n_old": 253,
+   "medians": {
+    "X.snr": [
+     10.3165,
+     13.5291
+    ],
+    "X.snr_minus": [
+     12.4127,
+     15.1862
+    ],
+    "X.fwhm_ratio": [
+     1.2416,
+     1.2433
+    ],
+    "X.ellipticity": [
+     0.2309,
+     0.2121
+    ],
+    "X.psf_chi2": [
+     114.0333,
+     174.1476
+    ],
+    "X.dipole_symmetry": [
+     0.1555,
+     0.1547
+    ],
+    "X.dipole_sep_px": [
+     4.1231,
+     4.1231
+    ],
+    "X.kind_dipole": [
+     0.0,
+     0.0
+    ],
+    "X.kind_monopole": [
+     0.0,
+     0.0
+    ],
+    "X.kind_monopole_negative": [
+     0.0,
+     0.0
+    ],
+    "X.bright_star_dist_arcsec": [
+     7.3411,
+     7.7858
+    ],
+    "X.bright_star_gmag": [
+     14.0611,
+     13.8931
+    ],
+    "X.masked_frac": [
+     0.2755,
+     0.2653
+    ],
+    "X.noise_ratio": [
+     1.1914,
+     1.2053
+    ],
+    "X.exposure_quality": [
+     0.9731,
+     0.9707
+    ],
+    "X.abs_ecl_lat_deg": [
+     65.3114,
+     65.3134
+    ],
+    "CF.ens_n": [
+     100.0,
+     100.0
+    ],
+    "CF.ens_alpha_med": [
+     -0.0082,
+     0.0088
+    ],
+    "CF.ens_alpha_sd": [
+     0.0246,
+     0.0234
+    ],
+    "CF.alpha_z": [
+     -0.0551,
+     -0.2657
+    ],
+    "CF.ens_shift": [
+     0.0329,
+     0.0264
+    ],
+    "CF.shift_proj": [
+     0.9904,
+     0.9479
+    ],
+    "CF.shift_cos": [
+     0.6919,
+     0.6329
+    ],
+    "CF.ens_r2flux_med": [
+     0.0623,
+     0.0552
+    ],
+    "CF.r2flux_rel": [
+     0.0537,
+     0.0585
+    ],
+    "CF.ens_alpha_absq90": [
+     0.3622,
+     0.3571
+    ],
+    "COL.bprp": [
+     1.1683,
+     1.1941
+    ],
+    "COL.g_w1": [
+     2.0177,
+     2.0772
+    ],
+    "COL.star_sep": [
+     2.986,
+     3.0162
+    ],
+    "COL.dominance": [
+     0.9918,
+     0.9959
+    ],
+    "COL.col_slope": [
+     0.0048,
+     0.012
+    ],
+    "COL.col_expected": [
+     -0.001,
+     -0.0211
+    ],
+    "COL.frac_raw": [
+     0.0173,
+     0.0082
+    ],
+    "COL.frac_colcorr": [
+     0.0168,
+     0.0074
+    ],
+    "COL.z_col": [
+     0.32,
+     0.1438
+    ],
+    "kind_dipole_share": [
+     0.187,
+     0.162
+    ]
+   }
+  }
+ }
+}

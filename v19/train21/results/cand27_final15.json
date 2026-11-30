@@ -1,0 +1,219 @@
+{
+ "tag": "cand27",
+ "cut": 0.755,
+ "test_fields": 245,
+ "eval_set": "all locked",
+ "rows": {
+  "1 changes on normal stars >= 60%": {
+   "v18": "18/35 (51.4%)",
+   "cand": "17/35 (48.6%)",
+   "target": 60,
+   "n": 35,
+   "PASS": false
+  },
+  "2 medium normal-star changes (S/N 10-50) >= 50%": {
+   "v18": "5/12",
+   "cand": "2/12",
+   "target": 50,
+   "n": 12,
+   "PASS": false
+  },
+  "3 globular cluster fields (GC_*) >= 40%": {
+   "v18": "0/0 (0.0%)",
+   "cand": "0/0 (0.0%)",
+   "target": 40,
+   "n": 0,
+   "PASS": false
+  },
+  "4 changes in star clusters, all GC fields >= 50%": {
+   "v18": "17/22 (77.3%)",
+   "cand": "17/22 (77.3%)",
+   "target": 50,
+   "n": 22,
+   "PASS": true
+  },
+  "5 RR Lyrae fields >= 75%": {
+   "v18": "11/20 (55.0%)",
+   "cand": "10/20 (50.0%)",
+   "target": 75,
+   "n": 20,
+   "PASS": false
+  },
+  "6 young-star fields >= 60%": {
+   "v18": "13/26 (50.0%)",
+   "cand": "13/26 (50.0%)",
+   "target": 60,
+   "n": 26,
+   "PASS": false
+  },
+  "7 uncatalogued changes, all >= 35%": {
+   "v18": "26/106 (24.5%)",
+   "cand": "17/106 (16.0%)",
+   "target": 35,
+   "n": 106,
+   "PASS": false
+  },
+  "8 uncatalogued, ATLAS-confirmed >= 50% (>= 50 stars)": {
+   "v18": "1/4 (25.0%)",
+   "cand": "1/4 (25.0%)",
+   "target": 50,
+   "n": 4,
+   "PASS": false
+  },
+  "9 blazar fields >= 70% (>= 10 stars)": {
+   "v18": "1/1 (100.0%)",
+   "cand": "1/1 (100.0%)",
+   "target": 70,
+   "n": 1,
+   "PASS": false
+  },
+  "10 ATLAS false-confirm rate <= 5% (300 control stars)": {
+   "v18": "-",
+   "cand": "4/439 pairs (0.9%), 300 stars",
+   "target": 5,
+   "n": 300,
+   "PASS": true
+  },
+  "11 calibration: every score band within +-10%": {
+   "v18": "-",
+   "cand": "worst band off by 82 pts",
+   "bands": [
+    [
+     "0.0-0.1",
+     48033,
+     0.0
+    ],
+    [
+     "0.1-0.2",
+     6745,
+     0.001
+    ],
+    [
+     "0.2-0.3",
+     3966,
+     0.003
+    ],
+    [
+     "0.3-0.4",
+     16647,
+     0.003
+    ],
+    [
+     "0.4-0.5",
+     1392,
+     0.006
+    ],
+    [
+     "0.5-0.6",
+     4800,
+     0.006
+    ],
+    [
+     "0.6-0.7",
+     771,
+     0.021
+    ],
+    [
+     "0.7-0.8",
+     86,
+     0.0
+    ],
+    [
+     "0.8-0.9",
+     1148,
+     0.035
+    ],
+    [
+     "0.9-1.0",
+     298,
+     0.527
+    ]
+   ],
+   "target": 10,
+   "PASS": false
+  },
+  "12 time split (later data <= 5 pts worse)": {
+   "v18": "467/635",
+   "cand": "later changes found 543/635 (trained on earlier data) vs 549 (all times): 0.9 pts",
+   "target": 5,
+   "PASS": true
+  },
+  "13 50% found by S/N 15": {
+   "v18": "-",
+   "cand": "first S/N band with >= 50% found: 0-7",
+   "bins": [
+    [
+     "0-7",
+     5,
+     4,
+     4
+    ],
+    [
+     "7-10",
+     12,
+     4,
+     3
+    ],
+    [
+     "10-15",
+     8,
+     2,
+     6
+    ],
+    [
+     "15-20",
+     2,
+     1,
+     2
+    ],
+    [
+     "20-50",
+     35,
+     20,
+     18
+    ],
+    [
+     "50-1e+09",
+     98,
+     91,
+     83
+    ]
+   ],
+   "target": 15,
+   "PASS": true
+  },
+  "14 every group >= 30 stars": {
+   "v18": "-",
+   "cand": "{'1 changes on normal stars >= 60%': 35, '2 medium normal-star changes (S/N 10-50) >= 50%': 12, '3 globular cluster fields (GC_*) >= 40%': 0, '4 changes in star clusters, all GC fields >= 50%': 22, '5 RR Lyrae fields >= 75%': 20, '6 young-star fields >= 60%': 26, '7 uncatalogued changes, all >= 35%': 106, '8 uncatalogued, ATLAS-confirmed >= 50% (>= 50 stars)': 4, '9 blazar fields >= 70% (>= 10 stars)': 1}",
+   "target": 30,
+   "PASS": false
+  },
+  "15 catalogued changes found >= 90%": {
+   "v18": "116/160 (72.5%)",
+   "cand": "122/160 (76.2%)",
+   "target": 90,
+   "n": 160,
+   "PASS": false
+  },
+  "guard: steady stars flagged <= 3%": {
+   "v18": "404/5149 (7.8%)",
+   "cand": "86/5149 (1.7%)",
+   "target": 3,
+   "n": 5149,
+   "PASS": true
+  },
+  "guard: fakes per field <= 0.3": {
+   "v18": 4.871,
+   "cand": 0.364,
+   "target": 0.3,
+   "PASS": false
+  }
+ },
+ "auc_test": {
+  "v18": 0.863,
+  "cand": 0.91
+ },
+ "n_pass": 5,
+ "n_rows": 17,
+ "V19": false
+}

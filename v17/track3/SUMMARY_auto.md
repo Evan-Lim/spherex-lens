@@ -1,0 +1,48 @@
+# astexam7: real-sky asteroid exam for v17b (Track 3)
+
+Built 830 fields from 49 SPHEREx frame pairs on the ecliptic (16 ecliptic longitudes). 10619 detections: **276 real asteroids**, **2137 steady stars**, 8206 unlabelled.
+
+## Counts vs targets
+
+| item | target | got |
+|---|---|---|
+| real asteroid detections | >= 250 | 276 |
+| ... at V 19-20.5 | >= 50 | 0 |
+| steady stars | >= 1,000 | 2137 |
+| ecliptic coverage | yes | all fields; median abs(ecl. lat) 0.79 deg, 95% 1.58 deg |
+
+## Asteroids
+
+- By predicted V: {'<17': 91, '17-19': 185, '19-20.5': 0}
+- Kinds (0 dipole, 1 +blob, 2 -blob): {'0': 0, '1': 130, '2': 146, '3': 0}
+- S/N p5/50/95: [6.3, 10.8, 141.6]; median S/N by V: {'<17': 27.700000762939453, '17-19': 8.600000381469727, '19-20.5': None}
+- Motion rate p5/50/95 ("/h): [5.1, 31.2, 62.7]
+- Recovery of each field's target asteroid by predicted V (single-exposure depth):
+
+| target V | fields | detected | rate |
+|---|---|---|---|
+| <17 | 101 | 88 | 87% |
+| 17-18 | 190 | 107 | 56% |
+| 18-18.3 | 152 | 51 | 34% |
+| 18.3-18.9 | 309 | 19 | 6% |
+| 18.9-20.5 | 93 | 0 | 0% |
+
+## Field mix
+
+- Detectors: {'SPHEREx-D1': 147, 'SPHEREx-D2': 354, 'SPHEREx-D3': 79, 'SPHEREx-D4': 13, 'SPHEREx-D5': 174, 'SPHEREx-D6': 78}
+- Ecliptic longitudes: {0: 50, 10: 36, 20: 75, 30: 39, 40: 72, 50: 29, 150: 93, 160: 9, 170: 72, 180: 33, 190: 81, 200: 32, 210: 49, 220: 29, 330: 69, 350: 77}
+- Asteroid epoch side (A = earlier pair frame, B = later): {'B': 440, 'A': 405}
+- Wavelength match target vs partner exposure, |d ln lambda| p50/p95/max: [0.0034, 0.0111, 0.0239] (website rule 0.012; fields up to 0.025 kept and flagged in `dlnlam`)
+
+## Parity with the v16 asteroid exam (realexam_ast_no19_k)
+
+- Code parity: rebuilding v16 field AST_1003 from its surviving cut-outs gives the same 15 detections and matching ensemble features (ens_n 19 = 19, ens_r2flux_med 0.065 vs 0.067); exact per-row parity is impossible because the v16 field centre was not saved (S/N within ~10%).
+- Distribution KS distance, all rows (largest 8): [('X.abs_ecl_lat_deg', 0.418), ('CF.ens_alpha_sd', 0.183), ('CF.ens_n', 0.135), ('COL.col_expected', 0.099), ('CF.ens_alpha_med', 0.098), ('X.snr', 0.097), ('CF.ens_r2flux_med', 0.096), ('COL.col_slope', 0.096)]
+- Distribution KS distance, asteroid rows (largest 8): [('X.snr', 0.747), ('X.psf_chi2', 0.707), ('CF.r2flux_rel', 0.635), ('X.fwhm_ratio', 0.484), ('X.abs_ecl_lat_deg', 0.433), ('X.ellipticity', 0.344), ('COL.z_col', 0.292), ('COL.frac_raw', 0.289)]
+- Differences come from the data: astexam7 includes fainter asteroids (lower S/N), more detectors and more sky; v16's 65 asteroids were bright (S/N p5 25).
+
+## Outages / service problems hit
+
+- Retries logged: {('irsa.ipac.caltech.edu', 'HTTP 503'): 157, ('vizier.cds.unistra.fr', 'ConnectTimeout'): 20, ('irsa.ipac.caltech.edu', 'ChunkedEncodingError'): 26, ('irsa.ipac.caltech.edu', 'ConnectionError'): 106, ('irsa.ipac.caltech.edu', 'SSLError'): 6}
+- AWS S3 copy (nasa-irsa-spherex) gave ~110 KB/s per connection from here, so full-frame downloads were abandoned for IRSA's cut-out service.
+

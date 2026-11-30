@@ -1,0 +1,6 @@
+LMC_Bar_W      pure(conf>=0.9, amp>=0.2)     7   pure(all)    32   extended(amp>=0.1)    294
+LMC_South      pure(conf>=0.9, amp>=0.2)     3   pure(all)    13   extended(amp>=0.1)     46
+Bulge_East     pure(conf>=0.9, amp>=0.2)     0   pure(all)     1   extended(amp>=0.1)     25
+Baades_Window  pure(conf>=0.9, amp>=0.2)     1   pure(all)     4   extended(amp>=0.1)     15
+SMC_Bar        pure(conf>=0.9, amp>=0.2)    10   pure(all)    17   extended(amp>=0.1)     33
+M22            pure(conf>=0.9, amp>=0.2)     0   pure(all)     1   extended(amp>=0.1)     36

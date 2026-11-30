@@ -1,0 +1,133 @@
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · machine-learning report · v18 vs v19 · 25 Nov 2026</div>
+  <h1>v18 vs v19: does the model hold up on future data?</h1>
+  <p class="lede sub">v19 is the version that tests v18's weak spots: data from a later period, the unexplained asteroid flags, the review tier, and hidden shortcuts. Every number here comes from data the model was not trained on, and for v19 from a <b>later time</b> than its training data.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p><b>The website's variable-star model holds up on future data.</b> Trained only on the older survey data (DR1) and tested on newer data (QR3), it ranks real changes at AUC 0.994 and catches 159 of 168, with 4 false alarms out of 233. Stars it had never seen are harder: 20 of 26 are caught.</p>
+    <p><b>The asteroid model's weak spot is detector D4, not undiscovered asteroids.</b> The unexplained flags match no known object (numbered or unnumbered) and no infrared catalogue source, and D4 produces 1.29 per field. Per-detector thresholds cut that to 0.27 per field.</p>
+    <p><b>Two things v19 decided <i>against</i>:</b> a simpler one-model version (more false alarms, worse shortcut check), and a "needs review" tier for asteroids (no score band below the public cut-off holds even 10% real asteroids).</p>
+  </div>
+</section>
+
+<section>
+  <h2>What changed from v18 to v19</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>v18</th><th>v19</th></tr></thead>
+    <tbody>
+      <tr><td>Website model (variable / co-add)</td><td>3 experts + judge, trained on all 623 labelled rows</td><td><b>Same model</b>. No new labelled data was available (independent review skipped; website-pipeline rows still downloading). v19 adds the future-data test.</td></tr>
+      <tr><td>How it was tested</td><td>Patches left out (same time period)</td><td><b>Time split</b>: train on DR1 visit pairs, test on pairs involving QR3</td></tr>
+      <tr><td>Asteroid model (research, single exposure)</td><td>One global threshold</td><td><b>One threshold per detector</b> (D4 strict at 0.645; D1/D2 about 0.06)</td></tr>
+      <tr><td>Asteroid "needs review" tier</td><td>0.012–0.32 (about 1% real)</td><td><b>Removed</b>: no band reaches 10% real</td></tr>
+      <tr><td>Simplified variable model</td><td>–</td><td><b>Tested and rejected</b></td></tr>
+      <tr><td>Shortcut checks</td><td>Run by hand</td><td>Built into every training run</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>1. Variable-star model on future data</h2>
+  <p class="sub">Train: 222 labelled real rows from visit pairs inside DR1 (surveys 1–2), plus the simulations. Test: 401 rows from visit pairs involving QR3 (surveys 3–4): 168 real changes from 54 stars, and 233 non-changing stars.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Test</th><th>v18 (same period, patches left out)</th><th>v19 (later period)</th></tr></thead>
+    <tbody>
+      <tr><td>Ranking quality (AUC)</td><td class="num">0.989</td><td class="num"><b>0.994</b></td></tr>
+      <tr><td>Real changes caught at 0.5</td><td class="num">259/281 (92%)</td><td class="num"><b>159/168 (95%)</b>, range 90–97%</td></tr>
+      <tr><td>Stars caught</td><td class="num">62/77</td><td class="num">45/54</td></tr>
+      <tr><td>Brand-new stars (never seen in training)</td><td>–</td><td class="num"><b>20/26 stars</b> (26/32 rows)</td></tr>
+      <tr><td>Stars seen before, at a new time</td><td>–</td><td class="num">133/136 rows</td></tr>
+      <tr><td>False alarms at 0.5</td><td class="num">8/342 (2.3%)</td><td class="num"><b>4/233 (1.7%)</b></td></tr>
+      <tr><td>Calibration error</td><td class="num">2.4%</td><td class="num">2.1%</td></tr>
+      <tr><td>Star-type shortcut check (ideal 0.5)</td><td class="num">0.616</td><td class="num"><b>0.544</b></td></tr>
+      <tr><td>Changes caught with the brightness measurement added</td><td class="num">270/281</td><td class="num">160/168</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Threshold check (M1):</b> a cut-off chosen only on training-period scores (0.72, for 2% false alarms) catches 158/168 with 3/233 false alarms on the future data. That's almost the same as 0.5, so the website keeps 0.5.</p>
+  <p><b>Simplified model (M5), rejected:</b> one model instead of experts + judge catches the same 159/168 but raises 6 false alarms instead of 4, and fails the shortcut check (0.353, now penalising variable-type stars).</p>
+  <p><b>Review tier for variables:</b> only 2 of 401 future rows fall between the tiers. The model is decisive, so the tier hardly matters for variable stars.</p>
+</section>
+
+<section>
+  <h2>2. Asteroid model on future data</h2>
+  <p class="sub">Train: the earlier 1,218 fields (684 asteroids). Test: the later 877 fields (570 asteroids, 3,730 steady stars, 964 real glitches). Thresholds are set on training-period scores only. This is the research model; the website has no single-exposure mode yet.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Test (later fields)</th><th>v18 (one threshold)</th><th>v19 (per-detector thresholds)</th></tr></thead>
+    <tbody>
+      <tr><td>Ranking quality (AUC)</td><td class="num" colspan="2">0.997 (same model recipe)</td></tr>
+      <tr><td>Asteroids caught</td><td class="num"><b>537/570 (94%)</b>, range 92–96%</td><td class="num">532/570 (93%), range 91–95%</td></tr>
+      <tr><td>Unexplained flags per field</td><td class="num">0.377</td><td class="num"><b>0.307</b></td></tr>
+      <tr><td>D4 unexplained flags per field</td><td class="num">1.294</td><td class="num"><b>0.265</b></td></tr>
+      <tr><td>D4 asteroids caught</td><td class="num"><b>86/95</b></td><td class="num">73/95</td></tr>
+      <tr><td>Share of public flags that are asteroids</td><td class="num">61%</td><td class="num"><b>64%</b></td></tr>
+      <tr><td>Real glitches let through</td><td class="num"><b>17/964</b></td><td class="num">29/964</td></tr>
+      <tr><td>Steady stars flagged</td><td class="num" colspan="2">0/3,730</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Trade-off:</b> per-detector thresholds remove most of D4's unexplained flags but miss 13 more D4 asteroids, and let a few more glitches through on the other detectors. Which matters more depends on whether a clean list or a complete list is the goal.</p>
+</section>
+
+<section>
+  <h2>3. What the unexplained asteroid flags are</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Check</th><th>Result</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Any known object (JPL, numbered or unnumbered, down to V 21.5) at either visit?</td><td>No (the labelling already used all of them)</td><td>Not known asteroids. MPChecker uses the same database, so it would add little.</td></tr>
+      <tr><td>On an infrared (WISE) source?</td><td>12% of D4 flags vs 10% for real asteroids</td><td>Chance level: not infrared-only stars</td></tr>
+      <tr><td>Shape</td><td>PSF match 0.80 (asteroids 0.91, star leftovers 0.36)</td><td>Point-like, not cosmic-ray-sharp</td></tr>
+      <tr><td>Brightness</td><td>S/N about 9 (asteroids about 15)</td><td>Just above the 6σ detection threshold</td></tr>
+      <tr><td>Where</td><td>38% on D4; spread over 34 sky groups</td><td>Detector-specific, not one bad exposure</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Best explanation:</b> D4-specific noise or image persistence that the instrument flags miss, producing faint point-like blobs near the threshold. Undiscovered asteroids bright enough for SPHEREx are rare, and the flags don't follow asteroid density.</p>
+</section>
+
+<section>
+  <h2>4. The v18 business problems, after v19</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Business problem</th><th>After v19</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Never seen live data</td><td>Tested on later data: variables AUC 0.994, asteroids 94%</td><td><span class="pill ok">mostly answered</span></td></tr>
+      <tr><td>One in three asteroid flags unexplained</td><td>Explained as a D4 effect; per-detector thresholds cut D4 flags by about 80%</td><td><span class="pill high">improved</span></td></tr>
+      <tr><td>Review tier about 1% real</td><td>Removed for asteroids; almost empty for variables</td><td><span class="pill ok">resolved</span></td></tr>
+      <tr><td>Hidden shortcuts</td><td>Star-type check 0.62 → 0.54 on future data; checks now automatic</td><td><span class="pill ok">improved</span></td></tr>
+      <tr><td>Variable model narrow</td><td>Still 86% LMC; only 26 never-seen stars in the future test</td><td><span class="pill high">open</span></td></tr>
+      <tr><td>Never run in the website pipeline</td><td>Run on all 18 website fields with the fixed pipeline: website and training detections can no longer be told apart (0.46, ideal 0.5; was 1.00 against the old live pipeline). The 4 known real changes in these fields are not in the website's top-10 lists, so accuracy there is still untested.</td><td><span class="pill ok">mostly answered</span></td></tr>
+      <tr><td>No independent check</td><td>Zooniverse skipped by decision</td><td><span class="pill crit">open</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>5. The website's own pipeline, on the 18 website fields</h2>
+  <p class="sub">The 18 fields were downloaded again with the fixed pipeline (wavelength-matched images, asteroid mask fix). Then the website's own dashboard code ran on each field, offline, and v18 scored every detection it shows (up to 10 per field). The same fields were also run through the research pipeline v18 was trained on, and both were scored by the same model file.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Test</th><th>Result</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Can a model tell website detections from training detections? (ideal 0.5)</td><td class="num"><b>0.46</b> (0.57 before matching the top-10 selection; 1.00 against the old live pipeline)</td><td>The website now feeds v18 the same kind of data it learned from</td></tr>
+      <tr><td>Same detection, both pipelines (118 found by both)</td><td class="num"><b>103 agree</b> (95 both low, 8 both candidate); 9 candidate only on the website, 6 only in training</td><td>87% agreement; some disagreements are near 0.5, others far apart (the two pipelines pair different visits, so the same spot can really differ)</td></tr>
+      <tr><td>Candidates shown on the website</td><td class="num">22 in 18 fields (1.2 per field); 27 "needs review"</td><td>10 of the 22 sit on a catalogued star; none is confirmed real or bogus yet</td></tr>
+      <tr><td>Catalogued variables that stayed quiet, found by both</td><td class="num">2 of 2 scored low (0.01)</td><td>No false "changed" call on them</td></tr>
+      <tr><td>Known real changes (4, in Orion and SgrA)</td><td>Not among the website's top 10 in those fields</td><td>Accuracy on the website is still untested on real changes</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Remaining difference:</b> the website shows only the 10 strongest detections per field, so its detections are brighter (median S/N 61 vs 12 for all training detections). Comparing with the 10 strongest training detections per field removes the difference (0.46). The PSF-table difference found earlier does not show up as a measurable shift.</p>
+</section>
+
+<section>
+  <h2>6. Still to come</h2>
+  <ul>
+    <li><b>Real changes on the website:</b> the 18 website fields hold only 4 confirmed real changes, and none are in the top-10 lists. A field with many known variables (for example an LMC field) is needed to measure accuracy on the website itself.</li>
+    <li><b>Gaia DR4</b> (planned 2 Dec 2026): proof of steadiness and star types for every star.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>Files: <span class="mono">C:\Users\User\spherex-ml\v19\</span>: <span class="mono">train_v19.py</span>, <span class="mono">RESULTS_v19.md</span>, <span class="mono">results\v19_var_timesplit.json</span>, <span class="mono">results\v19_ast_timesplit.json</span>, <span class="mono">models_v19_ast.joblib</span>. The website model is unchanged from v18 (<span class="mono">ml/models/real_bogus-rb-v18-2026.11.25.*</span>).</div>
+</footer>
+</div>

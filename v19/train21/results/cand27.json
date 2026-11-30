@@ -1,0 +1,775 @@
+{
+ "tag": "cand27",
+ "share": {
+  "real": 1.0,
+  "planted": 0.0,
+  "fake": 0.25,
+  "sim": 0.0
+ },
+ "drops": {
+  "changed_contradicted": 112,
+  "steady_confirmed": 9
+ },
+ "cut_from_training": 0.755,
+ "fake_target": 0.3,
+ "dropped_features": [
+  "abs_ecl_lat_deg",
+  "col0",
+  "col1",
+  "ctx2",
+  "e1_bprp",
+  "e1_w1w2"
+ ],
+ "dev": {
+  "LMC": {
+   "v18": {
+    "changed": [
+     53,
+     58
+    ],
+    "steady_flagged": [
+     113,
+     169
+    ]
+   },
+   "cand": {
+    "changed": [
+     35,
+     58
+    ],
+    "steady_flagged": [
+     48,
+     169
+    ]
+   }
+  },
+  "SMC": {
+   "v18": {
+    "changed": [
+     5,
+     5
+    ],
+    "steady_flagged": [
+     13,
+     67
+    ]
+   },
+   "cand": {
+    "changed": [
+     3,
+     5
+    ],
+    "steady_flagged": [
+     0,
+     67
+    ]
+   }
+  },
+  "bulge": {
+   "v18": {
+    "changed": [
+     9,
+     24
+    ],
+    "steady_flagged": [
+     27,
+     345
+    ]
+   },
+   "cand": {
+    "changed": [
+     9,
+     24
+    ],
+    "steady_flagged": [
+     14,
+     345
+    ]
+   }
+  },
+  "new_blazar": {
+   "v18": {
+    "changed": [
+     2,
+     2
+    ],
+    "steady_flagged": [
+     1,
+     36
+    ]
+   },
+   "cand": {
+    "changed": [
+     2,
+     2
+    ],
+    "steady_flagged": [
+     0,
+     36
+    ]
+   }
+  },
+  "new_blz2": {
+   "v18": {
+    "changed": [
+     6,
+     7
+    ],
+    "steady_flagged": [
+     14,
+     274
+    ]
+   },
+   "cand": {
+    "changed": [
+     5,
+     7
+    ],
+    "steady_flagged": [
+     1,
+     274
+    ]
+   }
+  },
+  "new_cep": {
+   "v18": {
+    "changed": [
+     12,
+     15
+    ],
+    "steady_flagged": [
+     127,
+     1282
+    ]
+   },
+   "cand": {
+    "changed": [
+     12,
+     15
+    ],
+    "steady_flagged": [
+     32,
+     1282
+    ]
+   }
+  },
+  "new_eb": {
+   "v18": {
+    "changed": [
+     47,
+     74
+    ],
+    "steady_flagged": [
+     174,
+     2906
+    ]
+   },
+   "cand": {
+    "changed": [
+     46,
+     74
+    ],
+    "steady_flagged": [
+     49,
+     2906
+    ]
+   }
+  },
+  "new_gc": {
+   "v18": {
+    "changed": [
+     4,
+     26
+    ],
+    "steady_flagged": [
+     18,
+     583
+    ]
+   },
+   "cand": {
+    "changed": [
+     4,
+     26
+    ],
+    "steady_flagged": [
+     8,
+     583
+    ]
+   }
+  },
+  "new_gc2": {
+   "v18": {
+    "changed": [
+     11,
+     26
+    ],
+    "steady_flagged": [
+     60,
+     1153
+    ]
+   },
+   "cand": {
+    "changed": [
+     14,
+     26
+    ],
+    "steady_flagged": [
+     29,
+     1153
+    ]
+   }
+  },
+  "new_gc3": {
+   "v18": {
+    "changed": [
+     27,
+     37
+    ],
+    "steady_flagged": [
+     53,
+     758
+    ]
+   },
+   "cand": {
+    "changed": [
+     30,
+     37
+    ],
+    "steady_flagged": [
+     24,
+     758
+    ]
+   }
+  },
+  "new_lpv": {
+   "v18": {
+    "changed": [
+     31,
+     35
+    ],
+    "steady_flagged": [
+     107,
+     960
+    ]
+   },
+   "cand": {
+    "changed": [
+     31,
+     35
+    ],
+    "steady_flagged": [
+     23,
+     960
+    ]
+   }
+  },
+  "new_lpv1": {
+   "v18": {
+    "changed": [
+     18,
+     25
+    ],
+    "steady_flagged": [
+     158,
+     2013
+    ]
+   },
+   "cand": {
+    "changed": [
+     23,
+     25
+    ],
+    "steady_flagged": [
+     11,
+     2013
+    ]
+   }
+  },
+  "new_lpv2": {
+   "v18": {
+    "changed": [
+     322,
+     391
+    ],
+    "steady_flagged": [
+     483,
+     4113
+    ]
+   },
+   "cand": {
+    "changed": [
+     361,
+     391
+    ],
+    "steady_flagged": [
+     101,
+     4113
+    ]
+   }
+  },
+  "new_nep": {
+   "v18": {
+    "changed": [
+     0,
+     0
+    ],
+    "steady_flagged": [
+     4,
+     14
+    ]
+   },
+   "cand": {
+    "changed": [
+     0,
+     0
+    ],
+    "steady_flagged": [
+     0,
+     14
+    ]
+   }
+  },
+  "new_rand": {
+   "v18": {
+    "changed": [
+     0,
+     1
+    ],
+    "steady_flagged": [
+     16,
+     286
+    ]
+   },
+   "cand": {
+    "changed": [
+     0,
+     1
+    ],
+    "steady_flagged": [
+     2,
+     286
+    ]
+   }
+  },
+  "new_rr3": {
+   "v18": {
+    "changed": [
+     31,
+     46
+    ],
+    "steady_flagged": [
+     199,
+     3370
+    ]
+   },
+   "cand": {
+    "changed": [
+     30,
+     46
+    ],
+    "steady_flagged": [
+     38,
+     3370
+    ]
+   }
+  },
+  "new_rrl": {
+   "v18": {
+    "changed": [
+     19,
+     29
+    ],
+    "steady_flagged": [
+     54,
+     923
+    ]
+   },
+   "cand": {
+    "changed": [
+     17,
+     29
+    ],
+    "steady_flagged": [
+     17,
+     923
+    ]
+   }
+  },
+  "new_yso": {
+   "v18": {
+    "changed": [
+     2,
+     7
+    ],
+    "steady_flagged": [
+     9,
+     64
+    ]
+   },
+   "cand": {
+    "changed": [
+     3,
+     7
+    ],
+    "steady_flagged": [
+     0,
+     64
+    ]
+   }
+  },
+  "new_yso2": {
+   "v18": {
+    "changed": [
+     18,
+     37
+    ],
+    "steady_flagged": [
+     52,
+     534
+    ]
+   },
+   "cand": {
+    "changed": [
+     15,
+     37
+    ],
+    "steady_flagged": [
+     8,
+     534
+    ]
+   }
+  },
+  "new_yso3": {
+   "v18": {
+    "changed": [
+     66,
+     107
+    ],
+    "steady_flagged": [
+     294,
+     2144
+    ]
+   },
+   "cand": {
+    "changed": [
+     70,
+     107
+    ],
+    "steady_flagged": [
+     78,
+     2144
+    ]
+   }
+  },
+  "other_old": {
+   "v18": {
+    "changed": [
+     3,
+     6
+    ],
+    "steady_flagged": [
+     10,
+     149
+    ]
+   },
+   "cand": {
+    "changed": [
+     5,
+     6
+    ],
+    "steady_flagged": [
+     2,
+     149
+    ]
+   }
+  },
+  "ALL": {
+   "v18": {
+    "changed": [
+     686,
+     958
+    ],
+    "steady_flagged": [
+     1986,
+     22143
+    ]
+   },
+   "cand": {
+    "changed": [
+     715,
+     958
+    ],
+    "steady_flagged": [
+     485,
+     22143
+    ]
+   }
+  },
+  "uncat_all": {
+   "v18": [
+    128,
+    488
+   ],
+   "cand": [
+    95,
+    488
+   ]
+  },
+  "shortcut": {
+   "v18": {
+    "steady_flagged_red_or_masked": [
+     593,
+     5759
+    ],
+    "steady_flagged_ordinary": [
+     1426,
+     17470
+    ],
+    "changed_found_red_or_masked": [
+     578,
+     752
+    ],
+    "changed_found_ordinary": [
+     128,
+     233
+    ]
+   },
+   "cand": {
+    "steady_flagged_red_or_masked": [
+     183,
+     5759
+    ],
+    "steady_flagged_ordinary": [
+     304,
+     17470
+    ],
+    "changed_found_red_or_masked": [
+     622,
+     752
+    ],
+    "changed_found_ordinary": [
+     111,
+     233
+    ]
+   }
+  },
+  "fakes_per_field_train": {
+   "v18": 3.405,
+   "cand": 0.299
+  }
+ },
+ "final": {
+  "tag": "cand27",
+  "cut": 0.755,
+  "test_fields": 245,
+  "eval_set": "all locked",
+  "catalogued_changes": {
+   "v18": [
+    116,
+    160
+   ],
+   "cand": [
+    122,
+    160
+   ],
+   "diff": 6.0,
+   "ci95": [
+    -3.0,
+    15.0
+   ],
+   "p_cand_worse": 0.0803
+  },
+  "uncatalogued_changes_all": {
+   "v18": [
+    26,
+    106
+   ],
+   "cand": [
+    17,
+    106
+   ],
+   "diff": -9.0,
+   "ci95": [
+    -17.0,
+    -1.0
+   ],
+   "p_cand_worse": 0.9858
+  },
+  "uncatalogued_confirmed": {
+   "v18": [
+    1,
+    4
+   ],
+   "cand": [
+    1,
+    4
+   ],
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_cand_worse": 0.0
+  },
+  "changes_on_ordinary_stars": {
+   "v18": [
+    18,
+    35
+   ],
+   "cand": [
+    17,
+    35
+   ],
+   "diff": -1.0,
+   "ci95": [
+    -6.0,
+    4.0
+   ],
+   "p_cand_worse": 0.5795
+  },
+  "steady_flagged": {
+   "v18": [
+    404,
+    5149
+   ],
+   "cand": [
+    86,
+    5149
+   ],
+   "diff": -318.0,
+   "ci95": [
+    -356.0,
+    -278.9749999999999
+   ],
+   "p_cand_worse": 0.0
+  },
+  "steady_flagged_clusters": {
+   "v18": [
+    7,
+    271
+   ],
+   "cand": [
+    5,
+    271
+   ],
+   "diff": -2.0,
+   "ci95": [
+    -9.0,
+    5.0
+   ],
+   "p_cand_worse": 0.238
+  },
+  "steady_flagged_red_or_masked": {
+   "v18": [
+    101,
+    1331
+   ],
+   "cand": [
+    33,
+    1331
+   ],
+   "diff": -68.0,
+   "ci95": [
+    -89.0,
+    -48.0
+   ],
+   "p_cand_worse": 0.0
+  },
+  "fakes_per_field": {
+   "v18": 4.871,
+   "cand": 0.364,
+   "fields": 121
+  },
+  "auc_test": {
+   "v18": 0.863,
+   "cand": 0.91
+  },
+  "GATES": {
+   "catalogued >= 75%": [
+    76.2,
+    true
+   ],
+   "uncatalogued (confirmed) >= 50%": [
+    25.0,
+    false
+   ],
+   "fakes/field <= 0.3": [
+    0.364,
+    false
+   ],
+   "steady flags <= v18": [
+    86,
+    true
+   ],
+   "cluster steady flags <= v18": [
+    5,
+    true
+   ],
+   "red/masked steady flags <= v18 (shortcut)": [
+    33,
+    true
+   ],
+   "ordinary-star changes >= v18 (shortcut)": [
+    17,
+    false
+   ],
+   "gains not luck (p<0.05)": [
+    0.0803,
+    false
+   ]
+  },
+  "ALL_GATES_PASS": false,
+  "calibration_test": [
+   [
+    "0.0-0.1",
+    48033,
+    0.0
+   ],
+   [
+    "0.1-0.2",
+    6745,
+    0.001
+   ],
+   [
+    "0.2-0.3",
+    3966,
+    0.003
+   ],
+   [
+    "0.3-0.4",
+    16647,
+    0.003
+   ],
+   [
+    "0.4-0.5",
+    1392,
+    0.006
+   ],
+   [
+    "0.5-0.6",
+    4800,
+    0.006
+   ],
+   [
+    "0.6-0.7",
+    771,
+    0.021
+   ],
+   [
+    "0.7-0.8",
+    86,
+    0.0
+   ],
+   [
+    "0.8-0.9",
+    1148,
+    0.035
+   ],
+   [
+    "0.9-1.0",
+    298,
+    0.527
+   ]
+  ]
+ }
+}

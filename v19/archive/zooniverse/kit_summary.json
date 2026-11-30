@@ -1,0 +1,13 @@
+{
+ "n_subjects": 360,
+ "per_stratum": {
+  "A1_known_asteroid_public": 60,
+  "A2_unexplained_public_D4": 60,
+  "A3_unexplained_public_other": 60,
+  "A4_review_band": 60,
+  "A5_low_score_unlabelled": 20,
+  "G1_real_glitch_highconf": 30,
+  "V1_changed_star": 40,
+  "V2_steady_or_quiet_star": 30
+ }
+}

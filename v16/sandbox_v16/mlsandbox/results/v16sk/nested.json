@@ -1,0 +1,16 @@
+{
+ "tag": "v16sk nested S1={'max_iter': 1500, 'learning_rate': 0.05, 'max_leaf_nodes': 63, 'min_samples_leaf': 20, 'l2_regularization': 1.0, 'max_features': 0.8} WR=10000",
+ "real_variables_caught": 0.16923076923076924,
+ "n_var": 65,
+ "gaia_var_caught": 0.1896551724137931,
+ "vsx_caught": 0.0,
+ "real_sky_asteroids_caught": null,
+ "n_real_sky_asteroids": 0,
+ "realistic_asteroids_caught": 0.688659793814433,
+ "fa_steady": 0.01549053356282272,
+ "fa_glitch_production_like": 0.03105636995617349,
+ "fa_glitch_all": 0.04336444343273389,
+ "sim_real_caught": 0.7311745497724125,
+ "ece_real_sky": 0.03584156068953211,
+ "PASS": false
+}

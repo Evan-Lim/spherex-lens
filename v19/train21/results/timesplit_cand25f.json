@@ -1,0 +1,20 @@
+{
+ "median_end_mjd": 61224.627226542965,
+ "n_early": 8809,
+ "n_late": 8848,
+ "steady_flags_matched": 589,
+ "late_found_early_trained": [
+  388,
+  439
+ ],
+ "late_found_all_times": [
+  386,
+  439
+ ],
+ "late_found_v18": [
+  327,
+  439
+ ],
+ "drop_points": -0.5,
+ "PASS": true
+}

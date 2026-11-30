@@ -1,0 +1,27 @@
+{
+ "TRAPPIST_1": {
+  "nothing_peakS<6": 44,
+  "found_as_monopole": 9,
+  "found_dipole": 55,
+  "found_as_monopole_negative": 1,
+  "nothing_peakS>=6": 11
+ },
+ "Quasar_3C273": {
+  "nothing_peakS<6": 16,
+  "found_as_monopole": 7,
+  "found_dipole": 90,
+  "nothing_peakS>=6": 7
+ },
+ "Epsilon_Indi_B": {
+  "found_dipole": 115,
+  "found_as_monopole": 5
+ },
+ "Andromeda_M31": {
+  "found_dipole": 98,
+  "nothing_peakS>=6": 22
+ },
+ "Sombrero_M104": {
+  "found_dipole": 119,
+  "found_as_monopole": 1
+ }
+}

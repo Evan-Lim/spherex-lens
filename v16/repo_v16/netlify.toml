@@ -1,0 +1,61 @@
+# Netlify: static deployment of the pre-rendered site in site/.
+#
+#   python export_static.py      # regenerate site/ (needs Python + requirements)
+#   netlify deploy --prod --dir site
+#
+# Netlify runs no Python, so the API responses are pre-computed into
+# site/api/*.json by export_static.py; the dashboard reads them directly.
+
+[build]
+  publish = "site"
+  command = ""
+
+# B4 FIX: two separate Cloud Run services.
+#
+# /live-api  → snapshot service (high-concurrency, fast GCS reads).
+#   Suitable for: /api/targets, /api/status, /api/refresh-status,
+#   /api/dashboard?source=cache, /api/recovery?source=cache, /api/mosaic.
+#   Netlify's 26-second proxy timeout is fine for these.
+[[redirects]]
+  from = "/live-api/*"
+  to = "https://spherex-lens-api-m6cqoypnxa-uc.a.run.app/api/:splat"
+  status = 200
+  force = true
+  # S8: Netlify signs proxied requests (X-Nf-Sign) with the Netlify env var
+  # SPHEREX_PROXY_SECRET; the API trusts the visitor IP only when it verifies.
+  signed = "SPHEREX_PROXY_SECRET"
+
+# /data-live-api  → live-pipeline service (concurrency=1).
+#   Used only for the /api/refresh POST trigger (fast ack) and health checks.
+#   SSE streams (/api/dashboard/stream, /api/field/stream, /api/recovery/stream)
+#   must bypass Netlify entirely and use the direct Cloud Run URL because
+#   Netlify times out after 26 seconds.
+[[redirects]]
+  from = "/data-live-api/*"
+  to = "https://spherex-lens-live-m6cqoypnxa-uc.a.run.app/api/:splat"
+  status = 200
+  force = true
+  # S8: Netlify signs proxied requests (X-Nf-Sign) with the Netlify env var
+  # SPHEREX_PROXY_SECRET; the API trusts the visitor IP only when it verifies.
+  signed = "SPHEREX_PROXY_SECRET"
+
+# Long-running IRSA jobs use the direct Cloud Run URL because Netlify proxy
+# rewrites time out after 26 seconds. The static shell configures that base.
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/figures/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# The offline-copy service worker must never be served from an HTTP cache,
+# otherwise students would keep an old worker after a deploy.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"

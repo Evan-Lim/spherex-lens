@@ -1,0 +1,17 @@
+B1 empty-sky fakes vs real-pair non-changing stars (both 'not a change'): AUC 0.948   top: [('bright_star_dist_arcsec', np.float64(0.57)), ('e1_dlnlam_max', np.float64(0.26)), ('abs_ecl_lat_deg', np.float64(0.07)), ('ctx2', np.float64(0.03)), ('ctx4', np.float64(0.02))]
+B2 empty-sky fakes vs real changes: AUC 0.980   top: [('abs_ecl_lat_deg', np.float64(0.76)), ('e1_dlnlam_max', np.float64(0.1)), ('col3', np.float64(0.05)), ('e4_bright_mag', np.float64(0.02)), ('d_psf_corr', np.float64(0.02))]
+B3 real changes vs real non-changing stars (the real task): AUC 0.965   top: [('e1_w1w2', np.float64(0.56)), ('bright_star_gmag', np.float64(0.13)), ('abs_ecl_lat_deg', np.float64(0.04)), ('col7', np.float64(0.04)), ('d_psf_corr', np.float64(0.03))]
+share of fakes sitting on catalogued stars: 0.58
+-- single new features: AUC real changes vs fakes, and vs real non-changing stars
+   e1_dlnlam_max          vs fakes 0.578   vs non-changing 0.661   missing: pos 0% fake 0%
+   e1_dlnlam_mean         vs fakes 0.593   vs non-changing 0.551   missing: pos 0% fake 0%
+   e1_bprp                vs fakes 0.735   vs non-changing 0.603   missing: pos 22% fake 55%
+   e1_w1w2                vs fakes 0.907   vs non-changing 0.916   missing: pos 4% fake 72%
+   e1_pred                vs fakes 0.715   vs non-changing 0.55   missing: pos 1% fake 49%
+   e2_s_ring_mad          vs fakes 0.643   vs non-changing 0.515   missing: pos 0% fake 0%
+   e2_snr_over_ring       vs fakes 0.82   vs non-changing 0.767   missing: pos 0% fake 0%
+   e3_sep_over_fwhm       vs fakes 0.512   vs non-changing 0.579   missing: pos 97% fake 99%
+   e3_opposite_peak       vs fakes 0.688   vs non-changing 0.818   missing: pos 0% fake 0%
+   e4_bright_r_over_mask  vs fakes 0.758   vs non-changing 0.533   missing: pos 96% fake 44%
+   e4_bright_mag          vs fakes 0.756   vs non-changing 0.534   missing: pos 96% fake 44%
+-- dt between the compared images (feature 'epoch gap' proxy): fakes are same-visit

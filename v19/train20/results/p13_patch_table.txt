@@ -1,0 +1,23 @@
+patch            changes stars stars kept rows kept steady/quiet flagged
+Baades_Window          4     4          1         1            9       0
+Barnards_Star          0     0          0         0            2       0
+Bulge_East             7     5          2         3           17       0
+Bulge_North            1     1          0         0            0       0
+Bulge_Plaut            5     2          2         5           10       0
+Bulge_South            1     1          1         1           19       0
+Kepler_Field           0     0          0         0           11       0
+LMC_Bar_E              8     4          4         7            8       3
+LMC_Bar_W             93    16         16        93            3       0
+LMC_North             16     5          3        14            2       1
+LMC_South             77     9          9        77            0       0
+M22                    4     3          2         2           37       1
+M4                     0     0          0         0           17       0
+M55                    0     0          0         0           15       1
+Ophiuchus_Plane        0     0          0         0           18       0
+Proxima_Cen            0     0          0         0            6       2
+Ring_M57               0     0          0         0            2       0
+SMC_Bar                3     3          3         3            2       0
+SMC_Wing               5     1          1         5            0       0
+SgrA_star              2     2          1         1            0       0
+TOTAL                226    56         45       212          178       8
+share of changes in LMC patches: 0.86

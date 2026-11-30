@@ -1,0 +1,62 @@
+{
+ "v18_seen": [
+  "Baades_Window",
+  "Barnards_Star",
+  "Bulge_East",
+  "Bulge_North",
+  "Bulge_Plaut",
+  "Bulge_South",
+  "Kepler_Field",
+  "LMC_Bar_E",
+  "LMC_Bar_W",
+  "LMC_North",
+  "LMC_South",
+  "M22",
+  "M4",
+  "M55",
+  "Ophiuchus_Plane",
+  "Orion_M42",
+  "Proxima_Cen",
+  "RW_Aurigae",
+  "Ring_M57",
+  "SMC_Bar",
+  "SMC_Wing",
+  "SgrA_star",
+  "Whirlpool_M51"
+ ],
+ "v18": {
+  "kept": [
+   40,
+   76
+  ],
+  "flagged": [
+   143,
+   1713
+  ],
+  "fakes": 0.6697284492863737
+ },
+ "cand_same_steady_flags": {
+  "cut": 0.395,
+  "kept": [
+   48,
+   76
+  ],
+  "flagged": [
+   140,
+   1713
+  ],
+  "fakes": 0.23853849586292175
+ },
+ "cand_same_fakes": {
+  "cut": 0.195,
+  "kept": [
+   56,
+   76
+  ],
+  "flagged": [
+   334,
+   1713
+  ],
+  "fakes": 0.6663480127079147
+ }
+}

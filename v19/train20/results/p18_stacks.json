@@ -1,0 +1,9 @@
+{
+ "real": 70,
+ "real_all": 44,
+ "real_any": 56,
+ "dets_all": 3261,
+ "dets_extra": 4137,
+ "steady": 66,
+ "steady_any_extra": 8
+}

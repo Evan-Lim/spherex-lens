@@ -1,0 +1,8 @@
+| 0-16 | 37 |
+| 16-17 | 54 |
+| 17-17.5 | 42 |
+| 17.5-18 | 68 |
+| 18-18.5 | 62 |
+| 18.5-19 | 13 |
+| 19-20.6 | 0 |
+by detector {'SPHEREx-D1': 37, 'SPHEREx-D2': 178, 'SPHEREx-D3': 24, 'SPHEREx-D4': 5, 'SPHEREx-D5': 20, 'SPHEREx-D6': 12} files 845 empty 15

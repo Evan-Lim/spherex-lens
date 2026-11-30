@@ -1,0 +1,7 @@
+Image	MJD	Filter	Exptime	Object_RA	Object_Dec	Image_target	Telescope/Instrument	Datalink
+c4d_250517_013029_ori.fits.fz fc140b7d1f783f83acafd2739cf38f95	60812.0630681865	r	40	181.584457718261	0.305072133759123	180	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/fc140b7d1f783f83acafd2739cf38f95
+c4d_250517_013029_ooi_r_ta.fits.fz 696d4caef08c77e6991ccdcc4964939a	60812.0630681865	r	40	181.584457718261	0.305072133759123	180	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/696d4caef08c77e6991ccdcc4964939a
+c4d_250520_000109_ori.fits.fz 6110a80da2191e5bee461c982c90da57	60815.0010386968	r	40	181.724863888634	0.299624386084202	108	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/6110a80da2191e5bee461c982c90da57
+c4d_250520_000109_ooi_r_ta.fits.fz 545c4af4b4bf8cc91cd391e1959a674d	60815.0010386968	r	40	181.724863888634	0.299624386084202	108	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/545c4af4b4bf8cc91cd391e1959a674d
+c4d_250520_000221_ori.fits.fz 7c4fb6669447e9ed87edc0b11a7b8fa3	60815.0018680253	r	40	181.724918717614	0.299615387869987	107	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/7c4fb6669447e9ed87edc0b11a7b8fa3
+c4d_250520_000221_ooi_r_ta.fits.fz 51e5aa2bace92883777356e94eed5f79	60815.0018680253	r	40	181.724918717614	0.299615387869987	107	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/51e5aa2bace92883777356e94eed5f79

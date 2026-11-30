@@ -1,0 +1,204 @@
+{
+ "fields": 830,
+ "frame_pairs": 49,
+ "detections": 10619,
+ "by_src": {
+  "20": 276,
+  "21": 75,
+  "22": 30,
+  "25": 8072,
+  "26": 2137,
+  "27": 23,
+  "28": 6
+ },
+ "asteroids": 276,
+ "asteroids_by_V": {
+  "<17": 91,
+  "17-19": 185,
+  "19-20.5": 0
+ },
+ "asteroid_kinds": {
+  "0": 0,
+  "1": 130,
+  "2": 146,
+  "3": 0
+ },
+ "asteroid_snr_p5_50_95": [
+  6.3,
+  10.8,
+  141.6
+ ],
+ "asteroid_snr_by_V": {
+  "<17": 27.700000762939453,
+  "17-19": 8.600000381469727,
+  "19-20.5": null
+ },
+ "asteroid_rate_p5_50_95": [
+  5.1,
+  31.2,
+  62.7
+ ],
+ "steady": 2137,
+ "unlabelled": 8206,
+ "ecliptic_lat_abs_p50_p95": [
+  0.79,
+  1.58
+ ],
+ "ks_new_vs_v16_astexam_all_rows": {
+  "X.snr": 0.097,
+  "X.snr_minus": 0.062,
+  "X.fwhm_ratio": 0.03,
+  "X.ellipticity": 0.057,
+  "X.psf_chi2": 0.083,
+  "X.dipole_symmetry": 0.06,
+  "X.dipole_sep_px": 0.057,
+  "X.kind_dipole": 0.01,
+  "X.kind_monopole": 0.024,
+  "X.kind_monopole_negative": 0.015,
+  "X.bright_star_dist_arcsec": 0.026,
+  "X.bright_star_gmag": 0.055,
+  "X.masked_frac": 0.037,
+  "X.noise_ratio": 0.041,
+  "X.exposure_quality": 0.053,
+  "X.abs_ecl_lat_deg": 0.418,
+  "CF.ens_n": 0.135,
+  "CF.ens_alpha_med": 0.098,
+  "CF.ens_alpha_sd": 0.183,
+  "CF.alpha_z": 0.036,
+  "CF.ens_shift": 0.082,
+  "CF.shift_proj": 0.029,
+  "CF.shift_cos": 0.029,
+  "CF.ens_r2flux_med": 0.096,
+  "CF.r2flux_rel": 0.041,
+  "CF.ens_alpha_absq90": 0.052,
+  "COL.bprp": 0.044,
+  "COL.g_w1": 0.04,
+  "COL.star_sep": 0.036,
+  "COL.dominance": 0.036,
+  "COL.col_slope": 0.096,
+  "COL.col_expected": 0.099,
+  "COL.frac_raw": 0.023,
+  "COL.frac_colcorr": 0.042,
+  "COL.z_col": 0.038
+ },
+ "ks_asteroid_rows": {
+  "X.snr": 0.747,
+  "X.fwhm_ratio": 0.484,
+  "X.ellipticity": 0.344,
+  "X.psf_chi2": 0.707,
+  "X.kind_dipole": 0.0,
+  "X.kind_monopole": 0.052,
+  "X.kind_monopole_negative": 0.052,
+  "X.bright_star_dist_arcsec": 0.118,
+  "X.bright_star_gmag": 0.137,
+  "X.masked_frac": 0.087,
+  "X.noise_ratio": 0.221,
+  "X.exposure_quality": 0.0,
+  "X.abs_ecl_lat_deg": 0.433,
+  "CF.ens_n": 0.129,
+  "CF.ens_alpha_med": 0.09,
+  "CF.ens_alpha_sd": 0.183,
+  "CF.alpha_z": 0.197,
+  "CF.ens_shift": 0.098,
+  "CF.shift_proj": 0.192,
+  "CF.shift_cos": 0.095,
+  "CF.ens_r2flux_med": 0.115,
+  "CF.r2flux_rel": 0.635,
+  "CF.ens_alpha_absq90": 0.272,
+  "COL.col_slope": 0.149,
+  "COL.col_expected": 0.08,
+  "COL.frac_raw": 0.289,
+  "COL.frac_colcorr": 0.27,
+  "COL.z_col": 0.292
+ },
+ "missing_share_new_vs_old": {
+  "X.snr": [
+   0.0,
+   0.0
+  ],
+  "X.snr_minus": [
+   0.774,
+   0.764
+  ],
+  "X.fwhm_ratio": [
+   0.107,
+   0.117
+  ],
+  "X.ellipticity": [
+   0.107,
+   0.117
+  ],
+  "X.psf_chi2": [
+   0.086,
+   0.097
+  ],
+  "X.dipole_symmetry": [
+   0.774,
+   0.764
+  ],
+  "X.dipole_sep_px": [
+   0.774,
+   0.764
+  ],
+  "X.kind_dipole": [
+   0.0,
+   0.0
+  ],
+  "X.kind_monopole": [
+   0.0,
+   0.0
+  ],
+  "X.kind_monopole_negative": [
+   0.0,
+   0.0
+  ],
+  "X.bright_star_dist_arcsec": [
+   0.0,
+   0.0
+  ],
+  "X.bright_star_gmag": [
+   0.0,
+   0.0
+  ],
+  "X.masked_frac": [
+   0.0,
+   0.0
+  ],
+  "X.noise_ratio": [
+   0.125,
+   0.139
+  ],
+  "X.exposure_quality": [
+   0.0,
+   0.0
+  ],
+  "X.n_pairs_seen": [
+   1.0,
+   1.0
+  ],
+  "X.colour_cross_detector": [
+   1.0,
+   1.0
+  ],
+  "X.spec_ch4": [
+   1.0,
+   1.0
+  ],
+  "X.spec_h2o": [
+   1.0,
+   1.0
+  ],
+  "X.spec_nir_slope": [
+   1.0,
+   1.0
+  ],
+  "X.abs_ecl_lat_deg": [
+   0.0,
+   0.0
+  ],
+  "X.asteroid_match": [
+   1.0,
+   1.0
+  ]
+ }
+}

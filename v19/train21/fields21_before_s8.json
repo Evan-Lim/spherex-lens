@@ -1,0 +1,6050 @@
+[
+ {
+  "name": "LPV_01",
+  "ra": 252.91162642851,
+  "dec": -34.53601504463,
+  "kind": "lpv",
+  "why": "Gaia DR3 6025947147652871296 LPV G=13.9 BP-RP=4.9 amp=1.12 P=247d",
+  "beta": -11.9,
+  "gal_b": 6.2
+ },
+ {
+  "name": "LPV_02",
+  "ra": 95.0892738051,
+  "dec": 35.3723585991,
+  "kind": "lpv",
+  "why": "Gaia DR3 3452728508518572160 LPV G=15.4 BP-RP=5.9 amp=1.33 P=429d",
+  "beta": 12.0,
+  "gal_b": 9.5
+ },
+ {
+  "name": "LPV_03",
+  "ra": 251.73989302728,
+  "dec": -36.39410817583,
+  "kind": "lpv",
+  "why": "Gaia DR3 6019729546806892160 LPV G=14.3 BP-RP=5.9 amp=1.14 P=303d",
+  "beta": -13.9,
+  "gal_b": 5.7
+ },
+ {
+  "name": "LPV_04",
+  "ra": 269.0185998907,
+  "dec": -20.86273661927,
+  "kind": "lpv",
+  "why": "Gaia DR3 4071047118853406208 LPV G=15.2 BP-RP=6.1 amp=1.01 P=363d",
+  "beta": 2.6,
+  "gal_b": 2.1
+ },
+ {
+  "name": "LPV_05",
+  "ra": 280.54941799445,
+  "dec": -10.28055110266,
+  "kind": "lpv",
+  "why": "Gaia DR3 4107140439055364992 LPV G=16.3 BP-RP=5.9 amp=1.15 P=347d",
+  "beta": 12.8,
+  "gal_b": -2.6
+ },
+ {
+  "name": "LPV_06",
+  "ra": 9.6156684484,
+  "dec": -4.35460709277,
+  "kind": "lpv",
+  "why": "Gaia DR3 2527577743912685952 LPV G=14.7 BP-RP=2.2 amp=0.55 P=126d",
+  "beta": -7.8,
+  "gal_b": -67.0
+ },
+ {
+  "name": "LPV_07",
+  "ra": 277.98707674078,
+  "dec": -29.69982492843,
+  "kind": "lpv",
+  "why": "Gaia DR3 4047867764442886784 LPV G=14.0 BP-RP=5.5 amp=1.38 P=347d",
+  "beta": -6.5,
+  "gal_b": -9.2
+ },
+ {
+  "name": "LPV_08",
+  "ra": 294.20715684528,
+  "dec": -7.23722789843,
+  "kind": "lpv",
+  "why": "Gaia DR3 4207144290070017920 LPV G=16.1 BP-RP=3.4 amp=0.85 P=247d",
+  "beta": 14.1,
+  "gal_b": -13.4
+ },
+ {
+  "name": "LPV_09",
+  "ra": 224.39374962747,
+  "dec": -47.34824981675,
+  "kind": "lpv",
+  "why": "Gaia DR3 5906563996140536448 LPV G=14.2 BP-RP=4.8 amp=1.27 P=252d",
+  "beta": -29.1,
+  "gal_b": 10.3
+ },
+ {
+  "name": "LPV_10",
+  "ra": 258.35011050108,
+  "dec": -39.27775437999,
+  "kind": "lpv",
+  "why": "Gaia DR3 5972297096266597248 LPV G=16.2 BP-RP=7.2 amp=0.46 P=465d",
+  "beta": -16.2,
+  "gal_b": -0.2
+ },
+ {
+  "name": "LPV_11",
+  "ra": 279.58688971161,
+  "dec": -40.63535603509,
+  "kind": "lpv",
+  "why": "Gaia DR3 6722735669320612352 LPV G=14.6 BP-RP=6.7 amp=0.84 P=578d",
+  "beta": -17.4,
+  "gal_b": -15.0
+ },
+ {
+  "name": "LPV_12",
+  "ra": 248.57140819735,
+  "dec": -41.56278114118,
+  "kind": "lpv",
+  "why": "Gaia DR3 5968745261353216256 LPV G=15.9 BP-RP=5.9 amp=1.23 P=387d",
+  "beta": -19.4,
+  "gal_b": 4.2
+ },
+ {
+  "name": "LPV_13",
+  "ra": 287.87705259164,
+  "dec": 6.66720111366,
+  "kind": "lpv",
+  "why": "Gaia DR3 4306102535622736256 LPV G=17.4 BP-RP=5.9 amp=0.44 P=245d",
+  "beta": 28.9,
+  "gal_b": -1.4
+ },
+ {
+  "name": "LPV_14",
+  "ra": 270.61535068089,
+  "dec": 2.50947354899,
+  "kind": "lpv",
+  "why": "Gaia DR3 4468525623065551232 LPV G=14.0 BP-RP=5.0 amp=1.37 P=374d",
+  "beta": 25.9,
+  "gal_b": 12.0
+ },
+ {
+  "name": "LPV_15",
+  "ra": 276.12476969596,
+  "dec": 1.12287482913,
+  "kind": "lpv",
+  "why": "Gaia DR3 4276389058485621888 LPV G=16.0 BP-RP=6.5 amp=1.72 P=388d",
+  "beta": 24.4,
+  "gal_b": 6.5
+ },
+ {
+  "name": "LPV_16",
+  "ra": 290.77820219473,
+  "dec": -2.06133122036,
+  "kind": "lpv",
+  "why": "Gaia DR3 4214689173232154624 LPV G=13.5 BP-RP=4.0 amp=0.97 P=202d",
+  "beta": 19.8,
+  "gal_b": -8.0
+ },
+ {
+  "name": "LPV_17",
+  "ra": 304.22380657204,
+  "dec": 27.50637008448,
+  "kind": "lpv",
+  "why": "Gaia DR3 1836185590937341568 LPV G=13.7 BP-RP=5.9 amp=1.01 P=305d",
+  "beta": 45.7,
+  "gal_b": -4.4
+ },
+ {
+  "name": "LPV_18",
+  "ra": 274.49689988232,
+  "dec": 25.18095824934,
+  "kind": "lpv",
+  "why": "Gaia DR3 4578935866303878272 LPV G=13.9 BP-RP=4.3 amp=0.69 P=217d",
+  "beta": 48.5,
+  "gal_b": 18.1
+ },
+ {
+  "name": "LPV_19",
+  "ra": 231.11731260795,
+  "dec": -67.39837779337,
+  "kind": "lpv",
+  "why": "Gaia DR3 5823605740756443008 LPV G=14.3 BP-RP=5.6 amp=1.18 P=337d",
+  "beta": -46.7,
+  "gal_b": -8.8
+ },
+ {
+  "name": "LPV_20",
+  "ra": 338.69881950412,
+  "dec": 35.75019029063,
+  "kind": "lpv",
+  "why": "Gaia DR3 1904229933152090496 LPV G=14.2 BP-RP=2.3 amp=0.71 P=137d",
+  "beta": 40.8,
+  "gal_b": -19.3
+ },
+ {
+  "name": "LPV_21",
+  "ra": 291.36438013719,
+  "dec": 13.80789277262,
+  "kind": "lpv",
+  "why": "Gaia DR3 4319570006855089408 LPV G=13.4 BP-RP=7.1 amp=0.39 P=418d",
+  "beta": 35.4,
+  "gal_b": -1.1
+ },
+ {
+  "name": "LPV_22",
+  "ra": 305.76376737641,
+  "dec": 31.64785185075,
+  "kind": "lpv",
+  "why": "Gaia DR3 1862080842120245120 LPV G=15.0 BP-RP=3.7 amp=1.14 P=277d",
+  "beta": 49.1,
+  "gal_b": -3.2
+ },
+ {
+  "name": "LPV_23",
+  "ra": 289.41506937026,
+  "dec": 13.68050676947,
+  "kind": "lpv",
+  "why": "Gaia DR3 4319447239517117952 LPV G=15.7 BP-RP=7.0 amp=1.12 P=379d",
+  "beta": 35.6,
+  "gal_b": 0.5
+ },
+ {
+  "name": "LPV_24",
+  "ra": 306.57603766813,
+  "dec": 23.2198025865,
+  "kind": "lpv",
+  "why": "Gaia DR3 1830852237976739328 LPV G=14.7 BP-RP=6.6 amp=1.25 P=451d",
+  "beta": 40.9,
+  "gal_b": -8.6
+ },
+ {
+  "name": "LPV_25",
+  "ra": 331.09099093378,
+  "dec": 64.1783930398,
+  "kind": "lpv",
+  "why": "Gaia DR3 2218066698169088640 LPV G=13.6 BP-RP=5.4 amp=1.02 P=350d",
+  "beta": 65.5,
+  "gal_b": 7.0
+ },
+ {
+  "name": "LPV_26",
+  "ra": 354.45567944967,
+  "dec": 56.43507270295,
+  "kind": "lpv",
+  "why": "Gaia DR3 1997841867811422720 LPV G=13.1 BP-RP=5.1 amp=1.05 P=255d",
+  "beta": 51.8,
+  "gal_b": -5.0
+ },
+ {
+  "name": "LPV_27",
+  "ra": 214.61949065885,
+  "dec": -75.26863283972,
+  "kind": "lpv",
+  "why": "Gaia DR3 5790138114314542336 LPV G=14.3 BP-RP=4.7 amp=1.23 P=463d",
+  "beta": -56.1,
+  "gal_b": -13.3
+ },
+ {
+  "name": "LPV_28",
+  "ra": 151.24151765229,
+  "dec": -70.23767436683,
+  "kind": "lpv",
+  "why": "Gaia DR3 5242833631542994816 LPV G=14.7 BP-RP=3.0 amp=0.39 P=287d",
+  "beta": -68.1,
+  "gal_b": -11.8
+ },
+ {
+  "name": "LPV_29",
+  "ra": 154.20927918415,
+  "dec": -55.15360958759,
+  "kind": "lpv",
+  "why": "Gaia DR3 5355236980141189248 LPV G=13.5 BP-RP=6.5 amp=1.18 P=343d",
+  "beta": -58.4,
+  "gal_b": 1.3
+ },
+ {
+  "name": "LPV_30",
+  "ra": 119.30050621182,
+  "dec": -36.84891263174,
+  "kind": "lpv",
+  "why": "Gaia DR3 5545079203232483200 LPV G=13.0 BP-RP=6.1 amp=1.09 P=356d",
+  "beta": -55.9,
+  "gal_b": -4.1
+ },
+ {
+  "name": "LPV_31",
+  "ra": 344.17894544683,
+  "dec": 69.42245767966,
+  "kind": "lpv",
+  "why": "Gaia DR3 2225575159992338560 LPV G=17.0 BP-RP=4.8 amp=0.69 P=443d",
+  "beta": 63.8,
+  "gal_b": 8.8
+ },
+ {
+  "name": "LPV_32",
+  "ra": 323.83156649353,
+  "dec": 52.75557733927,
+  "kind": "lpv",
+  "why": "Gaia DR3 2172611135135612800 LPV G=14.0 BP-RP=4.5 amp=0.68 P=473d",
+  "beta": 60.7,
+  "gal_b": 0.6
+ },
+ {
+  "name": "LPV_33",
+  "ra": 119.51194703301,
+  "dec": -71.79555368701,
+  "kind": "lpv",
+  "why": "Gaia DR3 5269288809013094400 LPV G=15.3 BP-RP=2.2 amp=0.42 P=131d",
+  "beta": -78.4,
+  "gal_b": -20.7
+ },
+ {
+  "name": "LPV_34",
+  "ra": 308.33196089142,
+  "dec": 59.11799170426,
+  "kind": "lpv",
+  "why": "Gaia DR3 2194384832611173760 LPV G=15.0 BP-RP=5.8 amp=1.06 P=360d",
+  "beta": 71.4,
+  "gal_b": 11.2
+ },
+ {
+  "name": "LPV_35",
+  "ra": 140.36196403812,
+  "dec": -68.08235538165,
+  "kind": "lpv",
+  "why": "Gaia DR3 5247016998404956416 LPV G=13.5 BP-RP=4.8 amp=1.23 P=251d",
+  "beta": -71.1,
+  "gal_b": -12.8
+ },
+ {
+  "name": "LPV_36",
+  "ra": 317.96127678765,
+  "dec": 67.68973824463,
+  "kind": "lpv",
+  "why": "Gaia DR3 2221956426705866112 LPV G=13.5 BP-RP=5.0 amp=0.98 P=273d",
+  "beta": 71.8,
+  "gal_b": 13.2
+ },
+ {
+  "name": "LPV_37",
+  "ra": 293.41866521313,
+  "dec": 53.39182350775,
+  "kind": "lpv",
+  "why": "Gaia DR3 2136858517386965760 LPV G=14.1 BP-RP=5.6 amp=1.32 P=367d",
+  "beta": 72.6,
+  "gal_b": 15.6
+ },
+ {
+  "name": "LPV_38",
+  "ra": 75.47417188285,
+  "dec": -58.48734499778,
+  "kind": "lpv",
+  "why": "Gaia DR3 4762261734965995776 LPV G=15.3 BP-RP=2.0 amp=0.43 P=133d",
+  "beta": -79.6,
+  "gal_b": -37.1
+ },
+ {
+  "name": "LPV_39",
+  "ra": 86.57407931948,
+  "dec": -78.46814148722,
+  "kind": "lpv",
+  "why": "Gaia DR3 4623722685751119360 LPV G=15.8 BP-RP=2.5 amp=0.39 P=251d",
+  "beta": -78.1,
+  "gal_b": -29.8
+ },
+ {
+  "name": "LPV_40",
+  "ra": 102.18770728945,
+  "dec": -66.42609757466,
+  "kind": "lpv",
+  "why": "Gaia DR3 5281962432871229696 LPV G=15.0 BP-RP=2.3 amp=0.83 P=186d",
+  "beta": -85.1,
+  "gal_b": -25.0
+ },
+ {
+  "name": "YSO_01",
+  "ra": 52.31403244215555,
+  "dec": 31.374663671460002,
+  "kind": "yso",
+  "why": "NGC1333: 9 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 12.1,
+  "gal_b": -20.4
+ },
+ {
+  "name": "YSO_02",
+  "ra": 56.17118949677289,
+  "dec": 32.117362387119336,
+  "kind": "yso",
+  "why": "IC348: 45 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 12.0,
+  "gal_b": -17.8
+ },
+ {
+  "name": "YSO_03",
+  "ra": 64.79080610832666,
+  "dec": 28.38040623079,
+  "kind": "yso",
+  "why": "Taurus_L1495: 3 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 6.9,
+  "gal_b": -15.4
+ },
+ {
+  "name": "YSO_04",
+  "ra": 100.23953089809973,
+  "dec": 9.892549067899706,
+  "kind": "yso",
+  "why": "NGC2264: 34 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -13.2,
+  "gal_b": 2.2
+ },
+ {
+  "name": "YSO_05",
+  "ra": 91.95030385320439,
+  "dec": -6.293742953583125,
+  "kind": "yso",
+  "why": "MonR2: 16 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -29.7,
+  "gal_b": -12.6
+ },
+ {
+  "name": "YSO_06",
+  "ra": 86.68852047919636,
+  "dec": 0.06920424775454545,
+  "kind": "yso",
+  "why": "NGC2068: 11 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -23.3,
+  "gal_b": -14.3
+ },
+ {
+  "name": "YSO_07",
+  "ra": 84.71729164205165,
+  "dec": -7.0170905143199995,
+  "kind": "yso",
+  "why": "L1641: 6 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -30.3,
+  "gal_b": -19.3
+ },
+ {
+  "name": "YSO_08",
+  "ra": 277.4279005053578,
+  "dec": 1.1250453286788888,
+  "kind": "yso",
+  "why": "Serpens: 9 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 24.4,
+  "gal_b": 5.3
+ },
+ {
+  "name": "YSO_09",
+  "ra": 285.33385608029397,
+  "dec": -37.013312303701994,
+  "kind": "yso",
+  "why": "CrA: 5 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -14.2,
+  "gal_b": -17.8
+ },
+ {
+  "name": "YSO_10",
+  "ra": 242.1230397538727,
+  "dec": -39.061720037751336,
+  "kind": "yso",
+  "why": "Lupus3: 15 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -17.8,
+  "gal_b": 9.4
+ },
+ {
+  "name": "BLZ_01",
+  "ra": 211.21204166666664,
+  "dec": 4.033938888888889,
+  "kind": "blazar",
+  "why": "5BZB J1404+0402 BL Lac R=16.3",
+  "beta": 15.7,
+  "gal_b": 61.0
+ },
+ {
+  "name": "BLZ_02",
+  "ra": 235.06533333333329,
+  "dec": 81.91821944444445,
+  "kind": "blazar",
+  "why": "5BZB J1540+8155 BL Lac R=15.8",
+  "beta": 72.6,
+  "gal_b": 33.0
+ },
+ {
+  "name": "BLZ_03",
+  "ra": 70.322,
+  "dec": -43.22877777777778,
+  "kind": "blazar",
+  "why": "5BZQ J0441-4313 QSO RLoud flat radio sp. R=14.8",
+  "beta": -64.3,
+  "gal_b": -41.4
+ },
+ {
+  "name": "BLZ_04",
+  "ra": 180.76458333333332,
+  "dec": 60.521969444444444,
+  "kind": "blazar",
+  "why": "5BZB J1203+6031 BL Lac R=15.3",
+  "beta": 53.3,
+  "gal_b": 55.6
+ },
+ {
+  "name": "BLZ_05",
+  "ra": 217.13604166666664,
+  "dec": 42.67238888888889,
+  "kind": "blazar",
+  "why": "5BZB J1428+4240 BL Lac R=16.2",
+  "beta": 53.0,
+  "gal_b": 64.9
+ },
+ {
+  "name": "BLZ_06",
+  "ra": 184.46699999999998,
+  "dec": 30.11682777777778,
+  "kind": "blazar",
+  "why": "5BZB J1217+3007 BL Lac R=15.3",
+  "beta": 29.2,
+  "gal_b": 82.1
+ },
+ {
+  "name": "BLZ_07",
+  "ra": 291.263375,
+  "dec": -10.303497222222223,
+  "kind": "blazar",
+  "why": "5BZB J1925-1018 BL Lac Candidate R=14.6",
+  "beta": 11.6,
+  "gal_b": -12.1
+ },
+ {
+  "name": "BLZ_08",
+  "ra": 138.2507083333333,
+  "dec": -21.055808333333335,
+  "kind": "blazar",
+  "why": "5BZB J0913-2103 BL Lac R=15.2",
+  "beta": -35.2,
+  "gal_b": 18.5
+ },
+ {
+  "name": "NEP_01",
+  "ra": 277.019088491346,
+  "dec": 67.493081031958,
+  "kind": "nep",
+  "why": "weighted 9 Gaia DR3 variables in a 0.12 deg cell, 2.9 deg from the NEP",
+  "beta": 87.1,
+  "gal_b": 27.1
+ },
+ {
+  "name": "NEP_02",
+  "ra": 278.4643236893888,
+  "dec": 65.91955111301249,
+  "kind": "nep",
+  "why": "weighted 8 Gaia DR3 variables in a 0.12 deg cell, 3.5 deg from the NEP",
+  "beta": 86.5,
+  "gal_b": 26.4
+ },
+ {
+  "name": "NEP_03",
+  "ra": 277.01666143477996,
+  "dec": 66.400838611745,
+  "kind": "nep",
+  "why": "weighted 8 Gaia DR3 variables in a 0.12 deg cell, 2.8 deg from the NEP",
+  "beta": 87.2,
+  "gal_b": 27.0
+ },
+ {
+  "name": "NEP_04",
+  "ra": 277.2870881264034,
+  "dec": 65.44470372647,
+  "kind": "nep",
+  "why": "weighted 7 Gaia DR3 variables in a 0.12 deg cell, 3.2 deg from the NEP",
+  "beta": 86.8,
+  "gal_b": 26.8
+ },
+ {
+  "name": "GC_01",
+  "ra": 201.69125,
+  "dec": -47.476944,
+  "kind": "gc",
+  "why": "globular cluster NGC 5139 (omega Cen) Vt=3.68 r_core=2.58' r_half=4.18' (Harris VII/202)",
+  "beta": -35.2,
+  "gal_b": 15.0
+ },
+ {
+  "name": "GC_02",
+  "ra": 287.715833,
+  "dec": -59.981944,
+  "kind": "gc",
+  "why": "globular cluster NGC 6752 Vt=5.40 r_core=0.17' r_half=2.34' (Harris VII/202)",
+  "beta": -37.2,
+  "gal_b": -25.6
+ },
+ {
+  "name": "GC_03",
+  "ra": 229.640833,
+  "dec": 2.082778,
+  "kind": "gc",
+  "why": "globular cluster NGC 5904 (M 5) Vt=5.65 r_core=0.40' r_half=2.11' (Harris VII/202)",
+  "beta": 19.6,
+  "gal_b": 46.8
+ },
+ {
+  "name": "GC_04",
+  "ra": 265.172083,
+  "dec": -53.673611,
+  "kind": "gc",
+  "why": "globular cluster NGC 6397 Vt=5.73 r_core=0.05' r_half=2.33' (Harris VII/202)",
+  "beta": -30.3,
+  "gal_b": -12.0
+ },
+ {
+  "name": "GC_05",
+  "ra": 250.422917,
+  "dec": 36.460278,
+  "kind": "gc",
+  "why": "globular cluster NGC 6205 (M 13) Vt=5.78 r_core=0.88' r_half=1.49' (Harris VII/202)",
+  "beta": 57.8,
+  "gal_b": 40.9
+ },
+ {
+  "name": "GC_06",
+  "ra": 205.546667,
+  "dec": 28.375556,
+  "kind": "gc",
+  "why": "globular cluster NGC 5272 (M 3) Vt=6.19 r_core=0.50' r_half=1.12' (Harris VII/202)",
+  "beta": 35.9,
+  "gal_b": 78.7
+ },
+ {
+  "name": "GC_07",
+  "ra": 138.010833,
+  "dec": -64.863056,
+  "kind": "gc",
+  "why": "globular cluster NGC 2808 Vt=6.20 r_core=0.26' r_half=0.76' (Harris VII/202)",
+  "beta": -70.7,
+  "gal_b": -11.2
+ },
+ {
+  "name": "GC_08",
+  "ra": 255.3025,
+  "dec": -30.112222,
+  "kind": "gc",
+  "why": "globular cluster NGC 6266 (M 62) Vt=6.45 r_core=0.18' r_half=1.23' (Harris VII/202)",
+  "beta": -7.3,
+  "gal_b": 7.3
+ },
+ {
+  "name": "GC_09",
+  "ra": 264.070833,
+  "dec": -44.735,
+  "kind": "gc",
+  "why": "globular cluster NGC 6388 Vt=6.72 r_core=0.12' r_half=0.67' (Harris VII/202)",
+  "beta": -21.4,
+  "gal_b": -6.7
+ },
+ {
+  "name": "GC_10",
+  "ra": 154.403333,
+  "dec": -46.411111,
+  "kind": "gc",
+  "why": "globular cluster NGC 3201 Vt=6.75 r_core=1.45' r_half=2.68' (Harris VII/202)",
+  "beta": -51.5,
+  "gal_b": 8.6
+ },
+ {
+  "name": "RR_001",
+  "ra": 15.049426,
+  "dec": -33.684817,
+  "kind": "rrl",
+  "why": "95 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -36.5,
+  "gal_b": -83.2
+ },
+ {
+  "name": "RR_002",
+  "ra": 322.498105,
+  "dec": 12.158866,
+  "kind": "rrl",
+  "why": "77 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 25.5,
+  "gal_b": -27.3
+ },
+ {
+  "name": "RR_003",
+  "ra": 225.055323,
+  "dec": -82.218786,
+  "kind": "rrl",
+  "why": "75 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -60.6,
+  "gal_b": -20.5
+ },
+ {
+  "name": "RR_004",
+  "ra": 264.404171,
+  "dec": -3.259885,
+  "kind": "rrl",
+  "why": "58 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 20.1,
+  "gal_b": 14.8
+ },
+ {
+  "name": "RR_005",
+  "ra": 308.547081,
+  "dec": 7.400799,
+  "kind": "rrl",
+  "why": "55 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 25.3,
+  "gal_b": -18.9
+ },
+ {
+  "name": "RR_006",
+  "ra": 260.085088,
+  "dec": 57.88831,
+  "kind": "rrl",
+  "why": "55 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 80.2,
+  "gal_b": 34.7
+ },
+ {
+  "name": "RR_007",
+  "ra": 315.369156,
+  "dec": 16.18907,
+  "kind": "rrl",
+  "why": "46 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 31.6,
+  "gal_b": -19.4
+ },
+ {
+  "name": "RR_008",
+  "ra": 251.749277,
+  "dec": 47.527482,
+  "kind": "rrl",
+  "why": "46 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 68.7,
+  "gal_b": 40.3
+ },
+ {
+  "name": "RR_009",
+  "ra": 283.764237,
+  "dec": -30.474207,
+  "kind": "rrl",
+  "why": "40 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -7.6,
+  "gal_b": -14.1
+ },
+ {
+  "name": "RR_010",
+  "ra": 56.132352,
+  "dec": -71.668586,
+  "kind": "rrl",
+  "why": "39 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -77.1,
+  "gal_b": -39.5
+ },
+ {
+  "name": "RR_011",
+  "ra": 198.220615,
+  "dec": 18.157783,
+  "kind": "rrl",
+  "why": "39 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 23.8,
+  "gal_b": 79.8
+ },
+ {
+  "name": "RR_012",
+  "ra": 97.545721,
+  "dec": -64.329119,
+  "kind": "rrl",
+  "why": "36 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -86.2,
+  "gal_b": -26.5
+ },
+ {
+  "name": "RR_013",
+  "ra": 264.652303,
+  "dec": -23.898418,
+  "kind": "rrl",
+  "why": "36 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -0.5,
+  "gal_b": 4.0
+ },
+ {
+  "name": "RR_014",
+  "ra": 114.547986,
+  "dec": 38.882991,
+  "kind": "rrl",
+  "why": "31 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 17.1,
+  "gal_b": 25.3
+ },
+ {
+  "name": "RR_015",
+  "ra": 263.01729,
+  "dec": -67.028104,
+  "kind": "rrl",
+  "why": "30 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -43.7,
+  "gal_b": -17.6
+ },
+ {
+  "name": "RR_016",
+  "ra": 226.018177,
+  "dec": -33.078121,
+  "kind": "rrl",
+  "why": "30 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -15.1,
+  "gal_b": 22.1
+ },
+ {
+  "name": "RR_017",
+  "ra": 274.646033,
+  "dec": -52.199173,
+  "kind": "rrl",
+  "why": "27 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -28.8,
+  "gal_b": -16.4
+ },
+ {
+  "name": "RR_018",
+  "ra": 284.890015,
+  "dec": -36.628746,
+  "kind": "rrl",
+  "why": "26 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -13.8,
+  "gal_b": -17.3
+ },
+ {
+  "name": "RR_019",
+  "ra": 323.364436,
+  "dec": -0.820286,
+  "kind": "rrl",
+  "why": "24 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 13.0,
+  "gal_b": -35.8
+ },
+ {
+  "name": "RR_020",
+  "ra": 313.375975,
+  "dec": -12.530402,
+  "kind": "rrl",
+  "why": "23 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 4.8,
+  "gal_b": -32.7
+ },
+ {
+  "name": "RR_021",
+  "ra": 48.061209,
+  "dec": -55.216954,
+  "kind": "rrl",
+  "why": "22 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -67.3,
+  "gal_b": -52.1
+ },
+ {
+  "name": "RR_022",
+  "ra": 267.544467,
+  "dec": -37.043176,
+  "kind": "rrl",
+  "why": "22 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -13.6,
+  "gal_b": -5.0
+ },
+ {
+  "name": "RR_023",
+  "ra": 189.870045,
+  "dec": -26.761136,
+  "kind": "rrl",
+  "why": "22 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -20.6,
+  "gal_b": 36.0
+ },
+ {
+  "name": "RR_024",
+  "ra": 264.802795,
+  "dec": -28.352823,
+  "kind": "rrl",
+  "why": "21 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -5.0,
+  "gal_b": 1.5
+ },
+ {
+  "name": "RR_025",
+  "ra": 262.523734,
+  "dec": -28.059732,
+  "kind": "rrl",
+  "why": "21 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -4.8,
+  "gal_b": 3.4
+ },
+ {
+  "name": "RR_026",
+  "ra": 267.820351,
+  "dec": -30.312591,
+  "kind": "rrl",
+  "why": "20 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -6.9,
+  "gal_b": -1.8
+ },
+ {
+  "name": "RR_027",
+  "ra": 277.724935,
+  "dec": -25.514802,
+  "kind": "rrl",
+  "why": "20 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -2.3,
+  "gal_b": -7.2
+ },
+ {
+  "name": "RR_028",
+  "ra": 69.025817,
+  "dec": -58.855804,
+  "kind": "rrl",
+  "why": "18 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -77.8,
+  "gal_b": -40.3
+ },
+ {
+  "name": "RR_029",
+  "ra": 248.136823,
+  "dec": -13.058264,
+  "kind": "rrl",
+  "why": "18 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 8.8,
+  "gal_b": 23.0
+ },
+ {
+  "name": "RR_030",
+  "ra": 301.526632,
+  "dec": -21.924733,
+  "kind": "rrl",
+  "why": "16 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -1.6,
+  "gal_b": -25.8
+ },
+ {
+  "name": "RR_031",
+  "ra": 194.920285,
+  "dec": -70.881057,
+  "kind": "rrl",
+  "why": "15 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -56.4,
+  "gal_b": -8.0
+ },
+ {
+  "name": "RR_032",
+  "ra": 256.5004,
+  "dec": -32.143692,
+  "kind": "rrl",
+  "why": "15 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -9.2,
+  "gal_b": 5.3
+ },
+ {
+  "name": "RR_033",
+  "ra": 227.366194,
+  "dec": 67.272448,
+  "kind": "rrl",
+  "why": "15 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 73.6,
+  "gal_b": 44.7
+ },
+ {
+  "name": "RR_034",
+  "ra": 259.301122,
+  "dec": 43.148598,
+  "kind": "rrl",
+  "why": "13 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 65.9,
+  "gal_b": 34.8
+ },
+ {
+  "name": "RR_035",
+  "ra": 161.022056,
+  "dec": -59.563598,
+  "kind": "rrl",
+  "why": "12 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -58.9,
+  "gal_b": -0.6
+ },
+ {
+  "name": "RR_036",
+  "ra": 266.216609,
+  "dec": 3.165577,
+  "kind": "rrl",
+  "why": "12 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 26.5,
+  "gal_b": 16.2
+ },
+ {
+  "name": "RR_037",
+  "ra": 211.345786,
+  "dec": 28.517611,
+  "kind": "rrl",
+  "why": "12 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 38.3,
+  "gal_b": 73.6
+ },
+ {
+  "name": "RR_038",
+  "ra": 246.55187,
+  "dec": -72.18994,
+  "kind": "rrl",
+  "why": "11 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -49.6,
+  "gal_b": -15.8
+ },
+ {
+  "name": "RR_039",
+  "ra": 189.666494,
+  "dec": -51.166338,
+  "kind": "rrl",
+  "why": "11 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -42.3,
+  "gal_b": 11.7
+ },
+ {
+  "name": "RR_040",
+  "ra": 78.554333,
+  "dec": -40.059442,
+  "kind": "rrl",
+  "why": "11 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -62.7,
+  "gal_b": -35.0
+ },
+ {
+  "name": "RR_041",
+  "ra": 256.095416,
+  "dec": -35.201318,
+  "kind": "rrl",
+  "why": "11 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -12.3,
+  "gal_b": 3.7
+ },
+ {
+  "name": "RR_042",
+  "ra": 182.535529,
+  "dec": 18.549523,
+  "kind": "rrl",
+  "why": "11 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": 18.0,
+  "gal_b": 77.2
+ },
+ {
+  "name": "RR_043",
+  "ra": 71.282532,
+  "dec": -83.990776,
+  "kind": "rrl",
+  "why": "10 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -72.2,
+  "gal_b": -30.2
+ },
+ {
+  "name": "RR_044",
+  "ra": 255.727677,
+  "dec": -29.873201,
+  "kind": "rrl",
+  "why": "10 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -7.0,
+  "gal_b": 7.2
+ },
+ {
+  "name": "RR_045",
+  "ra": 259.23862,
+  "dec": -29.896157,
+  "kind": "rrl",
+  "why": "10 Gaia DR3 RRL in a 0.14 deg cell",
+  "beta": -6.8,
+  "gal_b": 4.7
+ },
+ {
+  "name": "Y2_001",
+  "ra": 344.172768,
+  "dec": 62.667477,
+  "kind": "yso2",
+  "why": "142 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 59.9,
+  "gal_b": 2.7
+ },
+ {
+  "name": "Y2_002",
+  "ra": 0.551966,
+  "dec": 67.417244,
+  "kind": "yso2",
+  "why": "72 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 57.7,
+  "gal_b": 5.0
+ },
+ {
+  "name": "Y2_003",
+  "ra": 328.390274,
+  "dec": 47.259946,
+  "kind": "yso2",
+  "why": "61 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 54.6,
+  "gal_b": -5.5
+ },
+ {
+  "name": "Y2_004",
+  "ra": 324.778357,
+  "dec": 57.48499,
+  "kind": "yso2",
+  "why": "51 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 63.8,
+  "gal_b": 3.7
+ },
+ {
+  "name": "Y2_005",
+  "ra": 343.320248,
+  "dec": 62.620463,
+  "kind": "yso2",
+  "why": "41 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 60.1,
+  "gal_b": 2.8
+ },
+ {
+  "name": "Y2_006",
+  "ra": 131.157546,
+  "dec": -41.254811,
+  "kind": "yso2",
+  "why": "39 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -56.1,
+  "gal_b": 0.9
+ },
+ {
+  "name": "Y2_007",
+  "ra": 333.683415,
+  "dec": 61.421302,
+  "kind": "yso2",
+  "why": "39 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 62.9,
+  "gal_b": 4.0
+ },
+ {
+  "name": "Y2_008",
+  "ra": 106.033923,
+  "dec": -11.417671,
+  "kind": "yso2",
+  "why": "35 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -33.8,
+  "gal_b": -2.4
+ },
+ {
+  "name": "Y2_009",
+  "ra": 100.276285,
+  "dec": 9.454845,
+  "kind": "yso2",
+  "why": "33 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -13.6,
+  "gal_b": 2.0
+ },
+ {
+  "name": "Y2_010",
+  "ra": 313.462096,
+  "dec": 44.449642,
+  "kind": "yso2",
+  "why": "31 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 58.1,
+  "gal_b": -0.2
+ },
+ {
+  "name": "Y2_011",
+  "ra": 312.747351,
+  "dec": 44.315278,
+  "kind": "yso2",
+  "why": "28 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 58.2,
+  "gal_b": 0.1
+ },
+ {
+  "name": "Y2_012",
+  "ra": 129.40126,
+  "dec": -39.574501,
+  "kind": "yso2",
+  "why": "27 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -55.2,
+  "gal_b": 0.9
+ },
+ {
+  "name": "Y2_013",
+  "ra": 83.831826,
+  "dec": -4.97021,
+  "kind": "yso2",
+  "why": "26 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -28.3,
+  "gal_b": -19.2
+ },
+ {
+  "name": "Y2_014",
+  "ra": 85.640419,
+  "dec": -8.175793,
+  "kind": "yso2",
+  "why": "25 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -31.5,
+  "gal_b": -19.0
+ },
+ {
+  "name": "Y2_015",
+  "ra": 83.647031,
+  "dec": -5.692226,
+  "kind": "yso2",
+  "why": "24 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -29.0,
+  "gal_b": -19.7
+ },
+ {
+  "name": "Y2_016",
+  "ra": 308.065961,
+  "dec": 40.286489,
+  "kind": "yso2",
+  "why": "24 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 56.3,
+  "gal_b": 0.3
+ },
+ {
+  "name": "Y2_017",
+  "ra": 316.024438,
+  "dec": 50.239958,
+  "kind": "yso2",
+  "why": "22 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 61.9,
+  "gal_b": 2.2
+ },
+ {
+  "name": "Y2_018",
+  "ra": 122.431921,
+  "dec": -47.270806,
+  "kind": "yso2",
+  "why": "21 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -64.4,
+  "gal_b": -7.6
+ },
+ {
+  "name": "Y2_019",
+  "ra": 92.717978,
+  "dec": -6.217515,
+  "kind": "yso2",
+  "why": "21 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -29.6,
+  "gal_b": -11.8
+ },
+ {
+  "name": "Y2_020",
+  "ra": 83.801475,
+  "dec": 9.882578,
+  "kind": "yso2",
+  "why": "18 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -13.4,
+  "gal_b": -12.0
+ },
+ {
+  "name": "Y2_021",
+  "ra": 304.920288,
+  "dec": 41.081357,
+  "kind": "yso2",
+  "why": "18 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 58.1,
+  "gal_b": 2.7
+ },
+ {
+  "name": "Y2_022",
+  "ra": 335.73594,
+  "dec": 63.885282,
+  "kind": "yso2",
+  "why": "18 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 63.6,
+  "gal_b": 5.6
+ },
+ {
+  "name": "Y2_023",
+  "ra": 325.719857,
+  "dec": 66.138752,
+  "kind": "yso2",
+  "why": "18 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 68.4,
+  "gal_b": 9.9
+ },
+ {
+  "name": "Y2_024",
+  "ra": 37.663995,
+  "dec": 72.605589,
+  "kind": "yso2",
+  "why": "18 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 53.4,
+  "gal_b": 11.2
+ },
+ {
+  "name": "Y2_025",
+  "ra": 266.903208,
+  "dec": -24.003945,
+  "kind": "yso2",
+  "why": "17 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -0.6,
+  "gal_b": 2.2
+ },
+ {
+  "name": "Y2_026",
+  "ra": 314.597305,
+  "dec": 43.892373,
+  "kind": "yso2",
+  "why": "17 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 57.2,
+  "gal_b": -1.2
+ },
+ {
+  "name": "Y2_027",
+  "ra": 2.593804,
+  "dec": 58.724615,
+  "kind": "yso2",
+  "why": "17 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 50.8,
+  "gal_b": -3.7
+ },
+ {
+  "name": "Y2_028",
+  "ra": 3.230132,
+  "dec": 65.55226,
+  "kind": "yso2",
+  "why": "17 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 55.7,
+  "gal_b": 3.0
+ },
+ {
+  "name": "Y2_029",
+  "ra": 128.919879,
+  "dec": -40.641765,
+  "kind": "yso2",
+  "why": "16 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -56.3,
+  "gal_b": -0.0
+ },
+ {
+  "name": "Y2_030",
+  "ra": 96.330863,
+  "dec": -10.554395,
+  "kind": "yso2",
+  "why": "16 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -33.8,
+  "gal_b": -10.5
+ },
+ {
+  "name": "Y2_031",
+  "ra": 325.061518,
+  "dec": 58.187242,
+  "kind": "yso2",
+  "why": "16 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 64.1,
+  "gal_b": 4.1
+ },
+ {
+  "name": "Y2_032",
+  "ra": 62.010739,
+  "dec": 62.337128,
+  "kind": "yso2",
+  "why": "16 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 40.5,
+  "gal_b": 7.7
+ },
+ {
+  "name": "Y2_033",
+  "ra": 313.067093,
+  "dec": 44.5873,
+  "kind": "yso2",
+  "why": "15 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 58.3,
+  "gal_b": 0.1
+ },
+ {
+  "name": "Y2_034",
+  "ra": 263.670651,
+  "dec": -32.556766,
+  "kind": "yso2",
+  "why": "14 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -9.2,
+  "gal_b": 0.1
+ },
+ {
+  "name": "Y2_035",
+  "ra": 339.106931,
+  "dec": 64.173021,
+  "kind": "yso2",
+  "why": "14 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 62.6,
+  "gal_b": 5.1
+ },
+ {
+  "name": "Y2_036",
+  "ra": 315.543964,
+  "dec": 68.125595,
+  "kind": "yso2",
+  "why": "14 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 72.8,
+  "gal_b": 14.1
+ },
+ {
+  "name": "Y2_037",
+  "ra": 342.333504,
+  "dec": 61.096362,
+  "kind": "yso2",
+  "why": "13 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 59.5,
+  "gal_b": 1.6
+ },
+ {
+  "name": "Y2_038",
+  "ra": 250.419899,
+  "dec": -48.780287,
+  "kind": "yso2",
+  "why": "12 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -26.3,
+  "gal_b": -1.6
+ },
+ {
+  "name": "Y2_039",
+  "ra": 88.418099,
+  "dec": 0.452162,
+  "kind": "yso2",
+  "why": "12 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -23.0,
+  "gal_b": -12.6
+ },
+ {
+  "name": "Y2_040",
+  "ra": 97.806544,
+  "dec": 9.757265,
+  "kind": "yso2",
+  "why": "12 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -13.5,
+  "gal_b": 0.0
+ },
+ {
+  "name": "Y2_041",
+  "ra": 323.978959,
+  "dec": 57.480525,
+  "kind": "yso2",
+  "why": "12 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 64.1,
+  "gal_b": 4.0
+ },
+ {
+  "name": "Y2_042",
+  "ra": 336.733944,
+  "dec": 65.277755,
+  "kind": "yso2",
+  "why": "12 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 64.0,
+  "gal_b": 6.5
+ },
+ {
+  "name": "Y2_043",
+  "ra": 117.417916,
+  "dec": -46.398923,
+  "kind": "yso2",
+  "why": "11 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -65.2,
+  "gal_b": -10.1
+ },
+ {
+  "name": "Y2_044",
+  "ra": 246.389287,
+  "dec": -23.450817,
+  "kind": "yso2",
+  "why": "11 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -1.8,
+  "gal_b": 17.7
+ },
+ {
+  "name": "Y2_045",
+  "ra": 272.317695,
+  "dec": -23.469054,
+  "kind": "yso2",
+  "why": "11 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -0.0,
+  "gal_b": -1.8
+ },
+ {
+  "name": "Y2_046",
+  "ra": 268.144682,
+  "dec": -22.178448,
+  "kind": "yso2",
+  "why": "11 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 1.2,
+  "gal_b": 2.1
+ },
+ {
+  "name": "Y2_047",
+  "ra": 86.130129,
+  "dec": 9.177139,
+  "kind": "yso2",
+  "why": "11 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -14.2,
+  "gal_b": -10.4
+ },
+ {
+  "name": "Y2_048",
+  "ra": 67.551651,
+  "dec": 35.242448,
+  "kind": "yso2",
+  "why": "11 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": 13.2,
+  "gal_b": -9.0
+ },
+ {
+  "name": "Y2_049",
+  "ra": 225.190149,
+  "dec": -63.079354,
+  "kind": "yso2",
+  "why": "10 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -43.7,
+  "gal_b": -3.8
+ },
+ {
+  "name": "Y2_050",
+  "ra": 230.115695,
+  "dec": -59.557673,
+  "kind": "yso2",
+  "why": "10 Gaia DR3 YSO in a 0.14 deg cell",
+  "beta": -39.5,
+  "gal_b": -2.0
+ },
+ {
+  "name": "L2_001",
+  "ra": 268.20837,
+  "dec": -29.204973,
+  "kind": "lpv2",
+  "why": "24 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -5.8,
+  "gal_b": -1.5
+ },
+ {
+  "name": "L2_002",
+  "ra": 265.324967,
+  "dec": -27.934743,
+  "kind": "lpv2",
+  "why": "20 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -4.6,
+  "gal_b": 1.3
+ },
+ {
+  "name": "L2_003",
+  "ra": 263.345751,
+  "dec": -30.028673,
+  "kind": "lpv2",
+  "why": "19 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.7,
+  "gal_b": 1.7
+ },
+ {
+  "name": "L2_004",
+  "ra": 265.700482,
+  "dec": -28.067386,
+  "kind": "lpv2",
+  "why": "19 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -4.7,
+  "gal_b": 1.0
+ },
+ {
+  "name": "L2_005",
+  "ra": 268.357547,
+  "dec": -30.455261,
+  "kind": "lpv2",
+  "why": "18 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -7.0,
+  "gal_b": -2.2
+ },
+ {
+  "name": "L2_006",
+  "ra": 267.83102,
+  "dec": -29.908998,
+  "kind": "lpv2",
+  "why": "18 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.5,
+  "gal_b": -1.6
+ },
+ {
+  "name": "L2_007",
+  "ra": 266.478922,
+  "dec": -32.828123,
+  "kind": "lpv2",
+  "why": "17 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -9.4,
+  "gal_b": -2.1
+ },
+ {
+  "name": "L2_008",
+  "ra": 267.314083,
+  "dec": -32.539442,
+  "kind": "lpv2",
+  "why": "16 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -9.1,
+  "gal_b": -2.5
+ },
+ {
+  "name": "L2_009",
+  "ra": 267.619653,
+  "dec": -31.279112,
+  "kind": "lpv2",
+  "why": "16 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -7.9,
+  "gal_b": -2.1
+ },
+ {
+  "name": "L2_010",
+  "ra": 264.33015,
+  "dec": -33.398128,
+  "kind": "lpv2",
+  "why": "14 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -10.1,
+  "gal_b": -0.9
+ },
+ {
+  "name": "L2_011",
+  "ra": 266.835733,
+  "dec": -25.834729,
+  "kind": "lpv2",
+  "why": "14 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -2.4,
+  "gal_b": 1.3
+ },
+ {
+  "name": "L2_012",
+  "ra": 266.36733,
+  "dec": -24.82771,
+  "kind": "lpv2",
+  "why": "14 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -1.4,
+  "gal_b": 2.2
+ },
+ {
+  "name": "L2_013",
+  "ra": 264.604394,
+  "dec": -33.802302,
+  "kind": "lpv2",
+  "why": "13 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -10.4,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_014",
+  "ra": 267.403426,
+  "dec": -33.667319,
+  "kind": "lpv2",
+  "why": "13 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -10.2,
+  "gal_b": -3.2
+ },
+ {
+  "name": "L2_015",
+  "ra": 270.245573,
+  "dec": -27.093266,
+  "kind": "lpv2",
+  "why": "13 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -3.7,
+  "gal_b": -2.0
+ },
+ {
+  "name": "L2_016",
+  "ra": 265.323112,
+  "dec": -24.580444,
+  "kind": "lpv2",
+  "why": "13 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -1.2,
+  "gal_b": 3.1
+ },
+ {
+  "name": "L2_017",
+  "ra": 258.228362,
+  "dec": -39.985296,
+  "kind": "lpv2",
+  "why": "10 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -16.9,
+  "gal_b": -0.5
+ },
+ {
+  "name": "L2_018",
+  "ra": 261.180027,
+  "dec": -38.422453,
+  "kind": "lpv2",
+  "why": "9 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -15.2,
+  "gal_b": -1.5
+ },
+ {
+  "name": "L2_019",
+  "ra": 272.928508,
+  "dec": -15.614256,
+  "kind": "lpv2",
+  "why": "9 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 7.8,
+  "gal_b": 1.4
+ },
+ {
+  "name": "L2_020",
+  "ra": 276.112967,
+  "dec": -11.690185,
+  "kind": "lpv2",
+  "why": "9 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 11.6,
+  "gal_b": 0.6
+ },
+ {
+  "name": "L2_021",
+  "ra": 258.550823,
+  "dec": -40.243425,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -17.2,
+  "gal_b": -0.9
+ },
+ {
+  "name": "L2_022",
+  "ra": 259.081365,
+  "dec": -39.128883,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -16.0,
+  "gal_b": -0.5
+ },
+ {
+  "name": "L2_023",
+  "ra": 273.582489,
+  "dec": -20.229693,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 3.2,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_024",
+  "ra": 270.494188,
+  "dec": -18.813478,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 4.6,
+  "gal_b": 1.9
+ },
+ {
+  "name": "L2_025",
+  "ra": 270.761123,
+  "dec": -18.551088,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 4.9,
+  "gal_b": 1.8
+ },
+ {
+  "name": "L2_026",
+  "ra": 276.365294,
+  "dec": -10.570762,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 12.7,
+  "gal_b": 0.9
+ },
+ {
+  "name": "L2_027",
+  "ra": 276.537398,
+  "dec": -10.012185,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 13.3,
+  "gal_b": 1.0
+ },
+ {
+  "name": "L2_028",
+  "ra": 283.576428,
+  "dec": -0.637435,
+  "kind": "lpv2",
+  "why": "8 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 22.1,
+  "gal_b": -0.9
+ },
+ {
+  "name": "L2_029",
+  "ra": 224.912179,
+  "dec": -60.702407,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -41.5,
+  "gal_b": -1.6
+ },
+ {
+  "name": "L2_030",
+  "ra": 238.991794,
+  "dec": -55.246438,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -34.0,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_031",
+  "ra": 242.063898,
+  "dec": -53.122387,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -31.5,
+  "gal_b": -0.9
+ },
+ {
+  "name": "L2_032",
+  "ra": 248.529652,
+  "dec": -46.004962,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -23.8,
+  "gal_b": 1.2
+ },
+ {
+  "name": "L2_033",
+  "ra": 256.03016,
+  "dec": -44.587267,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -21.7,
+  "gal_b": -2.0
+ },
+ {
+  "name": "L2_034",
+  "ra": 256.121115,
+  "dec": -43.601018,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -20.7,
+  "gal_b": -1.4
+ },
+ {
+  "name": "L2_035",
+  "ra": 257.355757,
+  "dec": -42.613223,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -19.6,
+  "gal_b": -1.5
+ },
+ {
+  "name": "L2_036",
+  "ra": 253.283093,
+  "dec": -41.269754,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -18.6,
+  "gal_b": 1.7
+ },
+ {
+  "name": "L2_037",
+  "ra": 277.08758,
+  "dec": -14.905903,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 8.4,
+  "gal_b": -1.8
+ },
+ {
+  "name": "L2_038",
+  "ra": 275.190872,
+  "dec": -13.230194,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 10.1,
+  "gal_b": 0.6
+ },
+ {
+  "name": "L2_039",
+  "ra": 275.443412,
+  "dec": -11.437803,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 11.9,
+  "gal_b": 1.3
+ },
+ {
+  "name": "L2_040",
+  "ra": 281.334392,
+  "dec": 0.506032,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 23.5,
+  "gal_b": 1.6
+ },
+ {
+  "name": "L2_041",
+  "ra": 286.576684,
+  "dec": 2.150367,
+  "kind": "lpv2",
+  "why": "7 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 24.5,
+  "gal_b": -2.3
+ },
+ {
+  "name": "L2_042",
+  "ra": 205.397569,
+  "dec": -61.397375,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -46.4,
+  "gal_b": 0.9
+ },
+ {
+  "name": "L2_043",
+  "ra": 223.862514,
+  "dec": -61.126467,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -42.1,
+  "gal_b": -1.8
+ },
+ {
+  "name": "L2_044",
+  "ra": 228.250944,
+  "dec": -59.699209,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -40.0,
+  "gal_b": -1.6
+ },
+ {
+  "name": "L2_045",
+  "ra": 234.18784,
+  "dec": -57.188769,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -36.6,
+  "gal_b": -1.2
+ },
+ {
+  "name": "L2_046",
+  "ra": 235.209656,
+  "dec": -56.217605,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -35.5,
+  "gal_b": -0.8
+ },
+ {
+  "name": "L2_047",
+  "ra": 236.76088,
+  "dec": -56.184513,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -35.2,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_048",
+  "ra": 231.861648,
+  "dec": -55.645704,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -35.5,
+  "gal_b": 0.8
+ },
+ {
+  "name": "L2_049",
+  "ra": 243.587069,
+  "dec": -53.570525,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -31.8,
+  "gal_b": -1.9
+ },
+ {
+  "name": "L2_050",
+  "ra": 244.460123,
+  "dec": -51.736062,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -29.9,
+  "gal_b": -0.9
+ },
+ {
+  "name": "L2_051",
+  "ra": 248.616993,
+  "dec": -50.321644,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -28.0,
+  "gal_b": -1.8
+ },
+ {
+  "name": "L2_052",
+  "ra": 249.103847,
+  "dec": -49.196137,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -26.8,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_053",
+  "ra": 251.348525,
+  "dec": -48.53782,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -26.0,
+  "gal_b": -1.9
+ },
+ {
+  "name": "L2_054",
+  "ra": 251.772711,
+  "dec": -47.376453,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -24.8,
+  "gal_b": -1.4
+ },
+ {
+  "name": "L2_055",
+  "ra": 245.113572,
+  "dec": -47.260431,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -25.4,
+  "gal_b": 2.0
+ },
+ {
+  "name": "L2_056",
+  "ra": 277.131155,
+  "dec": -13.792886,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 9.5,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_057",
+  "ra": 285.731794,
+  "dec": 12.23752,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 34.7,
+  "gal_b": 3.0
+ },
+ {
+  "name": "L2_058",
+  "ra": 288.682924,
+  "dec": 15.327026,
+  "kind": "lpv2",
+  "why": "6 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 37.3,
+  "gal_b": 1.9
+ },
+ {
+  "name": "L2_059",
+  "ra": 201.442108,
+  "dec": -64.201713,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -49.7,
+  "gal_b": -1.6
+ },
+ {
+  "name": "L2_060",
+  "ra": 203.489825,
+  "dec": -63.778195,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -48.8,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_061",
+  "ra": 188.244718,
+  "dec": -62.383102,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -51.9,
+  "gal_b": 0.4
+ },
+ {
+  "name": "L2_062",
+  "ra": 222.859147,
+  "dec": -61.66047,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -42.8,
+  "gal_b": -2.0
+ },
+ {
+  "name": "L2_063",
+  "ra": 223.783631,
+  "dec": -60.66738,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -41.7,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_064",
+  "ra": 221.008248,
+  "dec": -58.271234,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -40.0,
+  "gal_b": 1.4
+ },
+ {
+  "name": "L2_065",
+  "ra": 224.309873,
+  "dec": -58.280616,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -39.4,
+  "gal_b": 0.6
+ },
+ {
+  "name": "L2_066",
+  "ra": 246.000222,
+  "dec": -54.524429,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -32.4,
+  "gal_b": -3.5
+ },
+ {
+  "name": "L2_067",
+  "ra": 245.845903,
+  "dec": -52.18389,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -30.1,
+  "gal_b": -1.8
+ },
+ {
+  "name": "L2_068",
+  "ra": 255.387504,
+  "dec": -45.123766,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -22.2,
+  "gal_b": -1.9
+ },
+ {
+  "name": "L2_069",
+  "ra": 246.610853,
+  "dec": -44.456867,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -22.5,
+  "gal_b": 3.2
+ },
+ {
+  "name": "L2_070",
+  "ra": 249.172058,
+  "dec": -44.459451,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -22.2,
+  "gal_b": 1.9
+ },
+ {
+  "name": "L2_071",
+  "ra": 249.962837,
+  "dec": -44.300886,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -21.9,
+  "gal_b": 1.6
+ },
+ {
+  "name": "L2_072",
+  "ra": 250.524483,
+  "dec": -44.168574,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -21.7,
+  "gal_b": 1.4
+ },
+ {
+  "name": "L2_073",
+  "ra": 256.787865,
+  "dec": -29.769942,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.9,
+  "gal_b": 6.5
+ },
+ {
+  "name": "L2_074",
+  "ra": 258.117734,
+  "dec": -29.757654,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.7,
+  "gal_b": 5.6
+ },
+ {
+  "name": "L2_075",
+  "ra": 256.987749,
+  "dec": -29.17953,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.3,
+  "gal_b": 6.7
+ },
+ {
+  "name": "L2_076",
+  "ra": 281.177957,
+  "dec": 0.077736,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 23.0,
+  "gal_b": 1.5
+ },
+ {
+  "name": "L2_077",
+  "ra": 281.84283,
+  "dec": 1.485687,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 24.4,
+  "gal_b": 1.6
+ },
+ {
+  "name": "L2_078",
+  "ra": 286.181684,
+  "dec": 2.145713,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 24.6,
+  "gal_b": -2.0
+ },
+ {
+  "name": "L2_079",
+  "ra": 290.389189,
+  "dec": 9.752149,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 31.5,
+  "gal_b": -2.2
+ },
+ {
+  "name": "L2_080",
+  "ra": 291.965712,
+  "dec": 21.482396,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 42.8,
+  "gal_b": 2.1
+ },
+ {
+  "name": "L2_081",
+  "ra": 294.665469,
+  "dec": 25.269413,
+  "kind": "lpv2",
+  "why": "5 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 45.9,
+  "gal_b": 1.7
+ },
+ {
+  "name": "L2_082",
+  "ra": 187.52856,
+  "dec": -66.980472,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -55.5,
+  "gal_b": -4.2
+ },
+ {
+  "name": "L2_083",
+  "ra": 186.516329,
+  "dec": -64.905193,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -54.3,
+  "gal_b": -2.2
+ },
+ {
+  "name": "L2_084",
+  "ra": 215.371529,
+  "dec": -63.632799,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -46.0,
+  "gal_b": -2.5
+ },
+ {
+  "name": "L2_085",
+  "ra": 204.652099,
+  "dec": -63.501091,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -48.3,
+  "gal_b": -1.1
+ },
+ {
+  "name": "L2_086",
+  "ra": 208.914282,
+  "dec": -63.347402,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -47.2,
+  "gal_b": -1.4
+ },
+ {
+  "name": "L2_087",
+  "ra": 226.829535,
+  "dec": -59.993477,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -40.5,
+  "gal_b": -1.5
+ },
+ {
+  "name": "L2_088",
+  "ra": 256.607686,
+  "dec": -45.452096,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -22.5,
+  "gal_b": -2.8
+ },
+ {
+  "name": "L2_089",
+  "ra": 255.834813,
+  "dec": -45.151001,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -22.2,
+  "gal_b": -2.2
+ },
+ {
+  "name": "L2_090",
+  "ra": 258.564387,
+  "dec": -45.168919,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -22.1,
+  "gal_b": -3.7
+ },
+ {
+  "name": "L2_091",
+  "ra": 257.45791,
+  "dec": -29.771615,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.8,
+  "gal_b": 6.0
+ },
+ {
+  "name": "L2_092",
+  "ra": 285.813815,
+  "dec": -0.635231,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 21.9,
+  "gal_b": -2.9
+ },
+ {
+  "name": "L2_093",
+  "ra": 286.119111,
+  "dec": -0.05828,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 22.4,
+  "gal_b": -2.9
+ },
+ {
+  "name": "L2_094",
+  "ra": 287.228809,
+  "dec": 0.361038,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 22.7,
+  "gal_b": -3.7
+ },
+ {
+  "name": "L2_095",
+  "ra": 289.860993,
+  "dec": 15.335958,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 37.1,
+  "gal_b": 0.9
+ },
+ {
+  "name": "L2_096",
+  "ra": 287.539464,
+  "dec": 16.188274,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 38.3,
+  "gal_b": 3.3
+ },
+ {
+  "name": "L2_097",
+  "ra": 293.245177,
+  "dec": 23.297662,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 44.3,
+  "gal_b": 1.9
+ },
+ {
+  "name": "L2_098",
+  "ra": 297.563801,
+  "dec": 24.985035,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 45.0,
+  "gal_b": -0.7
+ },
+ {
+  "name": "L2_099",
+  "ra": 295.706696,
+  "dec": 27.123667,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 47.5,
+  "gal_b": 1.8
+ },
+ {
+  "name": "L2_100",
+  "ra": 298.443937,
+  "dec": 32.283279,
+  "kind": "lpv2",
+  "why": "4 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 51.8,
+  "gal_b": 2.4
+ },
+ {
+  "name": "L2_101",
+  "ra": 190.961878,
+  "dec": -70.667653,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -57.2,
+  "gal_b": -7.8
+ },
+ {
+  "name": "L2_102",
+  "ra": 182.087158,
+  "dec": -67.104372,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -57.1,
+  "gal_b": -4.6
+ },
+ {
+  "name": "L2_103",
+  "ra": 190.754393,
+  "dec": -67.12976,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -54.7,
+  "gal_b": -4.3
+ },
+ {
+  "name": "L2_104",
+  "ra": 162.185732,
+  "dec": -59.954109,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -58.8,
+  "gal_b": -0.7
+ },
+ {
+  "name": "L2_105",
+  "ra": 173.033582,
+  "dec": -59.871657,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -54.9,
+  "gal_b": 1.5
+ },
+ {
+  "name": "L2_106",
+  "ra": 186.555754,
+  "dec": -59.858547,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -50.4,
+  "gal_b": 2.9
+ },
+ {
+  "name": "L2_107",
+  "ra": 197.148422,
+  "dec": -59.872497,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -47.3,
+  "gal_b": 2.9
+ },
+ {
+  "name": "L2_108",
+  "ra": 166.949281,
+  "dec": -59.717453,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -56.9,
+  "gal_b": 0.6
+ },
+ {
+  "name": "L2_109",
+  "ra": 202.720287,
+  "dec": -59.689465,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -45.6,
+  "gal_b": 2.8
+ },
+ {
+  "name": "L2_110",
+  "ra": 205.872151,
+  "dec": -59.700301,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -44.8,
+  "gal_b": 2.5
+ },
+ {
+  "name": "L2_111",
+  "ra": 152.375839,
+  "dec": -59.45162,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -62.1,
+  "gal_b": -2.8
+ },
+ {
+  "name": "L2_112",
+  "ra": 119.398208,
+  "dec": -41.177802,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -59.9,
+  "gal_b": -6.3
+ },
+ {
+  "name": "L2_113",
+  "ra": 279.518656,
+  "dec": -30.034557,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.9,
+  "gal_b": -10.6
+ },
+ {
+  "name": "L2_114",
+  "ra": 238.878965,
+  "dec": -29.311828,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -8.8,
+  "gal_b": 18.4
+ },
+ {
+  "name": "L2_115",
+  "ra": 283.333822,
+  "dec": -16.600094,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 6.2,
+  "gal_b": -7.9
+ },
+ {
+  "name": "L2_116",
+  "ra": 281.345318,
+  "dec": -16.026161,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 7.0,
+  "gal_b": -5.9
+ },
+ {
+  "name": "L2_117",
+  "ra": 281.535257,
+  "dec": -15.330691,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 7.7,
+  "gal_b": -5.8
+ },
+ {
+  "name": "L2_118",
+  "ra": 280.073815,
+  "dec": -15.186727,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 7.9,
+  "gal_b": -4.5
+ },
+ {
+  "name": "L2_119",
+  "ra": 287.477928,
+  "dec": -5.958747,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 16.4,
+  "gal_b": -6.8
+ },
+ {
+  "name": "L2_120",
+  "ra": 286.544385,
+  "dec": -5.121079,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 17.3,
+  "gal_b": -5.6
+ },
+ {
+  "name": "L2_121",
+  "ra": 299.431751,
+  "dec": 15.773646,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 35.6,
+  "gal_b": -6.9
+ },
+ {
+  "name": "L2_122",
+  "ra": 297.57224,
+  "dec": 30.161805,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 50.0,
+  "gal_b": 1.9
+ },
+ {
+  "name": "L2_123",
+  "ra": 299.513186,
+  "dec": 30.139816,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 49.5,
+  "gal_b": 0.5
+ },
+ {
+  "name": "L2_124",
+  "ra": 23.490276,
+  "dec": 30.640084,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 19.3,
+  "gal_b": -31.3
+ },
+ {
+  "name": "L2_125",
+  "ra": 303.082418,
+  "dec": 31.573793,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 49.9,
+  "gal_b": -1.3
+ },
+ {
+  "name": "L2_126",
+  "ra": 302.034046,
+  "dec": 31.725772,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 50.3,
+  "gal_b": -0.5
+ },
+ {
+  "name": "L2_127",
+  "ra": 298.935619,
+  "dec": 32.970417,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 52.3,
+  "gal_b": 2.4
+ },
+ {
+  "name": "L2_128",
+  "ra": 299.32099,
+  "dec": 33.532639,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 52.7,
+  "gal_b": 2.4
+ },
+ {
+  "name": "L2_129",
+  "ra": 303.668479,
+  "dec": 34.54654,
+  "kind": "lpv2",
+  "why": "3 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 52.5,
+  "gal_b": -0.1
+ },
+ {
+  "name": "L2_130",
+  "ra": 58.107378,
+  "dec": -74.005545,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -77.2,
+  "gal_b": -37.7
+ },
+ {
+  "name": "L2_131",
+  "ra": 170.058945,
+  "dec": -73.404278,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -64.0,
+  "gal_b": -11.7
+ },
+ {
+  "name": "L2_132",
+  "ra": 166.378277,
+  "dec": -73.289594,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -64.9,
+  "gal_b": -12.0
+ },
+ {
+  "name": "L2_133",
+  "ra": 170.856037,
+  "dec": -72.87003,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -63.6,
+  "gal_b": -11.1
+ },
+ {
+  "name": "L2_134",
+  "ra": 160.63253,
+  "dec": -69.108037,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -64.7,
+  "gal_b": -9.1
+ },
+ {
+  "name": "L2_135",
+  "ra": 15.474099,
+  "dec": -68.533403,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -63.2,
+  "gal_b": -48.6
+ },
+ {
+  "name": "L2_136",
+  "ra": 88.153063,
+  "dec": -61.688364,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -85.1,
+  "gal_b": -30.6
+ },
+ {
+  "name": "L2_137",
+  "ra": 252.941264,
+  "dec": -60.969611,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -38.1,
+  "gal_b": -10.6
+ },
+ {
+  "name": "L2_138",
+  "ra": 249.000148,
+  "dec": -60.648636,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -38.1,
+  "gal_b": -8.9
+ },
+ {
+  "name": "L2_139",
+  "ra": 86.906129,
+  "dec": -60.420135,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -83.7,
+  "gal_b": -31.2
+ },
+ {
+  "name": "L2_140",
+  "ra": 148.497316,
+  "dec": -59.96222,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -63.9,
+  "gal_b": -4.4
+ },
+ {
+  "name": "L2_141",
+  "ra": 100.428989,
+  "dec": -50.987358,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -73.6,
+  "gal_b": -22.2
+ },
+ {
+  "name": "L2_142",
+  "ra": 127.714007,
+  "dec": -44.724217,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -60.4,
+  "gal_b": -3.2
+ },
+ {
+  "name": "L2_143",
+  "ra": 131.214347,
+  "dec": -43.869762,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -58.4,
+  "gal_b": -0.6
+ },
+ {
+  "name": "L2_144",
+  "ra": 153.532461,
+  "dec": -43.910949,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -49.8,
+  "gal_b": 10.4
+ },
+ {
+  "name": "L2_145",
+  "ra": 115.107276,
+  "dec": -41.75626,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -61.6,
+  "gal_b": -9.4
+ },
+ {
+  "name": "L2_146",
+  "ra": 118.56554,
+  "dec": -41.783611,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -60.7,
+  "gal_b": -7.1
+ },
+ {
+  "name": "L2_147",
+  "ra": 126.380008,
+  "dec": -40.392835,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -57.0,
+  "gal_b": -1.4
+ },
+ {
+  "name": "L2_148",
+  "ra": 178.913057,
+  "dec": -39.950194,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -36.5,
+  "gal_b": 21.7
+ },
+ {
+  "name": "L2_149",
+  "ra": 126.361139,
+  "dec": -39.426993,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -56.1,
+  "gal_b": -0.9
+ },
+ {
+  "name": "L2_150",
+  "ra": 152.255893,
+  "dec": -36.882804,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -44.3,
+  "gal_b": 15.5
+ },
+ {
+  "name": "L2_151",
+  "ra": 40.030446,
+  "dec": -34.45112,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -46.9,
+  "gal_b": -65.6
+ },
+ {
+  "name": "L2_152",
+  "ra": 290.094265,
+  "dec": -33.393425,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -11.1,
+  "gal_b": -20.2
+ },
+ {
+  "name": "L2_153",
+  "ra": 292.683859,
+  "dec": -33.406181,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -11.5,
+  "gal_b": -22.2
+ },
+ {
+  "name": "L2_154",
+  "ra": 130.791914,
+  "dec": -33.112282,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -48.9,
+  "gal_b": 5.7
+ },
+ {
+  "name": "L2_155",
+  "ra": 287.02736,
+  "dec": -32.649704,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -10.1,
+  "gal_b": -17.5
+ },
+ {
+  "name": "L2_156",
+  "ra": 113.487405,
+  "dec": -28.343307,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -49.2,
+  "gal_b": -4.1
+ },
+ {
+  "name": "L2_157",
+  "ra": 111.075494,
+  "dec": -20.20245,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -41.7,
+  "gal_b": -2.2
+ },
+ {
+  "name": "L2_158",
+  "ra": 99.11435,
+  "dec": -16.889374,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -40.0,
+  "gal_b": -10.8
+ },
+ {
+  "name": "L2_159",
+  "ra": 263.265691,
+  "dec": -14.614511,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 8.7,
+  "gal_b": 10.0
+ },
+ {
+  "name": "L2_160",
+  "ra": 258.109648,
+  "dec": -14.367715,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 8.6,
+  "gal_b": 14.3
+ },
+ {
+  "name": "L2_161",
+  "ra": 260.397895,
+  "dec": -14.040598,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 9.1,
+  "gal_b": 12.7
+ },
+ {
+  "name": "L2_162",
+  "ra": 261.442339,
+  "dec": -14.060749,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 9.1,
+  "gal_b": 11.8
+ },
+ {
+  "name": "L2_163",
+  "ra": 104.623572,
+  "dec": -9.675271,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -32.2,
+  "gal_b": -2.8
+ },
+ {
+  "name": "L2_164",
+  "ra": 312.505966,
+  "dec": -5.131645,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 12.1,
+  "gal_b": -28.6
+ },
+ {
+  "name": "L2_165",
+  "ra": 329.355418,
+  "dec": -4.179537,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 7.8,
+  "gal_b": -42.6
+ },
+ {
+  "name": "L2_166",
+  "ra": 258.370263,
+  "dec": 0.512283,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 23.4,
+  "gal_b": 21.9
+ },
+ {
+  "name": "L2_167",
+  "ra": 262.742349,
+  "dec": 2.002269,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 25.2,
+  "gal_b": 18.8
+ },
+ {
+  "name": "L2_168",
+  "ra": 300.419312,
+  "dec": 2.151761,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 22.2,
+  "gal_b": -14.5
+ },
+ {
+  "name": "L2_169",
+  "ra": 258.66563,
+  "dec": 10.086908,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 33.0,
+  "gal_b": 26.0
+ },
+ {
+  "name": "L2_170",
+  "ra": 272.334828,
+  "dec": 12.913658,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 36.3,
+  "gal_b": 15.1
+ },
+ {
+  "name": "L2_171",
+  "ra": 297.847354,
+  "dec": 15.057649,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 35.3,
+  "gal_b": -6.0
+ },
+ {
+  "name": "L2_172",
+  "ra": 298.722357,
+  "dec": 15.331509,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 35.4,
+  "gal_b": -6.5
+ },
+ {
+  "name": "L2_173",
+  "ra": 101.741945,
+  "dec": 16.279803,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -6.7,
+  "gal_b": 6.4
+ },
+ {
+  "name": "L2_174",
+  "ra": 297.922371,
+  "dec": 16.416284,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 36.6,
+  "gal_b": -5.3
+ },
+ {
+  "name": "L2_175",
+  "ra": 93.543637,
+  "dec": 17.720877,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": -5.7,
+  "gal_b": 0.1
+ },
+ {
+  "name": "L2_176",
+  "ra": 172.306435,
+  "dec": 28.970798,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 23.4,
+  "gal_b": 71.8
+ },
+ {
+  "name": "L2_177",
+  "ra": 293.110396,
+  "dec": 29.602739,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 50.5,
+  "gal_b": 5.0
+ },
+ {
+  "name": "L2_178",
+  "ra": 81.977149,
+  "dec": 34.509487,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 11.3,
+  "gal_b": -0.2
+ },
+ {
+  "name": "L2_179",
+  "ra": 299.238058,
+  "dec": 36.754274,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 55.8,
+  "gal_b": 4.1
+ },
+ {
+  "name": "L2_180",
+  "ra": 299.395623,
+  "dec": 37.267907,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 56.2,
+  "gal_b": 4.3
+ },
+ {
+  "name": "L2_181",
+  "ra": 300.560508,
+  "dec": 37.287892,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 55.9,
+  "gal_b": 3.5
+ },
+ {
+  "name": "L2_182",
+  "ra": 300.617875,
+  "dec": 37.620329,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 56.2,
+  "gal_b": 3.6
+ },
+ {
+  "name": "L2_183",
+  "ra": 80.634765,
+  "dec": 38.865274,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 15.7,
+  "gal_b": 1.4
+ },
+ {
+  "name": "L2_184",
+  "ra": 11.187826,
+  "dec": 41.480462,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 33.4,
+  "gal_b": -21.4
+ },
+ {
+  "name": "L2_185",
+  "ra": 11.730035,
+  "dec": 42.058554,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 33.7,
+  "gal_b": -20.8
+ },
+ {
+  "name": "L2_186",
+  "ra": 298.758933,
+  "dec": 43.009776,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 61.7,
+  "gal_b": 7.6
+ },
+ {
+  "name": "L2_187",
+  "ra": 307.834633,
+  "dec": 43.346443,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 59.1,
+  "gal_b": 2.3
+ },
+ {
+  "name": "L2_188",
+  "ra": 306.621791,
+  "dec": 43.628119,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 59.8,
+  "gal_b": 3.2
+ },
+ {
+  "name": "L2_189",
+  "ra": 309.906618,
+  "dec": 43.896606,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 58.9,
+  "gal_b": 1.4
+ },
+ {
+  "name": "L2_190",
+  "ra": 315.114294,
+  "dec": 45.315961,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 58.2,
+  "gal_b": -0.6
+ },
+ {
+  "name": "L2_191",
+  "ra": 315.477321,
+  "dec": 45.748953,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 58.4,
+  "gal_b": -0.5
+ },
+ {
+  "name": "L2_192",
+  "ra": 306.873374,
+  "dec": 45.809039,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 61.6,
+  "gal_b": 4.3
+ },
+ {
+  "name": "L2_193",
+  "ra": 314.007184,
+  "dec": 45.963371,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 59.1,
+  "gal_b": 0.4
+ },
+ {
+  "name": "L2_194",
+  "ra": 299.499933,
+  "dec": 46.940706,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 65.1,
+  "gal_b": 9.2
+ },
+ {
+  "name": "L2_195",
+  "ra": 307.968326,
+  "dec": 47.489734,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 62.7,
+  "gal_b": 4.6
+ },
+ {
+  "name": "L2_196",
+  "ra": 311.512311,
+  "dec": 48.058718,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 61.8,
+  "gal_b": 3.1
+ },
+ {
+  "name": "L2_197",
+  "ra": 315.947643,
+  "dec": 48.35075,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 60.4,
+  "gal_b": 1.0
+ },
+ {
+  "name": "L2_198",
+  "ra": 73.530502,
+  "dec": 49.931423,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 27.2,
+  "gal_b": 3.9
+ },
+ {
+  "name": "L2_199",
+  "ra": 304.000244,
+  "dec": 51.839209,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 67.7,
+  "gal_b": 9.2
+ },
+ {
+  "name": "L2_200",
+  "ra": 60.347332,
+  "dec": 53.972735,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 32.6,
+  "gal_b": 0.9
+ },
+ {
+  "name": "L2_201",
+  "ra": 327.913706,
+  "dec": 54.780982,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 60.6,
+  "gal_b": 0.5
+ },
+ {
+  "name": "L2_202",
+  "ra": 319.743961,
+  "dec": 54.960504,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 64.0,
+  "gal_b": 3.8
+ },
+ {
+  "name": "L2_203",
+  "ra": 58.262326,
+  "dec": 55.354018,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 34.2,
+  "gal_b": 1.1
+ },
+ {
+  "name": "L2_204",
+  "ra": 321.95351,
+  "dec": 55.366858,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 63.4,
+  "gal_b": 3.2
+ },
+ {
+  "name": "L2_205",
+  "ra": 56.29255,
+  "dec": 56.324842,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 35.5,
+  "gal_b": 1.2
+ },
+ {
+  "name": "L2_206",
+  "ra": 30.786711,
+  "dec": 58.029571,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 42.1,
+  "gal_b": -3.5
+ },
+ {
+  "name": "L2_207",
+  "ra": 62.294081,
+  "dec": 58.175953,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 36.4,
+  "gal_b": 4.7
+ },
+ {
+  "name": "L2_208",
+  "ra": 319.455844,
+  "dec": 58.183684,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 66.3,
+  "gal_b": 6.2
+ },
+ {
+  "name": "L2_209",
+  "ra": 329.843986,
+  "dec": 58.623635,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 62.5,
+  "gal_b": 2.9
+ },
+ {
+  "name": "L2_210",
+  "ra": 348.087568,
+  "dec": 58.861471,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 55.9,
+  "gal_b": -1.6
+ },
+ {
+  "name": "L2_211",
+  "ra": 327.359003,
+  "dec": 60.146818,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 64.5,
+  "gal_b": 4.9
+ },
+ {
+  "name": "L2_212",
+  "ra": 356.937661,
+  "dec": 60.667613,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 54.1,
+  "gal_b": -1.2
+ },
+ {
+  "name": "L2_213",
+  "ra": 350.172891,
+  "dec": 61.2383,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 56.8,
+  "gal_b": 0.3
+ },
+ {
+  "name": "L2_214",
+  "ra": 41.103799,
+  "dec": 62.057461,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 43.5,
+  "gal_b": 2.0
+ },
+ {
+  "name": "L2_215",
+  "ra": 343.880948,
+  "dec": 62.175583,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 59.7,
+  "gal_b": 2.3
+ },
+ {
+  "name": "L2_216",
+  "ra": 345.12992,
+  "dec": 63.257475,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 59.9,
+  "gal_b": 3.0
+ },
+ {
+  "name": "L2_217",
+  "ra": 20.840025,
+  "dec": 64.354921,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 50.0,
+  "gal_b": 1.7
+ },
+ {
+  "name": "L2_218",
+  "ra": 307.285209,
+  "dec": 64.28396,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 74.6,
+  "gal_b": 14.5
+ },
+ {
+  "name": "L2_219",
+  "ra": 352.383691,
+  "dec": 65.027508,
+  "kind": "lpv2",
+  "why": "2 Gaia DR3 LPV in a 0.14 deg cell",
+  "beta": 58.7,
+  "gal_b": 3.5
+ },
+ {
+  "name": "L1_001",
+  "ra": 294.865767,
+  "dec": -13.000442,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 8.4,
+  "gal_b": -16.4
+ },
+ {
+  "name": "L1_002",
+  "ra": 289.950119,
+  "dec": -18.015906,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 4.1,
+  "gal_b": -14.2
+ },
+ {
+  "name": "L1_003",
+  "ra": 268.188057,
+  "dec": 35.655734,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 59.1,
+  "gal_b": 26.7
+ },
+ {
+  "name": "L1_004",
+  "ra": 227.016102,
+  "dec": -41.221471,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -22.7,
+  "gal_b": 14.7
+ },
+ {
+  "name": "L1_005",
+  "ra": 230.13777,
+  "dec": -43.432376,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -24.1,
+  "gal_b": 11.6
+ },
+ {
+  "name": "L1_006",
+  "ra": 271.837049,
+  "dec": -48.071763,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -24.6,
+  "gal_b": -13.0
+ },
+ {
+  "name": "L1_007",
+  "ra": 144.209918,
+  "dec": -5.828782,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -18.9,
+  "gal_b": 32.6
+ },
+ {
+  "name": "L1_008",
+  "ra": 283.163517,
+  "dec": -30.154548,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -7.2,
+  "gal_b": -13.5
+ },
+ {
+  "name": "L1_009",
+  "ra": 15.947357,
+  "dec": 28.794062,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 20.3,
+  "gal_b": -34.0
+ },
+ {
+  "name": "L1_010",
+  "ra": 276.948017,
+  "dec": -35.888578,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -12.6,
+  "gal_b": -11.1
+ },
+ {
+  "name": "L1_011",
+  "ra": 89.094024,
+  "dec": 66.45008,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 43.0,
+  "gal_b": 19.5
+ },
+ {
+  "name": "L1_012",
+  "ra": 257.13931,
+  "dec": -65.316437,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -42.2,
+  "gal_b": -14.7
+ },
+ {
+  "name": "L1_013",
+  "ra": 268.410934,
+  "dec": 16.670544,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 40.1,
+  "gal_b": 20.1
+ },
+ {
+  "name": "L1_014",
+  "ra": 270.235296,
+  "dec": -43.947192,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -20.5,
+  "gal_b": -10.2
+ },
+ {
+  "name": "L1_015",
+  "ra": 268.190466,
+  "dec": -6.177993,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 17.2,
+  "gal_b": 10.1
+ },
+ {
+  "name": "L1_016",
+  "ra": 255.848283,
+  "dec": -8.213385,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 14.5,
+  "gal_b": 19.6
+ },
+ {
+  "name": "L1_017",
+  "ra": 261.13222,
+  "dec": -16.92674,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 6.3,
+  "gal_b": 10.5
+ },
+ {
+  "name": "L1_018",
+  "ra": 248.046948,
+  "dec": -1.636998,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 20.0,
+  "gal_b": 29.7
+ },
+ {
+  "name": "L1_019",
+  "ra": 122.749021,
+  "dec": 65.222823,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 43.9,
+  "gal_b": 32.7
+ },
+ {
+  "name": "L1_020",
+  "ra": 286.505577,
+  "dec": -63.15396,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -40.3,
+  "gal_b": -25.6
+ },
+ {
+  "name": "L1_021",
+  "ra": 258.474842,
+  "dec": -3.997116,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 19.0,
+  "gal_b": 19.6
+ },
+ {
+  "name": "L1_022",
+  "ra": 296.835575,
+  "dec": -44.471106,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -22.9,
+  "gal_b": -28.2
+ },
+ {
+  "name": "L1_023",
+  "ra": 205.41982,
+  "dec": -46.29014,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -33.0,
+  "gal_b": 15.7
+ },
+ {
+  "name": "L1_024",
+  "ra": 281.087501,
+  "dec": -28.126514,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -5.1,
+  "gal_b": -11.0
+ },
+ {
+  "name": "L1_025",
+  "ra": 232.260518,
+  "dec": -12.260439,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 6.5,
+  "gal_b": 35.1
+ },
+ {
+  "name": "L1_026",
+  "ra": 284.921284,
+  "dec": -24.640977,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -1.9,
+  "gal_b": -12.7
+ },
+ {
+  "name": "L1_027",
+  "ra": 295.803835,
+  "dec": -7.518474,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 13.6,
+  "gal_b": -14.9
+ },
+ {
+  "name": "L1_028",
+  "ra": 251.34656,
+  "dec": -7.940303,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 14.3,
+  "gal_b": 23.4
+ },
+ {
+  "name": "L1_029",
+  "ra": 325.528029,
+  "dec": -28.907492,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -14.3,
+  "gal_b": -48.5
+ },
+ {
+  "name": "L1_030",
+  "ra": 219.298107,
+  "dec": 26.736624,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 39.6,
+  "gal_b": 66.5
+ },
+ {
+  "name": "L1_031",
+  "ra": 252.316996,
+  "dec": -24.031228,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -1.6,
+  "gal_b": 13.1
+ },
+ {
+  "name": "L1_032",
+  "ra": 296.68745,
+  "dec": 49.430131,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 68.1,
+  "gal_b": 12.0
+ },
+ {
+  "name": "L1_033",
+  "ra": 61.04951,
+  "dec": -45.837292,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -64.3,
+  "gal_b": -47.8
+ },
+ {
+  "name": "L1_034",
+  "ra": 255.323664,
+  "dec": -21.879623,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 0.9,
+  "gal_b": 12.2
+ },
+ {
+  "name": "L1_035",
+  "ra": 262.275275,
+  "dec": -60.899264,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -37.6,
+  "gal_b": -14.3
+ },
+ {
+  "name": "L1_036",
+  "ra": 298.245145,
+  "dec": 49.377091,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 67.6,
+  "gal_b": 11.1
+ },
+ {
+  "name": "L1_037",
+  "ra": 310.052826,
+  "dec": 24.719896,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 41.3,
+  "gal_b": -10.3
+ },
+ {
+  "name": "L1_038",
+  "ra": 231.544462,
+  "dec": 0.532331,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 18.7,
+  "gal_b": 44.3
+ },
+ {
+  "name": "L1_039",
+  "ra": 286.122969,
+  "dec": -24.11556,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -1.5,
+  "gal_b": -13.4
+ },
+ {
+  "name": "L1_040",
+  "ra": 259.751028,
+  "dec": -56.319273,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -33.1,
+  "gal_b": -10.7
+ },
+ {
+  "name": "L1_041",
+  "ra": 224.130528,
+  "dec": -41.424702,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -23.5,
+  "gal_b": 15.6
+ },
+ {
+  "name": "L1_042",
+  "ra": 290.466759,
+  "dec": 45.172341,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 66.0,
+  "gal_b": 13.9
+ },
+ {
+  "name": "L1_043",
+  "ra": 290.869661,
+  "dec": -14.894927,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 7.1,
+  "gal_b": -13.7
+ },
+ {
+  "name": "L1_044",
+  "ra": 293.346865,
+  "dec": -10.884151,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 10.7,
+  "gal_b": -14.2
+ },
+ {
+  "name": "L1_045",
+  "ra": 276.596233,
+  "dec": 25.025823,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 48.3,
+  "gal_b": 16.3
+ },
+ {
+  "name": "L1_046",
+  "ra": 283.237013,
+  "dec": -31.476709,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -8.6,
+  "gal_b": -14.1
+ },
+ {
+  "name": "L1_047",
+  "ra": 267.673744,
+  "dec": -49.555774,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -26.1,
+  "gal_b": -11.3
+ },
+ {
+  "name": "L1_048",
+  "ra": 288.639367,
+  "dec": -59.252635,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -36.6,
+  "gal_b": -26.0
+ },
+ {
+  "name": "L1_049",
+  "ra": 341.363918,
+  "dec": 46.151415,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 48.6,
+  "gal_b": -11.4
+ },
+ {
+  "name": "L1_050",
+  "ra": 262.368696,
+  "dec": 32.558989,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 55.7,
+  "gal_b": 30.5
+ },
+ {
+  "name": "L1_051",
+  "ra": 256.29971,
+  "dec": -63.093175,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -40.0,
+  "gal_b": -13.1
+ },
+ {
+  "name": "L1_052",
+  "ra": 10.283572,
+  "dec": 74.015678,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 59.6,
+  "gal_b": 11.2
+ },
+ {
+  "name": "L1_053",
+  "ra": 178.623387,
+  "dec": -38.742407,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -35.6,
+  "gal_b": 22.8
+ },
+ {
+  "name": "L1_054",
+  "ra": 304.724488,
+  "dec": 7.571846,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 26.4,
+  "gal_b": -15.6
+ },
+ {
+  "name": "L1_055",
+  "ra": 251.732294,
+  "dec": -17.312491,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 5.0,
+  "gal_b": 17.7
+ },
+ {
+  "name": "L1_056",
+  "ra": 125.470961,
+  "dec": -10.597322,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -29.2,
+  "gal_b": 14.6
+ },
+ {
+  "name": "L1_057",
+  "ra": 169.849573,
+  "dec": -47.964563,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -46.7,
+  "gal_b": 12.1
+ },
+ {
+  "name": "L1_058",
+  "ra": 286.686321,
+  "dec": -40.927399,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -18.3,
+  "gal_b": -20.1
+ },
+ {
+  "name": "L1_059",
+  "ra": 251.009899,
+  "dec": -64.606666,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -41.9,
+  "gal_b": -12.2
+ },
+ {
+  "name": "L1_060",
+  "ra": 281.686581,
+  "dec": 23.063871,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 45.9,
+  "gal_b": 11.3
+ },
+ {
+  "name": "L1_061",
+  "ra": 271.347287,
+  "dec": -43.565519,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -20.1,
+  "gal_b": -10.7
+ },
+ {
+  "name": "L1_062",
+  "ra": 263.996468,
+  "dec": -13.349387,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 10.0,
+  "gal_b": 10.1
+ },
+ {
+  "name": "L1_063",
+  "ra": 47.919937,
+  "dec": 41.646324,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 22.9,
+  "gal_b": -14.0
+ },
+ {
+  "name": "L1_064",
+  "ra": 268.760631,
+  "dec": -46.093309,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -22.7,
+  "gal_b": -10.3
+ },
+ {
+  "name": "L1_065",
+  "ra": 180.207064,
+  "dec": -51.629696,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -45.9,
+  "gal_b": 10.5
+ },
+ {
+  "name": "L1_066",
+  "ra": 257.200517,
+  "dec": -58.688494,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -35.6,
+  "gal_b": -10.9
+ },
+ {
+  "name": "L1_067",
+  "ra": 251.265322,
+  "dec": 4.172634,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 26.3,
+  "gal_b": 29.9
+ },
+ {
+  "name": "L1_068",
+  "ra": 258.869942,
+  "dec": 4.722362,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 27.7,
+  "gal_b": 23.5
+ },
+ {
+  "name": "L1_069",
+  "ra": 288.498382,
+  "dec": -17.431737,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 4.9,
+  "gal_b": -12.7
+ },
+ {
+  "name": "L1_070",
+  "ra": 215.496183,
+  "dec": -75.797219,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -56.4,
+  "gal_b": -13.9
+ },
+ {
+  "name": "L1_071",
+  "ra": 321.328575,
+  "dec": 27.057211,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 39.7,
+  "gal_b": -16.6
+ },
+ {
+  "name": "L1_072",
+  "ra": 279.922366,
+  "dec": -33.556204,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -10.4,
+  "gal_b": -12.4
+ },
+ {
+  "name": "L1_073",
+  "ra": 241.1505,
+  "dec": -24.100273,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -3.2,
+  "gal_b": 20.8
+ },
+ {
+  "name": "L1_074",
+  "ra": 270.901011,
+  "dec": 13.69834,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 37.1,
+  "gal_b": 16.7
+ },
+ {
+  "name": "L1_075",
+  "ra": 29.196082,
+  "dec": 34.019625,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 20.6,
+  "gal_b": -26.9
+ },
+ {
+  "name": "L1_076",
+  "ra": 52.969472,
+  "dec": 41.816609,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 22.0,
+  "gal_b": -11.7
+ },
+ {
+  "name": "L1_077",
+  "ra": 273.377123,
+  "dec": -43.988849,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -20.6,
+  "gal_b": -12.2
+ },
+ {
+  "name": "L1_078",
+  "ra": 286.184558,
+  "dec": -25.82027,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -3.2,
+  "gal_b": -14.2
+ },
+ {
+  "name": "L1_079",
+  "ra": 164.538593,
+  "dec": -72.24635,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -65.0,
+  "gal_b": -11.3
+ },
+ {
+  "name": "L1_080",
+  "ra": 239.728091,
+  "dec": -27.714262,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -7.0,
+  "gal_b": 19.1
+ },
+ {
+  "name": "L1_081",
+  "ra": 311.040516,
+  "dec": 67.339989,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 74.2,
+  "gal_b": 15.0
+ },
+ {
+  "name": "L1_082",
+  "ra": 169.049788,
+  "dec": -30.442688,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -32.0,
+  "gal_b": 28.1
+ },
+ {
+  "name": "L1_083",
+  "ra": 238.172799,
+  "dec": -17.035345,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 3.1,
+  "gal_b": 27.7
+ },
+ {
+  "name": "L1_084",
+  "ra": 314.021525,
+  "dec": -57.000458,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -37.9,
+  "gal_b": -39.3
+ },
+ {
+  "name": "L1_085",
+  "ra": 137.199339,
+  "dec": 42.155915,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 24.5,
+  "gal_b": 42.7
+ },
+ {
+  "name": "L1_086",
+  "ra": 140.730682,
+  "dec": -30.051289,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -42.6,
+  "gal_b": 14.2
+ },
+ {
+  "name": "L1_087",
+  "ra": 264.894817,
+  "dec": 9.819396,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 33.2,
+  "gal_b": 20.4
+ },
+ {
+  "name": "L1_088",
+  "ra": 318.138569,
+  "dec": 28.780921,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 42.4,
+  "gal_b": -13.4
+ },
+ {
+  "name": "L1_089",
+  "ra": 80.053931,
+  "dec": 11.818527,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -11.3,
+  "gal_b": -14.1
+ },
+ {
+  "name": "L1_090",
+  "ra": 280.277184,
+  "dec": 22.650524,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 45.6,
+  "gal_b": 12.3
+ },
+ {
+  "name": "L1_091",
+  "ra": 352.747559,
+  "dec": 43.265239,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 41.7,
+  "gal_b": -17.2
+ },
+ {
+  "name": "L1_092",
+  "ra": 277.142245,
+  "dec": -33.412239,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -10.1,
+  "gal_b": -10.2
+ },
+ {
+  "name": "L1_093",
+  "ra": 129.029135,
+  "dec": 13.208701,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -5.2,
+  "gal_b": 29.1
+ },
+ {
+  "name": "L1_094",
+  "ra": 115.073741,
+  "dec": -49.832692,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -69.0,
+  "gal_b": -13.1
+ },
+ {
+  "name": "L1_095",
+  "ra": 294.064167,
+  "dec": -34.519432,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -12.7,
+  "gal_b": -23.6
+ },
+ {
+  "name": "L1_096",
+  "ra": 200.2792,
+  "dec": -50.862055,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -38.7,
+  "gal_b": 11.7
+ },
+ {
+  "name": "L1_097",
+  "ra": 267.392472,
+  "dec": -47.429705,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -24.0,
+  "gal_b": -10.1
+ },
+ {
+  "name": "L1_098",
+  "ra": 271.230128,
+  "dec": -53.099847,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -29.7,
+  "gal_b": -14.9
+ },
+ {
+  "name": "L1_099",
+  "ra": 21.956794,
+  "dec": 16.702438,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 7.0,
+  "gal_b": -45.3
+ },
+ {
+  "name": "L1_100",
+  "ra": 142.80275,
+  "dec": -22.617203,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -35.1,
+  "gal_b": 20.6
+ },
+ {
+  "name": "L1_101",
+  "ra": 128.001679,
+  "dec": -58.09161,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -70.8,
+  "gal_b": -10.8
+ },
+ {
+  "name": "L1_102",
+  "ra": 272.153438,
+  "dec": 5.28762,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 28.7,
+  "gal_b": 11.9
+ },
+ {
+  "name": "L1_103",
+  "ra": 254.243034,
+  "dec": 24.698969,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 47.0,
+  "gal_b": 35.3
+ },
+ {
+  "name": "L1_104",
+  "ra": 268.522348,
+  "dec": -49.767456,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -26.3,
+  "gal_b": -11.9
+ },
+ {
+  "name": "L1_105",
+  "ra": 314.05148,
+  "dec": 73.55953,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 73.9,
+  "gal_b": 17.9
+ },
+ {
+  "name": "L1_106",
+  "ra": 326.127418,
+  "dec": 25.007242,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 36.1,
+  "gal_b": -21.1
+ },
+ {
+  "name": "L1_107",
+  "ra": 155.54148,
+  "dec": -11.31096,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -20.0,
+  "gal_b": 37.2
+ },
+ {
+  "name": "L1_108",
+  "ra": 219.014478,
+  "dec": -23.440026,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -7.8,
+  "gal_b": 33.5
+ },
+ {
+  "name": "L1_109",
+  "ra": 270.203057,
+  "dec": -0.585321,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 22.9,
+  "gal_b": 11.0
+ },
+ {
+  "name": "L1_110",
+  "ra": 274.760941,
+  "dec": -76.647386,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -53.2,
+  "gal_b": -24.5
+ },
+ {
+  "name": "L1_111",
+  "ra": 353.575135,
+  "dec": 72.909949,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 62.9,
+  "gal_b": 10.9
+ },
+ {
+  "name": "L1_112",
+  "ra": 169.32917,
+  "dec": -17.487626,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -20.2,
+  "gal_b": 39.9
+ },
+ {
+  "name": "L1_113",
+  "ra": 300.083936,
+  "dec": 56.16756,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 72.5,
+  "gal_b": 13.4
+ },
+ {
+  "name": "L1_114",
+  "ra": 122.763122,
+  "dec": 23.148442,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 3.0,
+  "gal_b": 27.2
+ },
+ {
+  "name": "L1_115",
+  "ra": 187.682801,
+  "dec": -39.833166,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -33.1,
+  "gal_b": 22.9
+ },
+ {
+  "name": "L1_116",
+  "ra": 239.425945,
+  "dec": -34.694319,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -13.9,
+  "gal_b": 14.1
+ },
+ {
+  "name": "L1_117",
+  "ra": 213.045525,
+  "dec": -73.933916,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -55.2,
+  "gal_b": -11.9
+ },
+ {
+  "name": "L1_118",
+  "ra": 294.392236,
+  "dec": -35.54381,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -13.8,
+  "gal_b": -24.2
+ },
+ {
+  "name": "L1_119",
+  "ra": 197.23383,
+  "dec": -73.074542,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -57.5,
+  "gal_b": -10.2
+ },
+ {
+  "name": "L1_120",
+  "ra": 231.009589,
+  "dec": -36.991192,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -17.8,
+  "gal_b": 16.5
+ },
+ {
+  "name": "L1_121",
+  "ra": 271.677386,
+  "dec": -70.710331,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -47.3,
+  "gal_b": -21.9
+ },
+ {
+  "name": "L1_122",
+  "ra": 293.431909,
+  "dec": 48.400817,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 68.2,
+  "gal_b": 13.4
+ },
+ {
+  "name": "L1_123",
+  "ra": 76.211903,
+  "dec": -21.904739,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -44.5,
+  "gal_b": -32.7
+ },
+ {
+  "name": "L1_124",
+  "ra": 246.00571,
+  "dec": -25.390595,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -3.7,
+  "gal_b": 16.7
+ },
+ {
+  "name": "L1_125",
+  "ra": 85.323489,
+  "dec": 54.166068,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 30.8,
+  "gal_b": 12.3
+ },
+ {
+  "name": "L1_126",
+  "ra": 4.406128,
+  "dec": 6.108225,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 3.9,
+  "gal_b": -55.8
+ },
+ {
+  "name": "L1_127",
+  "ra": 79.822349,
+  "dec": -33.708029,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -56.6,
+  "gal_b": -32.9
+ },
+ {
+  "name": "L1_128",
+  "ra": 115.665319,
+  "dec": -47.123064,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -66.4,
+  "gal_b": -11.5
+ },
+ {
+  "name": "L1_129",
+  "ra": 303.923685,
+  "dec": 4.071806,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 23.2,
+  "gal_b": -16.7
+ },
+ {
+  "name": "L1_130",
+  "ra": 1.559225,
+  "dec": -32.816345,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -30.4,
+  "gal_b": -78.7
+ },
+ {
+  "name": "L1_131",
+  "ra": 267.232387,
+  "dec": -52.491959,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -29.1,
+  "gal_b": -12.5
+ },
+ {
+  "name": "L1_132",
+  "ra": 295.396757,
+  "dec": -58.598335,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -36.6,
+  "gal_b": -29.3
+ },
+ {
+  "name": "L1_133",
+  "ra": 305.34119,
+  "dec": 5.928736,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 24.7,
+  "gal_b": -16.9
+ },
+ {
+  "name": "L1_134",
+  "ra": 64.480774,
+  "dec": -18.507016,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -39.2,
+  "gal_b": -42.0
+ },
+ {
+  "name": "L1_135",
+  "ra": 126.086364,
+  "dec": -58.893631,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -72.1,
+  "gal_b": -12.1
+ },
+ {
+  "name": "L1_136",
+  "ra": 93.514855,
+  "dec": -23.063299,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -46.4,
+  "gal_b": -18.2
+ },
+ {
+  "name": "L1_137",
+  "ra": 117.962785,
+  "dec": 25.313314,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 4.3,
+  "gal_b": 23.9
+ },
+ {
+  "name": "L1_138",
+  "ra": 43.107497,
+  "dec": 36.691594,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 19.3,
+  "gal_b": -20.1
+ },
+ {
+  "name": "L1_139",
+  "ra": 320.132973,
+  "dec": 33.121536,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 45.6,
+  "gal_b": -11.7
+ },
+ {
+  "name": "L1_140",
+  "ra": 139.226324,
+  "dec": -76.765838,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -72.3,
+  "gal_b": -18.8
+ },
+ {
+  "name": "L1_141",
+  "ra": 289.09023,
+  "dec": -10.717668,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 11.5,
+  "gal_b": -10.4
+ },
+ {
+  "name": "L1_142",
+  "ra": 235.650528,
+  "dec": -73.065678,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -51.4,
+  "gal_b": -14.2
+ },
+ {
+  "name": "L1_143",
+  "ra": 258.344206,
+  "dec": -61.657884,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -38.5,
+  "gal_b": -13.1
+ },
+ {
+  "name": "L1_144",
+  "ra": 119.224893,
+  "dec": 9.710609,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -10.8,
+  "gal_b": 18.9
+ },
+ {
+  "name": "L1_145",
+  "ra": 44.364533,
+  "dec": 11.30154,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -5.3,
+  "gal_b": -40.9
+ },
+ {
+  "name": "L1_146",
+  "ra": 104.189162,
+  "dec": -25.895011,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -48.4,
+  "gal_b": -10.4
+ },
+ {
+  "name": "L1_147",
+  "ra": 265.762072,
+  "dec": 17.526734,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 40.9,
+  "gal_b": 22.8
+ },
+ {
+  "name": "L1_148",
+  "ra": 151.06633,
+  "dec": 13.98266,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 2.0,
+  "gal_b": 48.9
+ },
+ {
+  "name": "L1_149",
+  "ra": 316.67765,
+  "dec": -1.334977,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 14.6,
+  "gal_b": -30.4
+ },
+ {
+  "name": "L1_150",
+  "ra": 233.013246,
+  "dec": 63.717669,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 74.4,
+  "gal_b": 45.2
+ },
+ {
+  "name": "L1_151",
+  "ra": 158.955236,
+  "dec": -79.508201,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -68.1,
+  "gal_b": -18.3
+ },
+ {
+  "name": "L1_152",
+  "ra": 145.880673,
+  "dec": -18.574616,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -30.2,
+  "gal_b": 25.5
+ },
+ {
+  "name": "L1_153",
+  "ra": 91.758049,
+  "dec": -5.697161,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -29.1,
+  "gal_b": -12.5
+ },
+ {
+  "name": "L1_154",
+  "ra": 16.687964,
+  "dec": -1.481412,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -7.9,
+  "gal_b": -64.1
+ },
+ {
+  "name": "L1_155",
+  "ra": 105.928134,
+  "dec": 23.937429,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 1.3,
+  "gal_b": 13.2
+ },
+ {
+  "name": "L1_156",
+  "ra": 126.380596,
+  "dec": 35.403743,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 15.7,
+  "gal_b": 33.6
+ },
+ {
+  "name": "L1_157",
+  "ra": 62.89376,
+  "dec": -76.575649,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -77.1,
+  "gal_b": -35.2
+ },
+ {
+  "name": "L1_158",
+  "ra": 91.533021,
+  "dec": -1.73316,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -25.2,
+  "gal_b": -10.9
+ },
+ {
+  "name": "L1_159",
+  "ra": 169.960481,
+  "dec": -76.480361,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -65.3,
+  "gal_b": -14.6
+ },
+ {
+  "name": "L1_160",
+  "ra": 229.983902,
+  "dec": -26.641281,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -8.0,
+  "gal_b": 25.5
+ },
+ {
+  "name": "L1_161",
+  "ra": 140.526068,
+  "dec": -29.570194,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -42.3,
+  "gal_b": 14.4
+ },
+ {
+  "name": "L1_162",
+  "ra": 284.961325,
+  "dec": 45.361034,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 67.3,
+  "gal_b": 17.5
+ },
+ {
+  "name": "L1_163",
+  "ra": 299.899115,
+  "dec": -16.655691,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 3.9,
+  "gal_b": -22.4
+ },
+ {
+  "name": "L1_164",
+  "ra": 211.62309,
+  "dec": 13.484892,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 24.6,
+  "gal_b": 67.8
+ },
+ {
+  "name": "L1_165",
+  "ra": 281.859542,
+  "dec": -46.025074,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -23.0,
+  "gal_b": -18.5
+ },
+ {
+  "name": "L1_166",
+  "ra": 112.350852,
+  "dec": 12.192301,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -9.5,
+  "gal_b": 13.9
+ },
+ {
+  "name": "L1_167",
+  "ra": 74.322806,
+  "dec": 69.455212,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 46.4,
+  "gal_b": 16.1
+ },
+ {
+  "name": "L1_168",
+  "ra": 218.498425,
+  "dec": -34.469363,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -18.4,
+  "gal_b": 23.8
+ },
+ {
+  "name": "L1_169",
+  "ra": 107.231163,
+  "dec": -37.878293,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -59.7,
+  "gal_b": -13.1
+ },
+ {
+  "name": "L1_170",
+  "ra": 144.741487,
+  "dec": -18.950982,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -31.0,
+  "gal_b": 24.4
+ },
+ {
+  "name": "L1_171",
+  "ra": 297.630933,
+  "dec": 5.966969,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 26.5,
+  "gal_b": -10.3
+ },
+ {
+  "name": "L1_172",
+  "ra": 128.942861,
+  "dec": 18.895755,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 0.3,
+  "gal_b": 31.2
+ },
+ {
+  "name": "L1_173",
+  "ra": 110.788919,
+  "dec": 13.101318,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -8.9,
+  "gal_b": 12.9
+ },
+ {
+  "name": "L1_174",
+  "ra": 328.221161,
+  "dec": 69.064244,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 68.7,
+  "gal_b": 11.5
+ },
+ {
+  "name": "L1_175",
+  "ra": 98.632409,
+  "dec": -35.674859,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -58.7,
+  "gal_b": -18.6
+ },
+ {
+  "name": "L1_176",
+  "ra": 227.286754,
+  "dec": -24.5582,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -6.6,
+  "gal_b": 28.6
+ },
+ {
+  "name": "L1_177",
+  "ra": 10.146105,
+  "dec": 40.756173,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 33.1,
+  "gal_b": -22.1
+ },
+ {
+  "name": "L1_178",
+  "ra": 87.369896,
+  "dec": -29.774341,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -53.2,
+  "gal_b": -25.6
+ },
+ {
+  "name": "L1_179",
+  "ra": 146.245675,
+  "dec": -24.021025,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -35.1,
+  "gal_b": 21.9
+ },
+ {
+  "name": "L1_180",
+  "ra": 334.894164,
+  "dec": 9.110444,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 18.2,
+  "gal_b": -38.4
+ },
+ {
+  "name": "L1_181",
+  "ra": 67.771169,
+  "dec": 20.668213,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -1.2,
+  "gal_b": -18.5
+ },
+ {
+  "name": "L1_182",
+  "ra": 96.246155,
+  "dec": -63.498114,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -86.0,
+  "gal_b": -27.0
+ },
+ {
+  "name": "L1_183",
+  "ra": 303.859044,
+  "dec": 16.120714,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 34.9,
+  "gal_b": -10.4
+ },
+ {
+  "name": "L1_184",
+  "ra": 218.713886,
+  "dec": 80.757823,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 71.0,
+  "gal_b": 35.4
+ },
+ {
+  "name": "L1_185",
+  "ra": 295.93238,
+  "dec": 1.281682,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 22.2,
+  "gal_b": -11.0
+ },
+ {
+  "name": "L1_186",
+  "ra": 105.244828,
+  "dec": 39.224365,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 16.4,
+  "gal_b": 18.5
+ },
+ {
+  "name": "L1_187",
+  "ra": 330.260936,
+  "dec": 6.119719,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 17.1,
+  "gal_b": -37.1
+ },
+ {
+  "name": "L1_188",
+  "ra": 287.503075,
+  "dec": 67.276759,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 83.1,
+  "gal_b": 23.1
+ },
+ {
+  "name": "L1_189",
+  "ra": 235.665258,
+  "dec": -71.49545,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -50.0,
+  "gal_b": -13.0
+ },
+ {
+  "name": "L1_190",
+  "ra": 213.751763,
+  "dec": 19.656466,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 31.1,
+  "gal_b": 69.5
+ },
+ {
+  "name": "L1_191",
+  "ra": 177.008076,
+  "dec": 11.484428,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 9.3,
+  "gal_b": 68.4
+ },
+ {
+  "name": "L1_192",
+  "ra": 180.788269,
+  "dec": -44.179152,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -39.5,
+  "gal_b": 17.8
+ },
+ {
+  "name": "L1_193",
+  "ra": 256.700438,
+  "dec": -59.056027,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -36.0,
+  "gal_b": -10.9
+ },
+ {
+  "name": "L1_194",
+  "ra": 193.886668,
+  "dec": -52.288494,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -41.9,
+  "gal_b": 10.6
+ },
+ {
+  "name": "L1_195",
+  "ra": 25.454849,
+  "dec": 76.939173,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 58.8,
+  "gal_b": 14.4
+ },
+ {
+  "name": "L1_196",
+  "ra": 330.273303,
+  "dec": 6.60098,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 17.5,
+  "gal_b": -36.8
+ },
+ {
+  "name": "L1_197",
+  "ra": 317.83318,
+  "dec": 31.38848,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 44.9,
+  "gal_b": -11.4
+ },
+ {
+  "name": "L1_198",
+  "ra": 101.554062,
+  "dec": -32.709598,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -55.5,
+  "gal_b": -15.3
+ },
+ {
+  "name": "L1_199",
+  "ra": 247.264125,
+  "dec": 13.040646,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 34.4,
+  "gal_b": 37.4
+ },
+ {
+  "name": "L1_200",
+  "ra": 300.526371,
+  "dec": -30.41694,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -9.7,
+  "gal_b": -27.6
+ },
+ {
+  "name": "L1_201",
+  "ra": 221.629484,
+  "dec": -0.916767,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 14.4,
+  "gal_b": 50.6
+ },
+ {
+  "name": "L1_202",
+  "ra": 211.759713,
+  "dec": -72.191782,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -54.0,
+  "gal_b": -10.2
+ },
+ {
+  "name": "L1_203",
+  "ra": 102.719655,
+  "dec": -24.662478,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -47.3,
+  "gal_b": -11.1
+ },
+ {
+  "name": "L1_204",
+  "ra": 27.342986,
+  "dec": 49.573041,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 35.4,
+  "gal_b": -12.2
+ },
+ {
+  "name": "L1_205",
+  "ra": 149.815393,
+  "dec": -35.493319,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -44.1,
+  "gal_b": 15.4
+ },
+ {
+  "name": "L1_206",
+  "ra": 56.619833,
+  "dec": -55.953966,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -71.1,
+  "gal_b": -47.5
+ },
+ {
+  "name": "L1_207",
+  "ra": 318.135112,
+  "dec": -21.694391,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -5.3,
+  "gal_b": -40.3
+ },
+ {
+  "name": "L1_208",
+  "ra": 287.719462,
+  "dec": 56.517344,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": 77.0,
+  "gal_b": 19.8
+ },
+ {
+  "name": "L1_209",
+  "ra": 125.388679,
+  "dec": 4.958355,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -14.1,
+  "gal_b": 22.3
+ },
+ {
+  "name": "L1_210",
+  "ra": 218.984218,
+  "dec": -76.023895,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -56.1,
+  "gal_b": -14.4
+ },
+ {
+  "name": "L1_211",
+  "ra": 87.918513,
+  "dec": -10.570118,
+  "kind": "lpv1",
+  "why": "single Gaia DR3 LPV (G amplitude >= 0.2) away from the Milky Way plane",
+  "beta": -34.0,
+  "gal_b": -18.0
+ },
+ {
+  "name": "G2_001",
+  "ra": 272.009167,
+  "dec": -43.705556,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6541 Vt=6.30 (Harris VII/202)",
+  "beta": -20.3,
+  "gal_b": -11.2
+ },
+ {
+  "name": "G2_002",
+  "ra": 254.287083,
+  "dec": -4.099444,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6254 (M 10) Vt=6.60 (Harris VII/202)",
+  "beta": 18.4,
+  "gal_b": 23.1
+ },
+ {
+  "name": "G2_003",
+  "ra": 251.810417,
+  "dec": -1.947778,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6218 (M 12) Vt=6.70 (Harris VII/202)",
+  "beta": 20.3,
+  "gal_b": 26.3
+ },
+ {
+  "name": "G2_004",
+  "ra": 255.657083,
+  "dec": -26.268056,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6273 (M 19) Vt=6.77 (Harris VII/202)",
+  "beta": -3.5,
+  "gal_b": 9.4
+ },
+ {
+  "name": "G2_005",
+  "ra": 276.137083,
+  "dec": -24.87,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6626 (M 28) Vt=6.79 (Harris VII/202)",
+  "beta": -1.5,
+  "gal_b": -5.6
+ },
+ {
+  "name": "G2_006",
+  "ra": 325.091667,
+  "dec": -23.179167,
+  "kind": "gc2",
+  "why": "globular cluster NGC 7099 (M 30) Vt=7.19 (Harris VII/202)",
+  "beta": -8.7,
+  "gal_b": -46.8
+ },
+ {
+  "name": "G2_007",
+  "ra": 186.439167,
+  "dec": -72.659167,
+  "kind": "gc2",
+  "why": "globular cluster NGC 4372 Vt=7.24 (Harris VII/202)",
+  "beta": -59.6,
+  "gal_b": -9.9
+ },
+ {
+  "name": "G2_008",
+  "ra": 244.260417,
+  "dec": -22.975,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6093 (M 80) Vt=7.33 (Harris VII/202)",
+  "beta": -1.6,
+  "gal_b": 19.5
+ },
+ {
+  "name": "G2_009",
+  "ra": 206.610417,
+  "dec": -51.373333,
+  "kind": "gc2",
+  "why": "globular cluster NGC 5286 Vt=7.34 (Harris VII/202)",
+  "beta": -37.3,
+  "gal_b": 10.6
+ },
+ {
+  "name": "G2_010",
+  "ra": 236.514583,
+  "dec": -37.786111,
+  "kind": "gc2",
+  "why": "globular cluster NGC 5986 Vt=7.52 (Harris VII/202)",
+  "beta": -17.5,
+  "gal_b": 13.3
+ },
+ {
+  "name": "G2_011",
+  "ra": 277.846667,
+  "dec": -32.348056,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6637 (M 69) Vt=7.64 (Harris VII/202)",
+  "beta": -9.1,
+  "gal_b": -10.3
+ },
+ {
+  "name": "G2_012",
+  "ra": 259.799167,
+  "dec": -18.516389,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6333 (M 9) Vt=7.72 (Harris VII/202)",
+  "beta": 4.6,
+  "gal_b": 10.7
+ },
+ {
+  "name": "G2_013",
+  "ra": 81.044167,
+  "dec": -24.524167,
+  "kind": "gc2",
+  "why": "globular cluster NGC 1904 (M 79) Vt=7.73 (Harris VII/202)",
+  "beta": -47.6,
+  "gal_b": -29.4
+ },
+ {
+  "name": "G2_014",
+  "ra": 271.835833,
+  "dec": -24.9975,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6544 Vt=7.77 (Harris VII/202)",
+  "beta": -1.6,
+  "gal_b": -2.2
+ },
+ {
+  "name": "G2_015",
+  "ra": 275.91875,
+  "dec": -30.361111,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6624 Vt=7.87 (Harris VII/202)",
+  "beta": -7.0,
+  "gal_b": -7.9
+ },
+ {
+  "name": "G2_016",
+  "ra": 280.802917,
+  "dec": -32.291944,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6681 (M 70) Vt=7.87 (Harris VII/202)",
+  "beta": -9.2,
+  "gal_b": -12.5
+ },
+ {
+  "name": "G2_017",
+  "ra": 261.371667,
+  "dec": -48.422778,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6352 Vt=7.96 (Harris VII/202)",
+  "beta": -25.2,
+  "gal_b": -7.2
+ },
+ {
+  "name": "G2_018",
+  "ra": 232.002083,
+  "dec": -50.672778,
+  "kind": "gc2",
+  "why": "globular cluster NGC 5927 Vt=8.01 (Harris VII/202)",
+  "beta": -30.7,
+  "gal_b": 4.9
+ },
+ {
+  "name": "G2_019",
+  "ra": 272.315,
+  "dec": -25.907778,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6553 Vt=8.06 (Harris VII/202)",
+  "beta": -2.5,
+  "gal_b": -3.0
+ },
+ {
+  "name": "G2_020",
+  "ra": 13.197917,
+  "dec": -26.59,
+  "kind": "gc2",
+  "why": "globular cluster NGC 288 Vt=8.09 (Harris VII/202)",
+  "beta": -29.5,
+  "gal_b": -89.4
+ },
+ {
+  "name": "G2_021",
+  "ra": 283.267917,
+  "dec": -8.706111,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6712 Vt=8.10 (Harris VII/202)",
+  "beta": 14.1,
+  "gal_b": -4.3
+ },
+ {
+  "name": "G2_022",
+  "ra": 298.442083,
+  "dec": 18.778333,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6838 (M 71) Vt=8.19 (Harris VII/202)",
+  "beta": 38.8,
+  "gal_b": -4.6
+ },
+ {
+  "name": "G2_023",
+  "ra": 257.543333,
+  "dec": -26.581667,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6293 Vt=8.22 (Harris VII/202)",
+  "beta": -3.6,
+  "gal_b": 7.8
+ },
+ {
+  "name": "G2_024",
+  "ra": 258.635417,
+  "dec": -29.462222,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6304 Vt=8.22 (Harris VII/202)",
+  "beta": -6.4,
+  "gal_b": 5.4
+ },
+ {
+  "name": "G2_025",
+  "ra": 260.895833,
+  "dec": -17.813056,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6356 Vt=8.25 (Harris VII/202)",
+  "beta": 5.4,
+  "gal_b": 10.2
+ },
+ {
+  "name": "G2_026",
+  "ra": 289.147917,
+  "dec": 30.184722,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6779 (M 56) Vt=8.27 (Harris VII/202)",
+  "beta": 51.8,
+  "gal_b": 8.3
+ },
+ {
+  "name": "G2_027",
+  "ra": 259.155833,
+  "dec": -28.14,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6316 Vt=8.43 (Harris VII/202)",
+  "beta": -5.1,
+  "gal_b": 5.8
+ },
+ {
+  "name": "G2_028",
+  "ra": 229.352083,
+  "dec": -21.010278,
+  "kind": "gc2",
+  "why": "globular cluster NGC 5897 Vt=8.53 (Harris VII/202)",
+  "beta": -2.7,
+  "gal_b": 30.3
+ },
+ {
+  "name": "G2_029",
+  "ra": 269.758333,
+  "dec": -44.265,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6496 Vt=8.54 (Harris VII/202)",
+  "beta": -20.8,
+  "gal_b": -10.0
+ },
+ {
+  "name": "G2_030",
+  "ra": 273.412083,
+  "dec": -31.826389,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6569 Vt=8.55 (Harris VII/202)",
+  "beta": -8.4,
+  "gal_b": -6.7
+ },
+ {
+  "name": "G2_031",
+  "ra": 278.940417,
+  "dec": -32.990278,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6652 Vt=8.62 (Harris VII/202)",
+  "beta": -9.8,
+  "gal_b": -11.4
+ },
+ {
+  "name": "G2_032",
+  "ra": 256.12,
+  "dec": -24.764722,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6284 Vt=8.83 (Harris VII/202)",
+  "beta": -1.9,
+  "gal_b": 9.9
+ },
+ {
+  "name": "G2_033",
+  "ra": 287.800417,
+  "dec": 1.030556,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6760 Vt=8.88 (Harris VII/202)",
+  "beta": 23.3,
+  "gal_b": -3.9
+ },
+ {
+  "name": "G2_034",
+  "ra": 246.918333,
+  "dec": -38.848889,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6139 Vt=8.99 (Harris VII/202)",
+  "beta": -16.9,
+  "gal_b": 6.9
+ },
+ {
+  "name": "G2_035",
+  "ra": 246.80875,
+  "dec": -26.024722,
+  "kind": "gc2",
+  "why": "globular cluster NGC 6144 Vt=9.01 (Harris VII/202)",
+  "beta": -4.2,
+  "gal_b": 15.7
+ },
+ {
+  "name": "RN_001",
+  "ra": 305.839494,
+  "dec": 27.962553,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 45.6,
+  "gal_b": -5.3
+ },
+ {
+  "name": "RN_002",
+  "ra": 171.333203,
+  "dec": 9.683696,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 5.5,
+  "gal_b": 63.2
+ },
+ {
+  "name": "RN_003",
+  "ra": 359.336524,
+  "dec": -50.630042,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -44.9,
+  "gal_b": -64.3
+ },
+ {
+  "name": "RN_004",
+  "ra": 359.800507,
+  "dec": -57.25303,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -50.4,
+  "gal_b": -58.5
+ },
+ {
+  "name": "RN_005",
+  "ra": 145.022208,
+  "dec": -28.71548,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -39.8,
+  "gal_b": 17.7
+ },
+ {
+  "name": "RN_006",
+  "ra": 280.0187,
+  "dec": 47.138497,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 69.9,
+  "gal_b": 21.4
+ },
+ {
+  "name": "RN_007",
+  "ra": 111.977697,
+  "dec": -44.944577,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -65.4,
+  "gal_b": -12.8
+ },
+ {
+  "name": "RN_008",
+  "ra": 127.24529,
+  "dec": -39.642719,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -56.0,
+  "gal_b": -0.5
+ },
+ {
+  "name": "RN_009",
+  "ra": 128.598641,
+  "dec": 36.175303,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 16.9,
+  "gal_b": 35.5
+ },
+ {
+  "name": "RN_010",
+  "ra": 204.408593,
+  "dec": 23.426852,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 31.0,
+  "gal_b": 78.9
+ },
+ {
+  "name": "RN_011",
+  "ra": 233.130979,
+  "dec": 11.031517,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 29.2,
+  "gal_b": 48.9
+ },
+ {
+  "name": "RN_012",
+  "ra": 62.484829,
+  "dec": 8.263082,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -12.5,
+  "gal_b": -30.3
+ },
+ {
+  "name": "RN_013",
+  "ra": 327.463724,
+  "dec": -54.798828,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -38.8,
+  "gal_b": -47.1
+ },
+ {
+  "name": "RN_014",
+  "ra": 287.144953,
+  "dec": -35.179038,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -12.6,
+  "gal_b": -18.5
+ },
+ {
+  "name": "RN_015",
+  "ra": 143.70201,
+  "dec": -19.416222,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -31.8,
+  "gal_b": 23.4
+ },
+ {
+  "name": "RN_016",
+  "ra": 4.716177,
+  "dec": -83.530006,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -66.3,
+  "gal_b": -33.5
+ },
+ {
+  "name": "RN_017",
+  "ra": 148.838617,
+  "dec": -43.311495,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -51.2,
+  "gal_b": 8.8
+ },
+ {
+  "name": "RN_018",
+  "ra": 6.662355,
+  "dec": -35.210715,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -34.5,
+  "gal_b": -80.3
+ },
+ {
+  "name": "RN_019",
+  "ra": 86.238173,
+  "dec": -31.143921,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -54.5,
+  "gal_b": -27.0
+ },
+ {
+  "name": "RN_020",
+  "ra": 359.289303,
+  "dec": -17.761668,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -16.0,
+  "gal_b": -74.4
+ },
+ {
+  "name": "RN_021",
+  "ra": 76.742796,
+  "dec": 37.103927,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 14.2,
+  "gal_b": -2.1
+ },
+ {
+  "name": "RN_022",
+  "ra": 260.780305,
+  "dec": -34.473995,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -11.3,
+  "gal_b": 1.0
+ },
+ {
+  "name": "RN_023",
+  "ra": 332.607634,
+  "dec": 22.872882,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 31.7,
+  "gal_b": -26.7
+ },
+ {
+  "name": "RN_024",
+  "ra": 113.011556,
+  "dec": -31.33212,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -52.2,
+  "gal_b": -5.9
+ },
+ {
+  "name": "RN_025",
+  "ra": 307.367186,
+  "dec": -25.191321,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -6.0,
+  "gal_b": -31.9
+ },
+ {
+  "name": "RN_026",
+  "ra": 41.745082,
+  "dec": 42.889697,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 25.5,
+  "gal_b": -15.1
+ },
+ {
+  "name": "RN_027",
+  "ra": 165.288112,
+  "dec": 66.739817,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 53.4,
+  "gal_b": 46.9
+ },
+ {
+  "name": "RN_028",
+  "ra": 48.860975,
+  "dec": 25.13883,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 6.8,
+  "gal_b": -27.3
+ },
+ {
+  "name": "RN_029",
+  "ra": 120.534654,
+  "dec": -8.80502,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -28.6,
+  "gal_b": 11.4
+ },
+ {
+  "name": "RN_030",
+  "ra": 64.350994,
+  "dec": -17.48243,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -38.1,
+  "gal_b": -41.7
+ },
+ {
+  "name": "RN_031",
+  "ra": 169.134895,
+  "dec": -5.213764,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -9.1,
+  "gal_b": 50.4
+ },
+ {
+  "name": "RN_032",
+  "ra": 252.212025,
+  "dec": -8.37232,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 14.0,
+  "gal_b": 22.5
+ },
+ {
+  "name": "RN_033",
+  "ra": 65.606479,
+  "dec": 55.746317,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 33.7,
+  "gal_b": 4.2
+ },
+ {
+  "name": "RN_034",
+  "ra": 232.086238,
+  "dec": -7.953917,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 10.6,
+  "gal_b": 38.3
+ },
+ {
+  "name": "RN_035",
+  "ra": 187.931479,
+  "dec": 34.898655,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 34.7,
+  "gal_b": 81.2
+ },
+ {
+  "name": "RN_036",
+  "ra": 63.622938,
+  "dec": 45.202269,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 23.6,
+  "gal_b": -4.2
+ },
+ {
+  "name": "RN_037",
+  "ra": 198.281072,
+  "dec": 83.31895,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 67.8,
+  "gal_b": 33.8
+ },
+ {
+  "name": "RN_038",
+  "ra": 17.385816,
+  "dec": 82.830571,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 63.6,
+  "gal_b": 20.0
+ },
+ {
+  "name": "RN_039",
+  "ra": 314.332817,
+  "dec": 61.008429,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": 70.1,
+  "gal_b": 10.0
+ },
+ {
+  "name": "RN_040",
+  "ra": 158.613211,
+  "dec": 8.031169,
+  "kind": "rand",
+  "why": "uniform random sky (steady stars, all colours)",
+  "beta": -0.9,
+  "gal_b": 52.4
+ }
+]

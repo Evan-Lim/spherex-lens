@@ -1,0 +1,16 @@
+{
+ "tag": "v15_wr300_wg2_wo1_l7_n300_cnn_s5",
+ "real_variables_caught": 0.0,
+ "n_var": 14,
+ "gaia_var_caught": 0.0,
+ "vsx_caught": 0.0,
+ "real_sky_asteroids_caught": null,
+ "n_real_sky_asteroids": 0,
+ "realistic_asteroids_caught": 0.90446735395189,
+ "fa_steady": 0.01529051987767584,
+ "fa_glitch_production_like": 0.006460631706211274,
+ "fa_glitch_all": 0.007648531755064876,
+ "sim_real_caught": 0.9517118543439541,
+ "ece_real_sky": 0.043705427390471445,
+ "PASS": false
+}

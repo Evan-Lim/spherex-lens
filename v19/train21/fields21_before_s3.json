@@ -1,0 +1,650 @@
+[
+ {
+  "name": "LPV_01",
+  "ra": 252.91162642851,
+  "dec": -34.53601504463,
+  "kind": "lpv",
+  "why": "Gaia DR3 6025947147652871296 LPV G=13.9 BP-RP=4.9 amp=1.12 P=247d",
+  "beta": -11.9,
+  "gal_b": 6.2
+ },
+ {
+  "name": "LPV_02",
+  "ra": 95.0892738051,
+  "dec": 35.3723585991,
+  "kind": "lpv",
+  "why": "Gaia DR3 3452728508518572160 LPV G=15.4 BP-RP=5.9 amp=1.33 P=429d",
+  "beta": 12.0,
+  "gal_b": 9.5
+ },
+ {
+  "name": "LPV_03",
+  "ra": 251.73989302728,
+  "dec": -36.39410817583,
+  "kind": "lpv",
+  "why": "Gaia DR3 6019729546806892160 LPV G=14.3 BP-RP=5.9 amp=1.14 P=303d",
+  "beta": -13.9,
+  "gal_b": 5.7
+ },
+ {
+  "name": "LPV_04",
+  "ra": 269.0185998907,
+  "dec": -20.86273661927,
+  "kind": "lpv",
+  "why": "Gaia DR3 4071047118853406208 LPV G=15.2 BP-RP=6.1 amp=1.01 P=363d",
+  "beta": 2.6,
+  "gal_b": 2.1
+ },
+ {
+  "name": "LPV_05",
+  "ra": 280.54941799445,
+  "dec": -10.28055110266,
+  "kind": "lpv",
+  "why": "Gaia DR3 4107140439055364992 LPV G=16.3 BP-RP=5.9 amp=1.15 P=347d",
+  "beta": 12.8,
+  "gal_b": -2.6
+ },
+ {
+  "name": "LPV_06",
+  "ra": 9.6156684484,
+  "dec": -4.35460709277,
+  "kind": "lpv",
+  "why": "Gaia DR3 2527577743912685952 LPV G=14.7 BP-RP=2.2 amp=0.55 P=126d",
+  "beta": -7.8,
+  "gal_b": -67.0
+ },
+ {
+  "name": "LPV_07",
+  "ra": 277.98707674078,
+  "dec": -29.69982492843,
+  "kind": "lpv",
+  "why": "Gaia DR3 4047867764442886784 LPV G=14.0 BP-RP=5.5 amp=1.38 P=347d",
+  "beta": -6.5,
+  "gal_b": -9.2
+ },
+ {
+  "name": "LPV_08",
+  "ra": 294.20715684528,
+  "dec": -7.23722789843,
+  "kind": "lpv",
+  "why": "Gaia DR3 4207144290070017920 LPV G=16.1 BP-RP=3.4 amp=0.85 P=247d",
+  "beta": 14.1,
+  "gal_b": -13.4
+ },
+ {
+  "name": "LPV_09",
+  "ra": 224.39374962747,
+  "dec": -47.34824981675,
+  "kind": "lpv",
+  "why": "Gaia DR3 5906563996140536448 LPV G=14.2 BP-RP=4.8 amp=1.27 P=252d",
+  "beta": -29.1,
+  "gal_b": 10.3
+ },
+ {
+  "name": "LPV_10",
+  "ra": 258.35011050108,
+  "dec": -39.27775437999,
+  "kind": "lpv",
+  "why": "Gaia DR3 5972297096266597248 LPV G=16.2 BP-RP=7.2 amp=0.46 P=465d",
+  "beta": -16.2,
+  "gal_b": -0.2
+ },
+ {
+  "name": "LPV_11",
+  "ra": 279.58688971161,
+  "dec": -40.63535603509,
+  "kind": "lpv",
+  "why": "Gaia DR3 6722735669320612352 LPV G=14.6 BP-RP=6.7 amp=0.84 P=578d",
+  "beta": -17.4,
+  "gal_b": -15.0
+ },
+ {
+  "name": "LPV_12",
+  "ra": 248.57140819735,
+  "dec": -41.56278114118,
+  "kind": "lpv",
+  "why": "Gaia DR3 5968745261353216256 LPV G=15.9 BP-RP=5.9 amp=1.23 P=387d",
+  "beta": -19.4,
+  "gal_b": 4.2
+ },
+ {
+  "name": "LPV_13",
+  "ra": 287.87705259164,
+  "dec": 6.66720111366,
+  "kind": "lpv",
+  "why": "Gaia DR3 4306102535622736256 LPV G=17.4 BP-RP=5.9 amp=0.44 P=245d",
+  "beta": 28.9,
+  "gal_b": -1.4
+ },
+ {
+  "name": "LPV_14",
+  "ra": 270.61535068089,
+  "dec": 2.50947354899,
+  "kind": "lpv",
+  "why": "Gaia DR3 4468525623065551232 LPV G=14.0 BP-RP=5.0 amp=1.37 P=374d",
+  "beta": 25.9,
+  "gal_b": 12.0
+ },
+ {
+  "name": "LPV_15",
+  "ra": 276.12476969596,
+  "dec": 1.12287482913,
+  "kind": "lpv",
+  "why": "Gaia DR3 4276389058485621888 LPV G=16.0 BP-RP=6.5 amp=1.72 P=388d",
+  "beta": 24.4,
+  "gal_b": 6.5
+ },
+ {
+  "name": "LPV_16",
+  "ra": 290.77820219473,
+  "dec": -2.06133122036,
+  "kind": "lpv",
+  "why": "Gaia DR3 4214689173232154624 LPV G=13.5 BP-RP=4.0 amp=0.97 P=202d",
+  "beta": 19.8,
+  "gal_b": -8.0
+ },
+ {
+  "name": "LPV_17",
+  "ra": 304.22380657204,
+  "dec": 27.50637008448,
+  "kind": "lpv",
+  "why": "Gaia DR3 1836185590937341568 LPV G=13.7 BP-RP=5.9 amp=1.01 P=305d",
+  "beta": 45.7,
+  "gal_b": -4.4
+ },
+ {
+  "name": "LPV_18",
+  "ra": 274.49689988232,
+  "dec": 25.18095824934,
+  "kind": "lpv",
+  "why": "Gaia DR3 4578935866303878272 LPV G=13.9 BP-RP=4.3 amp=0.69 P=217d",
+  "beta": 48.5,
+  "gal_b": 18.1
+ },
+ {
+  "name": "LPV_19",
+  "ra": 231.11731260795,
+  "dec": -67.39837779337,
+  "kind": "lpv",
+  "why": "Gaia DR3 5823605740756443008 LPV G=14.3 BP-RP=5.6 amp=1.18 P=337d",
+  "beta": -46.7,
+  "gal_b": -8.8
+ },
+ {
+  "name": "LPV_20",
+  "ra": 338.69881950412,
+  "dec": 35.75019029063,
+  "kind": "lpv",
+  "why": "Gaia DR3 1904229933152090496 LPV G=14.2 BP-RP=2.3 amp=0.71 P=137d",
+  "beta": 40.8,
+  "gal_b": -19.3
+ },
+ {
+  "name": "LPV_21",
+  "ra": 291.36438013719,
+  "dec": 13.80789277262,
+  "kind": "lpv",
+  "why": "Gaia DR3 4319570006855089408 LPV G=13.4 BP-RP=7.1 amp=0.39 P=418d",
+  "beta": 35.4,
+  "gal_b": -1.1
+ },
+ {
+  "name": "LPV_22",
+  "ra": 305.76376737641,
+  "dec": 31.64785185075,
+  "kind": "lpv",
+  "why": "Gaia DR3 1862080842120245120 LPV G=15.0 BP-RP=3.7 amp=1.14 P=277d",
+  "beta": 49.1,
+  "gal_b": -3.2
+ },
+ {
+  "name": "LPV_23",
+  "ra": 289.41506937026,
+  "dec": 13.68050676947,
+  "kind": "lpv",
+  "why": "Gaia DR3 4319447239517117952 LPV G=15.7 BP-RP=7.0 amp=1.12 P=379d",
+  "beta": 35.6,
+  "gal_b": 0.5
+ },
+ {
+  "name": "LPV_24",
+  "ra": 306.57603766813,
+  "dec": 23.2198025865,
+  "kind": "lpv",
+  "why": "Gaia DR3 1830852237976739328 LPV G=14.7 BP-RP=6.6 amp=1.25 P=451d",
+  "beta": 40.9,
+  "gal_b": -8.6
+ },
+ {
+  "name": "LPV_25",
+  "ra": 331.09099093378,
+  "dec": 64.1783930398,
+  "kind": "lpv",
+  "why": "Gaia DR3 2218066698169088640 LPV G=13.6 BP-RP=5.4 amp=1.02 P=350d",
+  "beta": 65.5,
+  "gal_b": 7.0
+ },
+ {
+  "name": "LPV_26",
+  "ra": 354.45567944967,
+  "dec": 56.43507270295,
+  "kind": "lpv",
+  "why": "Gaia DR3 1997841867811422720 LPV G=13.1 BP-RP=5.1 amp=1.05 P=255d",
+  "beta": 51.8,
+  "gal_b": -5.0
+ },
+ {
+  "name": "LPV_27",
+  "ra": 214.61949065885,
+  "dec": -75.26863283972,
+  "kind": "lpv",
+  "why": "Gaia DR3 5790138114314542336 LPV G=14.3 BP-RP=4.7 amp=1.23 P=463d",
+  "beta": -56.1,
+  "gal_b": -13.3
+ },
+ {
+  "name": "LPV_28",
+  "ra": 151.24151765229,
+  "dec": -70.23767436683,
+  "kind": "lpv",
+  "why": "Gaia DR3 5242833631542994816 LPV G=14.7 BP-RP=3.0 amp=0.39 P=287d",
+  "beta": -68.1,
+  "gal_b": -11.8
+ },
+ {
+  "name": "LPV_29",
+  "ra": 154.20927918415,
+  "dec": -55.15360958759,
+  "kind": "lpv",
+  "why": "Gaia DR3 5355236980141189248 LPV G=13.5 BP-RP=6.5 amp=1.18 P=343d",
+  "beta": -58.4,
+  "gal_b": 1.3
+ },
+ {
+  "name": "LPV_30",
+  "ra": 119.30050621182,
+  "dec": -36.84891263174,
+  "kind": "lpv",
+  "why": "Gaia DR3 5545079203232483200 LPV G=13.0 BP-RP=6.1 amp=1.09 P=356d",
+  "beta": -55.9,
+  "gal_b": -4.1
+ },
+ {
+  "name": "LPV_31",
+  "ra": 344.17894544683,
+  "dec": 69.42245767966,
+  "kind": "lpv",
+  "why": "Gaia DR3 2225575159992338560 LPV G=17.0 BP-RP=4.8 amp=0.69 P=443d",
+  "beta": 63.8,
+  "gal_b": 8.8
+ },
+ {
+  "name": "LPV_32",
+  "ra": 323.83156649353,
+  "dec": 52.75557733927,
+  "kind": "lpv",
+  "why": "Gaia DR3 2172611135135612800 LPV G=14.0 BP-RP=4.5 amp=0.68 P=473d",
+  "beta": 60.7,
+  "gal_b": 0.6
+ },
+ {
+  "name": "LPV_33",
+  "ra": 119.51194703301,
+  "dec": -71.79555368701,
+  "kind": "lpv",
+  "why": "Gaia DR3 5269288809013094400 LPV G=15.3 BP-RP=2.2 amp=0.42 P=131d",
+  "beta": -78.4,
+  "gal_b": -20.7
+ },
+ {
+  "name": "LPV_34",
+  "ra": 308.33196089142,
+  "dec": 59.11799170426,
+  "kind": "lpv",
+  "why": "Gaia DR3 2194384832611173760 LPV G=15.0 BP-RP=5.8 amp=1.06 P=360d",
+  "beta": 71.4,
+  "gal_b": 11.2
+ },
+ {
+  "name": "LPV_35",
+  "ra": 140.36196403812,
+  "dec": -68.08235538165,
+  "kind": "lpv",
+  "why": "Gaia DR3 5247016998404956416 LPV G=13.5 BP-RP=4.8 amp=1.23 P=251d",
+  "beta": -71.1,
+  "gal_b": -12.8
+ },
+ {
+  "name": "LPV_36",
+  "ra": 317.96127678765,
+  "dec": 67.68973824463,
+  "kind": "lpv",
+  "why": "Gaia DR3 2221956426705866112 LPV G=13.5 BP-RP=5.0 amp=0.98 P=273d",
+  "beta": 71.8,
+  "gal_b": 13.2
+ },
+ {
+  "name": "LPV_37",
+  "ra": 293.41866521313,
+  "dec": 53.39182350775,
+  "kind": "lpv",
+  "why": "Gaia DR3 2136858517386965760 LPV G=14.1 BP-RP=5.6 amp=1.32 P=367d",
+  "beta": 72.6,
+  "gal_b": 15.6
+ },
+ {
+  "name": "LPV_38",
+  "ra": 75.47417188285,
+  "dec": -58.48734499778,
+  "kind": "lpv",
+  "why": "Gaia DR3 4762261734965995776 LPV G=15.3 BP-RP=2.0 amp=0.43 P=133d",
+  "beta": -79.6,
+  "gal_b": -37.1
+ },
+ {
+  "name": "LPV_39",
+  "ra": 86.57407931948,
+  "dec": -78.46814148722,
+  "kind": "lpv",
+  "why": "Gaia DR3 4623722685751119360 LPV G=15.8 BP-RP=2.5 amp=0.39 P=251d",
+  "beta": -78.1,
+  "gal_b": -29.8
+ },
+ {
+  "name": "LPV_40",
+  "ra": 102.18770728945,
+  "dec": -66.42609757466,
+  "kind": "lpv",
+  "why": "Gaia DR3 5281962432871229696 LPV G=15.0 BP-RP=2.3 amp=0.83 P=186d",
+  "beta": -85.1,
+  "gal_b": -25.0
+ },
+ {
+  "name": "YSO_01",
+  "ra": 52.31403244215555,
+  "dec": 31.374663671460002,
+  "kind": "yso",
+  "why": "NGC1333: 9 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 12.1,
+  "gal_b": -20.4
+ },
+ {
+  "name": "YSO_02",
+  "ra": 56.17118949677289,
+  "dec": 32.117362387119336,
+  "kind": "yso",
+  "why": "IC348: 45 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 12.0,
+  "gal_b": -17.8
+ },
+ {
+  "name": "YSO_03",
+  "ra": 64.79080610832666,
+  "dec": 28.38040623079,
+  "kind": "yso",
+  "why": "Taurus_L1495: 3 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 6.9,
+  "gal_b": -15.4
+ },
+ {
+  "name": "YSO_04",
+  "ra": 100.23953089809973,
+  "dec": 9.892549067899706,
+  "kind": "yso",
+  "why": "NGC2264: 34 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -13.2,
+  "gal_b": 2.2
+ },
+ {
+  "name": "YSO_05",
+  "ra": 91.95030385320439,
+  "dec": -6.293742953583125,
+  "kind": "yso",
+  "why": "MonR2: 16 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -29.7,
+  "gal_b": -12.6
+ },
+ {
+  "name": "YSO_06",
+  "ra": 86.68852047919636,
+  "dec": 0.06920424775454545,
+  "kind": "yso",
+  "why": "NGC2068: 11 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -23.3,
+  "gal_b": -14.3
+ },
+ {
+  "name": "YSO_07",
+  "ra": 84.71729164205165,
+  "dec": -7.0170905143199995,
+  "kind": "yso",
+  "why": "L1641: 6 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -30.3,
+  "gal_b": -19.3
+ },
+ {
+  "name": "YSO_08",
+  "ra": 277.4279005053578,
+  "dec": 1.1250453286788888,
+  "kind": "yso",
+  "why": "Serpens: 9 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": 24.4,
+  "gal_b": 5.3
+ },
+ {
+  "name": "YSO_09",
+  "ra": 285.33385608029397,
+  "dec": -37.013312303701994,
+  "kind": "yso",
+  "why": "CrA: 5 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -14.2,
+  "gal_b": -17.8
+ },
+ {
+  "name": "YSO_10",
+  "ra": 242.1230397538727,
+  "dec": -39.061720037751336,
+  "kind": "yso",
+  "why": "Lupus3: 15 Gaia DR3 YSOs in a 0.12 deg cell",
+  "beta": -17.8,
+  "gal_b": 9.4
+ },
+ {
+  "name": "BLZ_01",
+  "ra": 211.21204166666664,
+  "dec": 4.033938888888889,
+  "kind": "blazar",
+  "why": "5BZB J1404+0402 BL Lac R=16.3",
+  "beta": 15.7,
+  "gal_b": 61.0
+ },
+ {
+  "name": "BLZ_02",
+  "ra": 235.06533333333329,
+  "dec": 81.91821944444445,
+  "kind": "blazar",
+  "why": "5BZB J1540+8155 BL Lac R=15.8",
+  "beta": 72.6,
+  "gal_b": 33.0
+ },
+ {
+  "name": "BLZ_03",
+  "ra": 70.322,
+  "dec": -43.22877777777778,
+  "kind": "blazar",
+  "why": "5BZQ J0441-4313 QSO RLoud flat radio sp. R=14.8",
+  "beta": -64.3,
+  "gal_b": -41.4
+ },
+ {
+  "name": "BLZ_04",
+  "ra": 180.76458333333332,
+  "dec": 60.521969444444444,
+  "kind": "blazar",
+  "why": "5BZB J1203+6031 BL Lac R=15.3",
+  "beta": 53.3,
+  "gal_b": 55.6
+ },
+ {
+  "name": "BLZ_05",
+  "ra": 217.13604166666664,
+  "dec": 42.67238888888889,
+  "kind": "blazar",
+  "why": "5BZB J1428+4240 BL Lac R=16.2",
+  "beta": 53.0,
+  "gal_b": 64.9
+ },
+ {
+  "name": "BLZ_06",
+  "ra": 184.46699999999998,
+  "dec": 30.11682777777778,
+  "kind": "blazar",
+  "why": "5BZB J1217+3007 BL Lac R=15.3",
+  "beta": 29.2,
+  "gal_b": 82.1
+ },
+ {
+  "name": "BLZ_07",
+  "ra": 291.263375,
+  "dec": -10.303497222222223,
+  "kind": "blazar",
+  "why": "5BZB J1925-1018 BL Lac Candidate R=14.6",
+  "beta": 11.6,
+  "gal_b": -12.1
+ },
+ {
+  "name": "BLZ_08",
+  "ra": 138.2507083333333,
+  "dec": -21.055808333333335,
+  "kind": "blazar",
+  "why": "5BZB J0913-2103 BL Lac R=15.2",
+  "beta": -35.2,
+  "gal_b": 18.5
+ },
+ {
+  "name": "NEP_01",
+  "ra": 277.019088491346,
+  "dec": 67.493081031958,
+  "kind": "nep",
+  "why": "weighted 9 Gaia DR3 variables in a 0.12 deg cell, 2.9 deg from the NEP",
+  "beta": 87.1,
+  "gal_b": 27.1
+ },
+ {
+  "name": "NEP_02",
+  "ra": 278.4643236893888,
+  "dec": 65.91955111301249,
+  "kind": "nep",
+  "why": "weighted 8 Gaia DR3 variables in a 0.12 deg cell, 3.5 deg from the NEP",
+  "beta": 86.5,
+  "gal_b": 26.4
+ },
+ {
+  "name": "NEP_03",
+  "ra": 277.01666143477996,
+  "dec": 66.400838611745,
+  "kind": "nep",
+  "why": "weighted 8 Gaia DR3 variables in a 0.12 deg cell, 2.8 deg from the NEP",
+  "beta": 87.2,
+  "gal_b": 27.0
+ },
+ {
+  "name": "NEP_04",
+  "ra": 277.2870881264034,
+  "dec": 65.44470372647,
+  "kind": "nep",
+  "why": "weighted 7 Gaia DR3 variables in a 0.12 deg cell, 3.2 deg from the NEP",
+  "beta": 86.8,
+  "gal_b": 26.8
+ },
+ {
+  "name": "GC_01",
+  "ra": 201.69125,
+  "dec": -47.476944,
+  "kind": "gc",
+  "why": "globular cluster NGC 5139 (omega Cen) Vt=3.68 r_core=2.58' r_half=4.18' (Harris VII/202)",
+  "beta": -35.2,
+  "gal_b": 15.0
+ },
+ {
+  "name": "GC_02",
+  "ra": 287.715833,
+  "dec": -59.981944,
+  "kind": "gc",
+  "why": "globular cluster NGC 6752 Vt=5.40 r_core=0.17' r_half=2.34' (Harris VII/202)",
+  "beta": -37.2,
+  "gal_b": -25.6
+ },
+ {
+  "name": "GC_03",
+  "ra": 229.640833,
+  "dec": 2.082778,
+  "kind": "gc",
+  "why": "globular cluster NGC 5904 (M 5) Vt=5.65 r_core=0.40' r_half=2.11' (Harris VII/202)",
+  "beta": 19.6,
+  "gal_b": 46.8
+ },
+ {
+  "name": "GC_04",
+  "ra": 265.172083,
+  "dec": -53.673611,
+  "kind": "gc",
+  "why": "globular cluster NGC 6397 Vt=5.73 r_core=0.05' r_half=2.33' (Harris VII/202)",
+  "beta": -30.3,
+  "gal_b": -12.0
+ },
+ {
+  "name": "GC_05",
+  "ra": 250.422917,
+  "dec": 36.460278,
+  "kind": "gc",
+  "why": "globular cluster NGC 6205 (M 13) Vt=5.78 r_core=0.88' r_half=1.49' (Harris VII/202)",
+  "beta": 57.8,
+  "gal_b": 40.9
+ },
+ {
+  "name": "GC_06",
+  "ra": 205.546667,
+  "dec": 28.375556,
+  "kind": "gc",
+  "why": "globular cluster NGC 5272 (M 3) Vt=6.19 r_core=0.50' r_half=1.12' (Harris VII/202)",
+  "beta": 35.9,
+  "gal_b": 78.7
+ },
+ {
+  "name": "GC_07",
+  "ra": 138.010833,
+  "dec": -64.863056,
+  "kind": "gc",
+  "why": "globular cluster NGC 2808 Vt=6.20 r_core=0.26' r_half=0.76' (Harris VII/202)",
+  "beta": -70.7,
+  "gal_b": -11.2
+ },
+ {
+  "name": "GC_08",
+  "ra": 255.3025,
+  "dec": -30.112222,
+  "kind": "gc",
+  "why": "globular cluster NGC 6266 (M 62) Vt=6.45 r_core=0.18' r_half=1.23' (Harris VII/202)",
+  "beta": -7.3,
+  "gal_b": 7.3
+ },
+ {
+  "name": "GC_09",
+  "ra": 264.070833,
+  "dec": -44.735,
+  "kind": "gc",
+  "why": "globular cluster NGC 6388 Vt=6.72 r_core=0.12' r_half=0.67' (Harris VII/202)",
+  "beta": -21.4,
+  "gal_b": -6.7
+ },
+ {
+  "name": "GC_10",
+  "ra": 154.403333,
+  "dec": -46.411111,
+  "kind": "gc",
+  "why": "globular cluster NGC 3201 Vt=6.75 r_core=1.45' r_half=2.68' (Harris VII/202)",
+  "beta": -51.5,
+  "gal_b": 8.6
+ }
+]

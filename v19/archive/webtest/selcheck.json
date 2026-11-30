@@ -1,0 +1,7 @@
+{
+ "top10_train_rows": 838,
+ "adv_auc_top10": 0.461,
+ "adv_auc_top10_without_snr": 0.439,
+ "web_snr_median": 60.777748107910156,
+ "train_top10_snr_median": 42.56480407714844
+}

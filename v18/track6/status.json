@@ -1,0 +1,7 @@
+{"track":6,"updated":"2026-11-23T18:00","state":"COMPLETE",
+ "milestones":{"rubin_access_found":"done (Fink LSST REST, ALeRCE TAP, ANTARES REST: anonymous)","rubin_star_queries":"done: 0/143 labelled positions have Rubin alerts within 3 arcsec; 0 contemporaneous","rubin_crossmatch_csv":"done",
+  "ztf_bonus":"done: ZTF alert photometry exists for 23 labelled stars but 0 rows have ZTF data within +-10 d of BOTH visits",
+  "kaggle_search":"done: no relevant dataset downloadable without login; nothing downloaded","ogle_catalog_download":"done (incl. OGLE-IV bulge ecl 733k)",
+  "ogle_light_curves":"done: 1199 in-patch light curves (priority set), 1177 stars fitted","ogle_in_patches":"FINAL (v1): 4850 stars / 16 patches, LC-based where available",
+  "type_map":"done","ir_priors":"done","realexam7_xmatch":"done (2 and 4 arcsec)","summary":"in final reply (report-file writes blocked for subagents)"},
+ "files":["track6/rubin_crossmatch.csv","track6/ogle_in_patches.csv","track6/ogle/ogle_in_patches_epochs.csv.gz","track6/ogle/ogle_pair_predictions.csv","track6/type_map.csv","track6/ir_amplitude_priors.csv","track6/ogle_realexam7_xmatch.csv","track6/ogle_realexam7_xmatch_r4.csv","track6/kaggle_candidates.csv"]}

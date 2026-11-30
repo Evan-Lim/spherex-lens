@@ -1,0 +1,165 @@
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · v19 results · 26 Nov 2026</div>
+  <h1>v19: the Accuracy numbers, fixed and re-measured</h1>
+  <p class="lede sub">What v19 changed in the detection system, the test, the sorting rules and the model, measured against every problem in the Accuracy audit (P1–P17, plus two found on the way). All code changes are in your working copy, tested, and not committed.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p><b>The Accuracy page now measures what a visitor sees, and the model's check cuts the fakes from 11.0 to 0.57 per field.</b> The page used to report 1.89 fake candidates per field, but it counted only one label and compared images in a way the website never does. Measured the website's way, it is 11.0 before the model's check and 0.57 after it.</p>
+    <p><b>The test is honest now.</b></p>
+    <ul>
+      <li><b>Same difficulty everywhere:</b> "S/N 10" reads 9–11 in every field (it was 2–670).</li>
+      <li><b>Impossible cases split out:</b> sources SPHEREx physically can't see are reported on their own.</li>
+      <li><b>Of sources it can see:</b> the pipeline finds 89.4%.</li>
+      <li><b>Real movers:</b> the answer key now includes 7, and 4 are found.</li>
+    </ul>
+    <p><b>The website keeps the v18 model.</b> A candidate model was trained on more data and rejected: at equal fake rates it doesn't beat v18 on real changes. It gets no version number; the next attempt continues under v19. The new data added fakes and synthetic sources, not new kinds of real change. The measured gap is clear: v18 keeps 94% of real changes in the LMC but only 59% elsewhere.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The four Accuracy numbers, before and after</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Number</th><th class="r">Old page</th><th class="r">v19 (honest)</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td>Fake candidates per field</td><td class="num r">1.89</td><td class="num r"><b>11.0</b> → <b>0.57</b> after the model's check</td><td>Counts every label the website shows as new (P1), comparing the way the website does (P3); the model's check measured on top (P2).</td></tr>
+      <tr><td>Raw false alarms per field</td><td class="num r">59.1</td><td class="num r">34.0 (95% range 28.5–39.8)</td><td>Website-mode comparison instead of 1 image against 1 (P3).</td></tr>
+      <tr><td>Planted sources found</td><td class="num r">67.3%</td><td class="num r"><b>89.4%</b> of findable (4,450 / 4,980)</td><td>S/N means the same in every field (P5). Movers too slow for SPHEREx (8.8% found) and sources planted under the cut (4.7%) are now separate rows (P6).</td></tr>
+      <tr><td>Known variables seen</td><td class="num r">7% (100)</td><td class="num r" id="p8-cell">≥ 13% (131). ATLAS could check 30: 28 steady, 2 changed (both missed); too few for a rate</td><td>Each star labelled changed / steady / unknown from ATLAS light curves at the SPHEREx dates (P8).</td></tr>
+      <tr><td>Real movers in the answer key</td><td class="num r">0</td><td class="num r"><b>7, of which 4 found</b></td><td>The field's own target star, and 6 extra fast-star fields (P7).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Measured on the 18 re-downloaded fields (114 empty-sky comparisons, 13,000 planted sources) with every v19 setting on. The answer-key movers combine the 18 website fields (1 of 3) and the 6 fast-star fields (3 of 4).</p>
+</section>
+
+<section>
+  <h2>Every problem, and where it stands</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Problem</th><th>What v19 did</th><th>Evidence</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>P1</td><td>Fake-candidate number counts the wrong thing</td><td>Counts CANDIDATE, static changed and possible new asteroid</td><td class="num">1.89 → 11.0 honest</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P2</td><td>Model score not used in sorting</td><td>Shadow mode: "model agrees / disagrees" on every candidate; filter mode built behind a setting</td><td class="num">fakes 11.0 → 0.57 when filtering</td><td><span class="pill ok">fixed (shadow)</span></td></tr>
+      <tr><td>P3</td><td>Empty-sky test ≠ website</td><td>Halves of each visit, stacked across all detectors</td><td class="num">114 comparisons, 18 fields</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P4</td><td>Wavelength rule not enforced</td><td>Root cause: the download re-sorted images and undid the match. Fixed; a second image must match.</td><td class="num">19% of images still over the limit (best available)</td><td><span class="pill ok">fixed, with a cost</span></td></tr>
+      <tr><td>P5</td><td>S/N label uneven</td><td>Planted brightness calibrated in the difference map</td><td class="num">S/N 10 reads 9.1–11.2 (was 2.4–670)</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P6</td><td>A third of planted sources can't be found</td><td>Findable / too slow / under the cut reported separately, using the cancellation physics</td><td class="num">findable 89.4%</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P7</td><td>No real movers in the answer key</td><td>Target stars, a 2″ rule, a masked-core rule, 6 fast-star fields</td><td class="num">7 movers, 4 found</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P8</td><td>Known variables: unknown if they changed</td><td>ATLAS labels, a repo script, and an Accuracy tile</td><td class="num" id="p8-evidence">198 stars fetched: 30 steady, 2 changed, 166 unknown (about 70 too bright for ATLAS, 53 failed ATLAS measurements in the Orion Nebula and the crowded bulge)</td><td><span class="pill high" id="p8-status">built; coverage low</span></td></tr>
+      <tr><td>P9</td><td>Movers lost when the second blob is faint</td><td>Second blob may be ≥ 3σ when the first is ≥ 6σ</td><td class="num">visible movers 56% → 67% (fast faint ones 23% → 64%), fakes unchanged</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P10</td><td>Faint changes below 6σ</td><td>Measured 5σ + model filter</td><td class="num">brightening 66% → 75%, fakes after the model 0.57 → 0.60</td><td><span class="pill ok">ready with filter mode</span></td></tr>
+      <tr><td>P11</td><td>Model untested on real changes</td><td>226 labelled real changes run the website's way</td><td class="num">v18 keeps 211/226 (held-out)</td><td><span class="pill ok">measured</span></td></tr>
+      <tr><td>P12</td><td>Bright-star masks hide fields</td><td>Artefacts the model rates ≥ 0.8 are marked "may be real"</td><td class="num">shown, not hidden</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P13</td><td>Famous fields aren't a test set</td><td>22 labelled patches as a website-path test set, per patch</td><td class="num">LMC 94% vs elsewhere 59%</td><td><span class="pill ok">measured</span></td></tr>
+      <tr><td>P14</td><td>Gate blind per field</td><td>Per-category, per-field and image-count checks; definition changes become notes</td><td class="num">tested</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P15</td><td>Automatic threshold fails</td><td>Records the 6σ in use with an explanation; re-checked on the website-mode test</td><td class="num">tile always correct</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P16</td><td>Download can wipe catalogues</td><td>Existing catalogues kept, with a test</td><td class="num">18/18 kept on re-download</td><td><span class="pill ok">fixed</span></td></tr>
+      <tr><td>P17</td><td>Checked and fine</td><td>Re-checked: website vs training detections</td><td class="num">AUC 0.46</td><td><span class="pill ok">kept</span></td></tr>
+      <tr><td>P18 <i>new</i></td><td>Stacking all 6 detectors hides very red objects</td><td>Measured red/blue comparisons; designed, not built</td><td class="num">WISE 0855 0.2σ vs 4–5σ in D5; real changes 63% → 80%, raw detections ×2</td><td><span class="pill high">next step</span></td></tr>
+      <tr><td>P19 <i>new</i></td><td>Website listed only the 10 strongest detections</td><td>Scores 50, lists the same 10 plus the model's picks</td><td class="num">RW Aurigae: 2 hidden detections the model rates real (0.92, 0.84) now listed</td><td><span class="pill ok">fixed</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Candidate model: trained, compared, rejected</h2>
+  <p class="sub">The candidate = v18's recipe (3 experts + judge, 5 seeds) trained on v18's full data (84,354 simulated rows + 623 labelled real rows) <b>plus</b> the new website-mode data: 404 labelled rows run through the website's path, 5,807 empty-sky fakes, 1,820 planted sources. Its 72 inputs are v18's 61 plus 11 new measurements: wavelength mismatch at the detection, star colour, local noise, mover shape, bright-star halo. Scored with whole patches held out.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>At equal fake rate (≤ 0.5 per field)</th><th class="r">v18</th><th class="r">Candidate</th></tr></thead>
+    <tbody>
+      <tr><td>Real-change stars kept (of 56)</td><td class="num r"><b>43</b></td><td class="num r">41</td></tr>
+      <tr><td>Steady + quiet stars flagged (of 178)</td><td class="num r"><b>7</b></td><td class="num r">27</td></tr>
+      <tr><td>Planted sources kept</td><td class="num r">87.4%</td><td class="num r"><b>97.9%</b></td></tr>
+      <tr><td>Held-out Track 4 real changes kept (of 281)</td><td class="num r"><b>259</b></td><td class="num r">236</td></tr>
+      <tr><td>Star-type shortcut check (0.5 = none)</td><td class="num r">0.654</td><td class="num r"><b>0.508</b></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Why the candidate didn't beat v18:</b></p>
+  <ul>
+    <li>The new data adds empty-sky fakes and synthetic planted sources, but no new kinds of <i>real</i> change.</li>
+    <li>The 56 real-change stars are mostly LMC red giants (86%), the same stars v18 learned from.</li>
+    <li>v18 already keeps 94% of LMC changes but only 59% of changes in other regions. More of the same stars can't fix that.</li>
+    <li>Variants tried: lighter weights on fakes and planted sources, and leaving out the new measurements. None beat v18.</li>
+  </ul>
+  <p><b>What the next attempt (still v19) needs:</b> real changes outside the LMC, downloaded from NASA's public SPHEREx copy on AWS S3 instead of the busy IRSA server.</p>
+  <ul>
+    <li>Bulge and other fields, labelled from VarWISE's 457,000 infrared variables and the ZTF variability archive.</li>
+    <li>Confirmed with ATLAS light curves at the SPHEREx dates (the pipeline for this is built and working).</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Region (website path)</th><th class="r">Real-change stars</th><th class="r">v18 keeps</th></tr></thead>
+    <tbody>
+      <tr><td>LMC (4 patches)</td><td class="num r">34</td><td class="num r">32 (94%)</td></tr>
+      <tr><td>Bulge, SMC, M22, SgrA (9 patches)</td><td class="num r">22</td><td class="num r">13 (59%)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What changes on the website</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>What a visitor sees</th><th>Setting</th></tr></thead>
+    <tbody>
+      <tr><td>Shadow mode (on)</td><td>A ✓ / ✗ next to each candidate's ML score ("model agrees / disagrees"); "!" on artefacts the model thinks may be real. Nothing is hidden.</td><td><span class="mono">ML_SORTING_MODE=shadow</span></td></tr>
+      <tr><td>Model picks (on)</td><td>The same 10 strongest detections, plus any further one the model rates real, marked "found by the model"</td><td><span class="mono">MAX_TRIAGED_DETECTIONS=50</span>, <span class="mono">MAX_SHOWN_DETECTIONS=10</span></td></tr>
+      <tr><td>Accuracy page (on)</td><td>Honest numbers: fakes before and after the model's check, findable vs impossible planted sources, variables that really changed</td><td>—</td></tr>
+      <tr><td>Wavelength-matched download (on)</td><td>Cleaner comparisons; fewer images per field (13–24 instead of 18–36)</td><td><span class="mono">MATCH_WAVELENGTH</span></td></tr>
+      <tr><td>Mover pairing (on)</td><td>More movers labelled as movers</td><td><span class="mono">DIPOLE_PARTNER_SIGMA=3</span></td></tr>
+      <tr><td>Filter mode (off)</td><td>Candidates the model rejects move to "Low confidence"</td><td><span class="mono">ML_SORTING_MODE=filter</span></td></tr>
+      <tr><td>5σ detection (off)</td><td>More faint changes; only together with filter mode</td><td><span class="mono">DETECTION_SIGMA=5</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub"><b>Switching to filter mode + 5σ</b> should wait until all three hold:</p>
+  <ul class="sub">
+    <li>Fake candidates after the model ≤ 1 per field. <b>Met: 0.57.</b></li>
+    <li>≥ 100 confirmed real changes run the website's way with ≥ 95% kept. <b>Not yet:</b> 226 run, 93.4% kept, 59% outside the LMC.</li>
+    <li>A clean shadow-mode record over several refreshes. <b>Starts after you deploy.</b></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Trade-offs found on the way</h2>
+  <ul>
+    <li><b>Matched wavelengths cost images.</b> Images within one visit usually differ by about 2.3% in wavelength, so a second matching image per detector rarely exists. Fields now have 13–24 images instead of 18–36, and the empty-sky test fits fewer splits (114, previously 228 single-band). Comparisons are cleaner and a little noisier.</li>
+    <li><b>Usable sky.</b> With one image per detector, scattered masked pixels drop a band almost everywhere. The evaluation now counts a pixel when at least half its bands remain, the way the website compares it.</li>
+    <li><b>Very bright real variables.</b> v18 scores the strongly varying target RW Aurigae itself at 0.34. Bright real variables are scarce in training, so they belong in the next training data.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Data used</h2>
+  <ul>
+    <li>SPHEREx DR1 cut-outs for the 18 website fields, re-downloaded with the wavelength fix, plus 6 fast-star fields.</li>
+    <li>Track 4 labelled changes (281 changes, 342 steady / quiet stars) re-run through the website's path for 22 patches.</li>
+    <li>Gaia DR3 (fast stars via IRSA), the fields' Gaia / WISE / VSX catalogues, and SPHEREx wavelength-map tables.</li>
+    <li>ATLAS forced photometry for the answer-key variables (fetched with your account's key, which is never stored in files).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Decisions for you</h2>
+  <ul>
+    <li><b>Commit:</b> 22 changed files and 15 new ones (code, tests, two scripts, the ATLAS labels and the mover-field results), listed separately. I suggest a new branch <span class="mono">ml-v19</span>, so <span class="mono">ml-v18</span> stays as it is.</li>
+    <li><b>Gate baseline:</b> the S/N definition and the empty-sky mode changed, so the old baseline can't be compared. The gate notes this instead of failing. Renew <span class="mono">eval/baseline_metrics.json</span> from the new metrics.</li>
+    <li><b>Deploy:</b> yours. Shadow mode changes nothing that is hidden; it only adds marks and model picks.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Limits</h2>
+  <ul>
+    <li>v18's real-change numbers on the website path are partly in-sample, because it trained on these stars. Its held-out scores (211/226) are used where they exist.</li>
+    <li>Planted sources are clean simulated blurs and may flatter any model.</li>
+    <li>ATLAS change labels are optical; SPHEREx sees the infrared, where long-period variables vary less. ATLAS couldn't measure most of these particular stars (too bright, or in the Orion Nebula and the crowded bulge), so only 2 confirmed changes exist. The Accuracy page shows a "changed stars seen" rate only from 10 confirmed changes; ASAS-SN could add the bright ones.</li>
+    <li>P18 (red/blue stacks) is measured and designed, not built.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>Code: your working copy of <span class="mono">spherex-lens</span> (uncommitted). Study scripts and data: <span class="mono">C:\Users\User\spherex-ml\v19\train20\</span>, <span class="mono">v19\investigate\</span>, <span class="mono">v19\webtest\</span>. Audit: <span class="mono">v19\audit20\</span>.</div>
+</footer>
+</div>

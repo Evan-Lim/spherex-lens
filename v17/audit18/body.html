@@ -1,0 +1,389 @@
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · data-centric review · v17 → v18 · 23 Nov 2026</div>
+  <h1>v17 real/bogus model: data audit and v18 plan</h1>
+  <p class="lede sub">Every problem found in v17, broken into its smallest parts and ranked from major to minor. Also covers the quality questions and what the data says about them, new data sources, and the data work to do before v18 is trained. Nothing was trained for this review, and nothing in the repo, the website or the cloud changed.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p>v17 proved the data-centric idea for variable stars. Cleaner labels lifted ranking quality from AUC 0.69 to 0.92, and adding a direct brightness measurement catches 30 of 35 real changes. For asteroids v17 is only level with v16. The reason is in the data: the asteroid model has <b>never seen a real asteroid in training</b>, and its simulations come from a <b>different observing mode</b> than the website and the asteroid exam (multi-exposure co-adds vs single exposures; a classifier tells them apart at AUC 0.99).</p>
+    <p>The biggest v18 levers are data, not model tuning: 341 real asteroids and SPHEREx's own quality flags that are not used yet, the new SPHEREx DR1 release (12 Nov 2026), and Gaia DR4 (planned 2 Dec 2026).</p>
+  </div>
+</section>
+
+<section>
+  <h2>Your question: threshold 0.5 or 0.17?</h2>
+  <p>Answered with real-sky counts from the v17 asteroid head, not simulations:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Threshold</th><th>Asteroids caught (276)</th><th>Steady stars flagged (2,137)</th><th>Flags per ecliptic field</th><th>Flags per non-ecliptic patch</th><th>Share of flags with no known source</th></tr></thead>
+    <tbody>
+      <tr><td><b>0.5</b></td><td class="num">151 (55%) <span class="sub">[49–61]</span></td><td class="num">2 (0.09%)</td><td class="num">0.51</td><td class="num">5.9</td><td class="num">64% ecliptic · 62% other</td></tr>
+      <tr><td><b>0.17</b></td><td class="num">225 (82%)</td><td class="num">22 (1.0%)</td><td class="num">1.77</td><td class="num">14.5</td><td class="num">83% ecliptic · 69% other</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Recommendation: use both, as two tiers.</b> Show <b>≥ 0.5</b> on the site as a candidate. Send <b>0.17–0.5</b> to the vote queue as "needs review", which is about 1.2 items per ecliptic field and 8.6 per other patch. At 0.17 alone, about 4 in 5 flags in ecliptic fields have no known source. Some are faint or unchecked asteroids, but many are likely glitches. Nobody checks them yet (the vote store still holds 5 votes), so 0.17 can't go on the public site directly.</p>
+</section>
+
+<section>
+  <h2>How this review was done</h2>
+  <div class="cycle" aria-label="Analysis cycle">
+    <span class="s">Initial question</span><span class="a">→</span><span class="s">Explore data</span><span class="a">→</span><span class="s">Tidy data</span><span class="a">→</span><span class="s">Analyse</span><span class="a">→</span><span class="s">Refine question</span><span class="a">↺</span>
+  </div>
+  <p>The same loop as the v16 review, from broad to focused to precise (SMART). End points are done-criteria, not dates.</p>
+  <p class="sub">Examined: the new variable exam (2,761 detections, 41 patches), the new asteroid exam (10,619 detections, 845 ecliptic fields, 49 frame pairs), 84,354 simulated training rows, 7 saved v17 model files, the SPHEREx cut-out file layout, the vote store, and the current SPHEREx, Gaia and Rubin data releases.</p>
+</section>
+
+<section>
+  <h2>1. Quality questions</h2>
+
+  <div class="q">
+    <div class="q-head"><h3>Q1 · Would NASA trust v17?</h3><span class="pill high">asteroids nearly; variables not yet</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is v17 trustworthy enough for a science team?</span></li>
+      <li><b>Focused</b><span>Does each head meet its target, with confidence ranges, on data it never trained on?</span></li>
+      <li class="smart"><b>SMART</b><span>Per head, on ≥ 250 real positives and ≥ 1,000 real negatives from ≥ 20 independent groups: recall ≥ 80% with lower 95% bound ≥ 75%, at ≤ 1% steady-star false alarms <i>and</i> ≤ 5% real (not simulated) glitches passed.</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Asteroid head: 276 asteroids, 2,137 steady stars, 49 frame pairs. Variable head: 35 changes, 115 non-changes, 11 patches.</span></div>
+      <div><b>Tidy</b><span>Thresholds cross-fitted by frame pair, Wilson ranges.</span></div>
+      <div><b>Analyse</b><span>Asteroids: 223/276 = 80.8% <span class="sub">[75.7–85.0]</span> at 1.03% false alarms. That passes recall and the lower bound. The glitch condition can't be checked, because every glitch label is simulated. Variables: 30/35 = 86% <span class="sub">[71–94]</span>, but n = 35 is far below 250, and the lower bound is under 75%.</span></div>
+      <div><b>Refine</b><span>The missing piece is <b>real glitch labels</b> (P4) and <b>more variable labels</b> (P1). The asteroid head is one data item away from the bar.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q2 · Can the website feed the model?</h3><span class="pill crit">still empty</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Can SPHEREx-Lens learn from its own users?</span></li>
+      <li><b>Focused</b><span>Is there a defined queue, and is anyone voting?</span></li>
+      <li class="smart"><b>SMART</b><span>Does the 0.17–0.5 review band (≈ 1.2 items per ecliptic field, 8.6 per other patch) collect ≥ 500 items with ≥ 3 non-"unsure" votes and ≥ 80% agreement, with 20% random items mixed in, before any vote is used for training?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Vote store: 5 files, still all from 15 Nov.</span></div>
+      <div><b>Analyse</b><span>The threshold work above now defines exactly which items need human eyes and how many. The queue itself has no traffic.</span></div>
+      <div><b>Refine</b><span>The vote loop is a product and outreach task, not a model task. v18 must not depend on it.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q3 · Does the training data look like what the model is used on?</h3><span class="pill crit">no: different observing mode</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Why can a model pass simulated tests and still behave unexpectedly on the real sky?</span></li>
+      <li><b>Focused</b><span>Are training rows made the same way as the website's and the exams' rows?</span></li>
+      <li class="smart"><b>SMART</b><span>Is the simulated-vs-real separability (AUC) ≤ 0.75 for each real set the model is used on: the variable exam (co-adds), and the asteroid exam / website movers (single exposures)?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Adversarial checks: simulated rows against each real set, grouped by patch or frame pair.</span></div>
+      <div><b>Tidy</b><span>Removed ecliptic latitude, then field-context and colour features, to check that the gap is not just "this field is on the ecliptic".</span></div>
+      <div><b>Analyse</b><span>v16 exam 0.60, variable exam 0.63, but <b>asteroid exam 0.997</b> (0.995 without ecliptic latitude, 0.992 without context and colour). The simulations are built from multi-exposure co-adds. Track 3 and the website's mover mode compare <i>single exposures</i>.</span></div>
+      <div><b>Refine</b><span>Every row needs an observing-mode tag, and v18 needs single-exposure simulations, or real single-exposure rows, for movers.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q4 · Does the variable head judge <i>change</i>, or <i>star type</i>?</h3><span class="pill high">partly star type</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the variable head learning the right thing?</span></li>
+      <li><b>Focused</b><span>Can it tell catalogued variables that did not change from ordinary steady stars? It shouldn't be able to.</span></li>
+      <li class="smart"><b>SMART</b><span>On catalogued-but-quiet vs steady stars, is the head's AUC within 0.45–0.55? And does no single non-measurement feature (brightness, crowding) reach AUC ≥ 0.75 on changed vs not?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Scored 38 quiet catalogued variables and 77 steady stars, and single-feature AUCs on all 150 labelled rows.</span></div>
+      <div><b>Analyse</b><span>Quiet vs steady: <b>0.65</b>, so it partly recognises "variable-type star". Brightness: G mag AUC 0.76, S/N 0.83. Crowding: dominance 0.26, which means positives sit in crowded fields. The strongest single feature is <code>ctx9</code> (0.94), the image's own change measurement relative to field stars. That's legitimate, and it explains why ML alone (60%) is no better than measurement alone (63%).</span></div>
+      <div><b>Refine</b><span>v18's variable decision should be measurement-led. Positives need more star types and sparser fields, so that type, brightness and crowding stop being shortcuts.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q5 · Which variables can v17 actually find?</h3><span class="pill high">mostly red giants</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the variable exam representative?</span></li>
+      <li><b>Focused</b><span>Which types, brightnesses and fields make up the 35 positives?</span></li>
+      <li class="smart"><b>SMART</b><span>Does the positive set contain ≥ 30 examples each of long-period variables, pulsators (RR Lyrae, Cepheids) and eclipsing binaries, from ≥ 3 field types each?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>31 of 35 (89%) are long-period or semi-regular red giants (M, SR, L, LPV). There are 2 eclipsing, 1 Cepheid and 1 irregular. 35 rows are 29 unique stars. All 11 patches are bulge, Magellanic Clouds or M22. 34 of 35 rest on VSX.</span></div>
+      <div><b>Refine</b><span>v17's variable result is a <b>red-giant result</b>. Other types need their own labels before any claim covers them.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q6 · Where are real changes lost before the model sees them?</h3><span class="pill crit">at detection</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Why so few variable labels?</span></li>
+      <li><b>Focused</b><span>Where in the funnel are measured changes lost?</span></li>
+      <li class="smart"><b>SMART</b><span>Of catalogued stars with a measured change ≥ 10% at ≥ 3σ, what share does the pipeline detect? Target ≥ 60%.</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Analyse</b><span>4,275 catalogued star × visit pairs; 2,852 measurable; 139 truly changed; <b>35 detected (25%)</b>. 29 visit pairs were dropped as 4–23-exposure slivers. 22 of 42 patches still have only 2 visits in our cut-outs.</span></div>
+      <div><b>Refine</b><span>The fastest way to more labels is more visits. SPHEREx DR1 and QR3 now add surveys beyond the ones our cut-outs hold.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Problem register, major to minor</h2>
+  <p><span class="pill crit">critical</span> blocks trust; <span class="pill high">high</span> biases results; <span class="pill med">medium</span> wastes signal or adds noise; <span class="pill ok">low</span> is housekeeping.</p>
+
+  <div class="group-label">Critical</div>
+  <div>
+    <div class="prob"><span class="id">P1</span><div class="body">
+      <div class="title"><strong>Variable labels are too few and too narrow</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>35 positive rows, 29 unique stars, 11 patches. Only 3 patches have 5 or more.</li>
+        <li>Recall range 71–94%. The SMART gate needs 250 positives from 20 patches.</li>
+        <li>89% are red-giant long-period or semi-regular variables, with only 4 of any other type.</li>
+        <li>34 of 35 depend on VSX, so uncatalogued changes can't become positives. That is a discovery blind spot.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P2</span><div class="body">
+      <div class="title"><strong>Detection loses 75% of real changes</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>139 measured changes (≥ 10%, ≥ 3σ), of which 35 were detected.</li>
+        <li>Most catalogued variables that <i>were</i> detected barely changed. Bright stars trigger on 2–5% changes, so 191 of 395 detections of catalogued variables are G &lt; 15 stars.</li>
+        <li>29 visit pairs were dropped as slivers, and 22 of 42 patches have 2 visits.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P3</span><div class="body">
+      <div class="title"><strong>Training data comes from a different observing mode</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>The simulations were built from v16's multi-exposure co-adds. The website's mover mode and the asteroid exam compare single exposures.</li>
+        <li>Simulated vs asteroid exam: AUC 0.997, still 0.992 with ecliptic latitude, field context and colour removed. Simulated vs variable exam: 0.63.</li>
+        <li>Consequence: the 0.5 threshold is far too strict on single exposures (55% caught, against 81% at 0.17). Thresholds learned in one mode don't carry over.</li>
+        <li>Rows carry no observing-mode tag, so nothing downstream can tell the two apart.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P4</span><div class="body">
+      <div class="title"><strong>Every glitch label is simulated</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>The "glitches let through" figures (3.2% at 0.5, 11% at 0.17) come from half-split and fake-mover simulations only.</li>
+        <li>On the real sky, 62–83% of flags have no known source: 150 (0.5) and 409 (0.17) "no star" detections in 41 patches, and 267 and 1,218 unlabelled detections in the ecliptic fields. Their true nature is unknown.</li>
+        <li>The cut-outs already include SPHEREx's <code>FLAGS</code> plane (transient, overflow, hot, cold, phantom, missing, non-functional pixels) plus persistence and ghost masks, but none of it is used for labels.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P5</span><div class="body">
+      <div class="title"><strong>The asteroid head has never seen a real asteroid</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Everything it knows about asteroids comes from 1,455 simulated asteroid-like rows.</li>
+        <li>341 real asteroid detections now exist (276 new + 65 old) and are used only for testing.</li>
+        <li>Its real-sky judge rows are v16's labels, which Track 2 showed over-label faint and crowded stars.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">High</div>
+  <div>
+    <div class="prob"><span class="id">P6</span><div class="body">
+      <div class="title"><strong>The variable head partly learns star type, brightness and crowding</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Quiet catalogued variables vs steady stars: AUC 0.65 (should be about 0.5).</li>
+        <li>Shortcut features: G mag AUC 0.76, S/N 0.83, dominance 0.26 (positives sit in crowded bulge and Magellanic fields).</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P7</span><div class="body">
+      <div class="title"><strong>ML adds little on top of measurement for variables</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>One image feature (<code>ctx9</code>, change relative to field stars) alone reaches AUC 0.94.</li>
+        <li>ML alone catches 21/35, measurement alone 22/35. The gain comes from combining them (30/35), and the measurement step isn't in the website pipeline.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P8</span><div class="body">
+      <div class="title"><strong>Faint asteroids are missed</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>125 of 276 missed at 0.5. Median S/N of misses is 7.7, against 17.3 for hits.</li>
+        <li>V 18–19 is caught about 45% of the time. V ≥ 18.9 is unreachable in one exposure, and shift-and-add along the predicted motion doesn't exist.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P9</span><div class="body">
+      <div class="title"><strong>Gaps in the asteroid-exam labels</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Asteroids at the partner epoch were never checked, so some "unlabelled" flags may be real asteroids. That means precision is probably <i>under</i>estimated.</li>
+        <li>Steady labels come from Gaia's repeat-scatter, not a SPHEREx measurement.</li>
+        <li>Detector imbalance: D2 holds 178 of 276 asteroids and D4 holds 5. Asteroids are faint at 2.4–5 µm.</li>
+        <li>15 empty fields, and 1 field skipped for a 20″ cut-out mismatch.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P10</span><div class="body">
+      <div class="title"><strong>v17 isn't servable as built</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Two LightGBM heads saved as joblib. The website runs v16 trees exported to NumPy, with no LightGBM dependency.</li>
+        <li>The measurement half of the variable head needs Track 2's matched photometry in the pipeline.</li>
+        <li>No serving-parity test exists for v17.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Medium</div>
+  <div>
+    <div class="prob"><span class="id">P11</span><div class="body">
+      <div class="title"><strong>Photometry noise limits the variable labels</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>Single-pair noise is 4–8% for bright stars and 10–18% for G &gt; 17. Crowded fields give 3–8% false changes.</li>
+        <li>By Track 2's estimate, up to 10–16 of the 35 positives could be false in crowded fields.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P12</span><div class="body">
+      <div class="title"><strong>Unlabelled real detections pile up</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>Variable exam: 857 grey-zone and 1,754 "no star" rows. The variable head scores 71 and 109 of them above 0.5.</li>
+        <li>Asteroid exam: 8,206 unlabelled rows.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P13</span><div class="body">
+      <div class="title"><strong>Rows are counted per detection, not per star</strong><span class="pill med">medium</span></div>
+      <ul><li>35 positive rows are 29 stars, and asteroid fields in one frame pair share exposures (up to 19 asteroids per pair). Counts look bigger than the independent evidence.</li></ul>
+    </div></div>
+    <div class="prob"><span class="id">P14</span><div class="body">
+      <div class="title"><strong>Still-empty features and colour gaps</strong><span class="pill med">medium</span></div>
+      <ul><li>The 6 always-empty production features are empty in both new exams too. Colour is missing on 34% of variable-exam rows and 67% of asteroid-exam rows.</li></ul>
+    </div></div>
+    <div class="prob"><span class="id">P15</span><div class="body">
+      <div class="title"><strong>The vote loop is still empty</strong><span class="pill med">medium</span></div>
+      <ul><li>5 votes in total. The review band is defined now, but nobody is in it.</li></ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Low</div>
+  <div>
+    <div class="prob"><span class="id">P16</span><div class="body">
+      <div class="title"><strong>Reproducibility</strong><span class="pill ok">low</span></div>
+      <ul>
+        <li><code>C:\Users\User\spherex-ml</code> isn't under version control. Scripts include edit-history files (<code>patch_fix*.py</code>), and the model files have ad-hoc names.</li>
+        <li>The CfA VizieR mirror drops answers, so ASAS-SN may be missing in some patches.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P17</span><div class="body">
+      <div class="title"><strong>Checked and fine</strong><span class="pill ok">no action</span></div>
+      <ul><li>Asteroid exam wavelength match p95 0.011, inside the website rule of 0.012. Rebuilding a v16 asteroid field reproduces its 15 detections. Half-B measurement agrees with the labels 97% of the time. Calibration is good on the asteroid exam (ECE 1–4%).</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Data sources for v18</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>What's new</th><th>Fixes</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>SPHEREx DR1</b> (released 12 Nov 2026) + <b>QR3</b> (surveys 3–4, distributed since 16 Sep 2026)</td><td>All year-1 data reprocessed with the latest calibration, plus later surveys. Our cut-outs are older processing (<code>l2b-v27</code>) with 2–4 visits per patch.</td><td>P1, P2, P6: more visit pairs per patch means more measured changes, more detections and light curves.</td><td><span class="pill ok">first choice</span></td></tr>
+      <tr><td><b>SPHEREx FLAGS plane</b> (already inside our cut-outs) + persistence and ghost masks (Explanatory Supplement)</td><td>Per-pixel instrument flags</td><td>P4: real glitch labels from SPHEREx itself</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>Our own real asteroids</b> (Track 3, scalable)</td><td>276 detections from 49 frame pairs. The same code can process more pairs.</td><td>P5, P8, P9: train on real asteroids, balance detectors</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>Gaia DR4</b> (planned 2 Dec 2026)</td><td>G/BP/RP light curves for every source over 66 months, plus variability and binary solutions</td><td>P1 (classes and amplitudes for all stars), P6 (type labels for stratifying, not as features), P9 (proof that "steady" stars are steady)</td><td><span class="pill ok">use when out</span></td></tr>
+      <tr><td><b>OGLE</b> periods (bulge, LMC, SMC) and <b>VVV</b> near-infrared light curves</td><td>Periods give the phase at each SPHEREx visit. K<sub>s</sub> gives infrared amplitudes.</td><td>P1: pick visit pairs where a pulsator <i>must</i> differ, so RR Lyrae, Cepheids and eclipsing binaries become positives</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>MPC / JPL</b> orbits, now including Rubin (observatory code X05)</td><td>Better orbits, including faint objects found by Rubin since early 2026</td><td>P9: tighter asteroid positions, and partner-epoch checks</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>Rubin alert stream</b> (live since Feb 2026)</td><td>Optical alerts at the same time as SPHEREx visits</td><td>Same-time cross-check for faint southern variables. Rubin saturates near the SPHEREx bright end, so the overlap is small.</td><td><span class="pill high">try, limited</span></td></tr>
+      <tr><td><b>Kaggle</b> (searched again)</td><td>No infrared or image real/bogus set. PLAsTiCC is simulated optical light curves. OGLE-III labelled light curves (about 440k) exist in the literature, not on Kaggle.</td><td>—</td><td><span class="pill crit">skip</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>4. Data-centric plan for v18 (no training yet)</h2>
+  <div class="grid2">
+    <div class="op">
+      <h3><span class="pill ir">Clean</span></h3>
+      <ul>
+        <li><b>C1</b> Tag every row with its observing mode (<code>coadd</code> / <code>single</code>) and detector (D1–D6). <i>Done when</i> no row lacks either. (P3, P9)</li>
+        <li><b>C2</b> Drop the 6 always-empty features from the v18 feature list. (P14)</li>
+        <li><b>C3</b> Put <code>spherex-ml</code> under local git, with a data manifest and checksums, remove edit-history scripts, and give models stable names. (P16)</li>
+        <li><b>C4</b> Add a star or object ID to every labelled row, and cap rows per star. (P13)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Label consistently</span></h3>
+      <ul>
+        <li><b>L1</b> <b>Real glitch labels</b>: detections whose core falls on FLAGS / persistence / ghost pixels, or on bright-star residuals, with no catalogue source. <i>Done when</i> ≥ 1,000 real glitch rows from ≥ 30 patches or fields. (P4)</li>
+        <li><b>L2</b> Run the partner-epoch asteroid check (JPL) on all ecliptic fields, so unlabelled means "checked, nothing there". (P9)</li>
+        <li><b>L3</b> One variable-type vocabulary: LPV / pulsator / eclipsing / eruptive / other, mapped from VSX, Gaia and OGLE codes (for example "SR|M" → LPV). (P1, P6)</li>
+        <li><b>L4</b> Steady labels in the asteroid exam re-checked with SPHEREx matched photometry or Gaia DR4 light curves. (P9)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Augment</span></h3>
+      <ul>
+        <li><b>A1</b> Re-pull the 42 patches from <b>DR1 + QR3</b> and rebuild the variable exam with every visit pair. <i>Done when</i> ≥ 250 changed rows from ≥ 20 patches. (P1, P2)</li>
+        <li><b>A2</b> Phase-targeted pulsators: use OGLE periods to choose visit pairs where RR Lyrae, Cepheids or eclipsing binaries must differ. <i>Done when</i> ≥ 30 per type. (P1, P6)</li>
+        <li><b>A3</b> <b>Single-exposure simulations</b> for the mover mode, rebuilt from real single frames. <i>Done when</i> simulated vs asteroid exam AUC ≤ 0.75. (P3)</li>
+        <li><b>A4</b> Scale Track 3 to ≥ 150 frame pairs: ≥ 1,000 real asteroids, ≥ 50 per detector, both blob signs. (P5, P8, P9)</li>
+        <li><b>A5</b> Add sparse high-latitude variable fields, so positives aren't only crowded fields. (P6)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Engineer features</span></h3>
+      <ul>
+        <li><b>E1</b> Observing mode and detector as features, or separate models per mode. (P3)</li>
+        <li><b>E2</b> The half-B matched-change measurement as a pipeline feature for the variable head. It's independent of the label exposures. (P7)</li>
+        <li><b>E3</b> Track 3's split-blob pairing features for movers (already computed, unused). (P8)</li>
+        <li><b>E4</b> Pixel-flag fractions under the detection core (from FLAGS) as features, separate from the label rule in L1, to avoid leakage. (P4)</li>
+        <li><b>E5</b> Star type (L3) used only to <i>stratify</i> evaluation, never as a feature, to keep the shortcut out. (P6)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Algorithm changes for v18</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Why, in SPHEREx-Lens terms</th><th>Fixes</th></tr></thead>
+    <tbody>
+      <tr><td><b>M1</b> Train the asteroid head on real asteroids (A4) plus single-exposure simulations, validated by frame pair</td><td>It's the only head with enough real positives to learn from directly.</td><td>P3, P5</td></tr>
+      <tr><td><b>M2</b> Measurement-first variable decision: a change rule on independent exposures, with ML used only to veto glitches</td><td>ML alone adds nothing over measurement (P7), and a veto keeps the shortcut features from <i>creating</i> positives.</td><td>P6, P7</td></tr>
+      <tr><td><b>M3</b> Thresholds set per head and per observing mode, from real steady stars <i>and</i> real glitch rows (L1)</td><td>0.5 means different things in co-add and single-exposure mode.</td><td>P3, P4</td></tr>
+      <tr><td><b>M4</b> Two-tier output: public ≥ high threshold, review band to the vote queue with 20% random items</td><td>Matches the threshold finding above, and gives votes a defined job.</td><td>P15</td></tr>
+      <tr><td><b>M5</b> Group-aware validation: by frame pair or longitude for asteroids, by star and patch for variables. Report per-type recall.</td><td>Stops repeated stars and shared exposures from inflating results.</td><td>P13, P1</td></tr>
+      <tr><td><b>M6</b> Export the final trees to NumPy like v16, and add a serving-parity test</td><td>Keeps the website free of new dependencies.</td><td>P10</td></tr>
+      <tr><td><b>Not doing</b>: M2-style real-sky weighting, random PSF-failure blanking</td><td>v17 tests showed both hurt.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. Gates before v18 training</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Gate</th><th>v17 today</th><th>v18 target</th></tr></thead>
+    <tbody>
+      <tr><td>Real changed variables</td><td class="num">35 rows / 29 stars / 11 patches</td><td class="num">≥ 250 from ≥ 20 patches</td></tr>
+      <tr><td>Non-LPV variables (pulsators, eclipsing)</td><td class="num">4</td><td class="num">≥ 30 per type</td></tr>
+      <tr><td>Real asteroids <i>in training</i></td><td class="num">0</td><td class="num">≥ 1,000 (≥ 50 per detector)</td></tr>
+      <tr><td>Real glitch labels</td><td class="num">0</td><td class="num">≥ 1,000 from ≥ 30 fields</td></tr>
+      <tr><td>Simulated vs single-exposure real (AUC)</td><td class="num">0.997</td><td class="num">≤ 0.75</td></tr>
+      <tr><td>Rows with observing mode + detector tag</td><td class="num">0%</td><td class="num">100%</td></tr>
+      <tr><td>Quiet-variable vs steady AUC (variable head)</td><td class="num">0.65</td><td class="num">0.45–0.55</td></tr>
+      <tr><td>Measured changes detected by the pipeline</td><td class="num">25% (35/139)</td><td class="num">≥ 60%</td></tr>
+      <tr><td>Partner-epoch asteroid check</td><td class="num">not done</td><td class="num">all fields</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Blockers to flag: A1 needs a large IRSA download (IRSA had 157 HTTP 503s during Track 3). L4 and parts of L3 wait for Gaia DR4 (planned 2 Dec 2026). A3 needs the simulators rebuilt for single exposures, because the v16 builders were partly deleted.</p>
+</section>
+
+<section>
+  <h2>7. Limits of this review</h2>
+  <ul>
+    <li>"No known source" flags are unlabelled, not proven glitches. Some are faint or partner-epoch asteroids.</li>
+    <li>Variable-exam numbers rest on 35 rows. Every rate there has a wide range.</li>
+    <li>The SPHEREx DR1/QR3 visit counts per patch weren't queried yet. The release dates come from IRSA pages that partly disagree with each other.</li>
+    <li>Gaia DR4 content is from ESA's pre-release pages and may change.</li>
+    <li>No model was trained for this review.</li>
+  </ul>
+</section>
+
+<footer>
+  <div><b>Sources:</b>
+    <a href="https://caltech-ipac.github.io/spherex-archive-documentation/spherex-data-releases/">SPHEREx data releases</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/SPHEREx/docs/SPHEREx_Expsupp_QR_v2.0.pdf">SPHEREx Explanatory Supplement v2</a> ·
+    <a href="https://registry.opendata.aws/spherex-qr/">SPHEREx on AWS</a> ·
+    <a href="https://www.cosmos.esa.int/web/gaia/dr4">Gaia DR4 content</a> ·
+    <a href="https://www.cosmos.esa.int/web/gaia/image-of-the-week">Gaia DR4 date</a> ·
+    <a href="https://rubinobservatory.org/news/first-alerts">Rubin first alerts</a> ·
+    <a href="https://rubinobservatory.org/for-scientists/resources/early-science">Rubin early science</a> ·
+    <a href="https://community.lsst.org/t/users-committee-report-2026a-april-27/12064">Rubin users committee</a> ·
+    <a href="https://arxiv.org/pdf/0806.3386">OGLE supervised classification</a> ·
+    <a href="https://arxiv.org/pdf/2209.14327">unTimely</a> ·
+    <a href="https://huggingface.co/datasets/BrachioLab/PLAsTiCC">PLAsTiCC</a>
+  </div>
+  <div>Analysis: <span class="mono">C:\Users\User\spherex-ml\v17\audit18\a1.py, a2.py</span>. Models: <span class="mono">v17\models\</span>. Exams: <span class="mono">track2\realexam7</span>, <span class="mono">track3\astexam7</span>.</div>
+</footer>
+</div>

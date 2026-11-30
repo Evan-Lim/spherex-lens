@@ -1,0 +1,3 @@
+Image	MJD	Filter	Exptime	Object_RA	Object_Dec	Image_target	Telescope/Instrument	Datalink
+c4d_250915_232011_ori.fits.fz d5eb1e4a0d38205dcb6661d4c83dbebb	60933.972380447	r	5	275.011806611436	-28.8985386046136	pointing	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/d5eb1e4a0d38205dcb6661d4c83dbebb
+c4d_250915_232216_ori.fits.fz 60f9c3c9c0bb976ca8bdf16d92fe48cc	60933.9739769092	r	30	275.012504917306	-28.8985177796512	pointing	CTIO-4m/DECam	https://astroarchive.noirlab.edu/api/retrieve/60f9c3c9c0bb976ca8bdf16d92fe48cc

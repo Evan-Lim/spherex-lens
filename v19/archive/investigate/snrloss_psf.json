@@ -1,0 +1,138 @@
+[
+ {
+  "field": "Andromeda_M31",
+  "recall_all": 0.7278,
+  "S_at_5": 0.48,
+  "S_at_10": 0.76,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Barnards_Star",
+  "recall_all": 0.7194,
+  "S_at_5": 1.52,
+  "S_at_10": 1.79,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Crab_M1",
+  "recall_all": 0.7306,
+  "S_at_5": 1.44,
+  "S_at_10": 1.93,
+  "rec_5": 0.0333,
+  "n_exp": 12
+ },
+ {
+  "field": "Epsilon_Indi_B",
+  "recall_all": 0.5667,
+  "S_at_5": 0.71,
+  "S_at_10": 1.14,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Orion_M42",
+  "recall_all": 0.6889,
+  "S_at_5": 1.18,
+  "S_at_10": 1.43,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Pleiades_M45",
+  "recall_all": 0.6917,
+  "S_at_5": 1.6,
+  "S_at_10": 3.03,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Proxima_Cen",
+  "recall_all": 0.6819,
+  "S_at_5": 1.18,
+  "S_at_10": 1.85,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Quasar_3C273",
+  "recall_all": 0.4792,
+  "S_at_5": 1.76,
+  "S_at_10": 3.58,
+  "rec_5": 0.0333,
+  "n_exp": 12
+ },
+ {
+  "field": "RW_Aurigae",
+  "recall_all": 0.6653,
+  "S_at_5": 1.53,
+  "S_at_10": 2.26,
+  "rec_5": 0.0333,
+  "n_exp": 12
+ },
+ {
+  "field": "R_Draconis",
+  "recall_all": 0.6431,
+  "S_at_5": -1.05,
+  "S_at_10": -0.8,
+  "rec_5": 0.0,
+  "n_exp": 4
+ },
+ {
+  "field": "Ring_M57",
+  "recall_all": 0.7944,
+  "S_at_5": 1.2,
+  "S_at_10": 1.91,
+  "rec_5": 0.0,
+  "n_exp": 4
+ },
+ {
+  "field": "SgrA_star",
+  "recall_all": 0.7417,
+  "S_at_5": 0.72,
+  "S_at_10": 1.46,
+  "rec_5": 0.0,
+  "n_exp": 9
+ },
+ {
+  "field": "Sirius",
+  "recall_all": 0.6417,
+  "S_at_5": -0.62,
+  "S_at_10": -0.53,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Sombrero_M104",
+  "recall_all": 0.8194,
+  "S_at_5": 1.0,
+  "S_at_10": 1.81,
+  "rec_5": 0.0,
+  "n_exp": 4
+ },
+ {
+  "field": "TRAPPIST_1",
+  "recall_all": 0.3722,
+  "S_at_5": 1.49,
+  "S_at_10": 3.39,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "WISE_0855",
+  "recall_all": 0.7083,
+  "S_at_5": 2.32,
+  "S_at_10": 3.49,
+  "rec_5": 0.0,
+  "n_exp": 12
+ },
+ {
+  "field": "Whirlpool_M51",
+  "recall_all": 0.7639,
+  "S_at_5": 2.14,
+  "S_at_10": 2.37,
+  "rec_5": 0.0333,
+  "n_exp": 12
+ }
+]

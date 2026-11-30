@@ -1,0 +1,642 @@
+{
+ "tag": "cand25f",
+ "share": {
+  "real": 1.0,
+  "planted": 0.0,
+  "fake": 0.25,
+  "sim": 0.0
+ },
+ "drops": {
+  "changed_contradicted": 77,
+  "steady_confirmed": 36
+ },
+ "cut_from_training": 0.695,
+ "fake_target": 0.3,
+ "dropped_features": [
+  "abs_ecl_lat_deg",
+  "col0",
+  "col1",
+  "ctx2",
+  "e1_bprp",
+  "e1_w1w2"
+ ],
+ "dev": {
+  "LMC": {
+   "v18": {
+    "changed": [
+     53,
+     58
+    ],
+    "steady_flagged": [
+     111,
+     165
+    ]
+   },
+   "cand": {
+    "changed": [
+     41,
+     58
+    ],
+    "steady_flagged": [
+     61,
+     165
+    ]
+   }
+  },
+  "SMC": {
+   "v18": {
+    "changed": [
+     5,
+     5
+    ],
+    "steady_flagged": [
+     13,
+     67
+    ]
+   },
+   "cand": {
+    "changed": [
+     2,
+     5
+    ],
+    "steady_flagged": [
+     0,
+     67
+    ]
+   }
+  },
+  "bulge": {
+   "v18": {
+    "changed": [
+     9,
+     24
+    ],
+    "steady_flagged": [
+     27,
+     339
+    ]
+   },
+   "cand": {
+    "changed": [
+     8,
+     24
+    ],
+    "steady_flagged": [
+     14,
+     339
+    ]
+   }
+  },
+  "new_blazar": {
+   "v18": {
+    "changed": [
+     2,
+     2
+    ],
+    "steady_flagged": [
+     1,
+     36
+    ]
+   },
+   "cand": {
+    "changed": [
+     1,
+     2
+    ],
+    "steady_flagged": [
+     0,
+     36
+    ]
+   }
+  },
+  "new_gc": {
+   "v18": {
+    "changed": [
+     4,
+     26
+    ],
+    "steady_flagged": [
+     16,
+     581
+    ]
+   },
+   "cand": {
+    "changed": [
+     4,
+     26
+    ],
+    "steady_flagged": [
+     16,
+     581
+    ]
+   }
+  },
+  "new_gc2": {
+   "v18": {
+    "changed": [
+     11,
+     26
+    ],
+    "steady_flagged": [
+     60,
+     1149
+    ]
+   },
+   "cand": {
+    "changed": [
+     15,
+     26
+    ],
+    "steady_flagged": [
+     35,
+     1149
+    ]
+   }
+  },
+  "new_lpv": {
+   "v18": {
+    "changed": [
+     31,
+     35
+    ],
+    "steady_flagged": [
+     107,
+     960
+    ]
+   },
+   "cand": {
+    "changed": [
+     31,
+     35
+    ],
+    "steady_flagged": [
+     32,
+     960
+    ]
+   }
+  },
+  "new_lpv1": {
+   "v18": {
+    "changed": [
+     18,
+     25
+    ],
+    "steady_flagged": [
+     158,
+     2013
+    ]
+   },
+   "cand": {
+    "changed": [
+     22,
+     25
+    ],
+    "steady_flagged": [
+     15,
+     2013
+    ]
+   }
+  },
+  "new_lpv2": {
+   "v18": {
+    "changed": [
+     322,
+     391
+    ],
+    "steady_flagged": [
+     482,
+     4110
+    ]
+   },
+   "cand": {
+    "changed": [
+     361,
+     391
+    ],
+    "steady_flagged": [
+     127,
+     4110
+    ]
+   }
+  },
+  "new_nep": {
+   "v18": {
+    "changed": [
+     0,
+     0
+    ],
+    "steady_flagged": [
+     4,
+     14
+    ]
+   },
+   "cand": {
+    "changed": [
+     0,
+     0
+    ],
+    "steady_flagged": [
+     0,
+     14
+    ]
+   }
+  },
+  "new_rand": {
+   "v18": {
+    "changed": [
+     0,
+     1
+    ],
+    "steady_flagged": [
+     16,
+     286
+    ]
+   },
+   "cand": {
+    "changed": [
+     0,
+     1
+    ],
+    "steady_flagged": [
+     1,
+     286
+    ]
+   }
+  },
+  "new_rrl": {
+   "v18": {
+    "changed": [
+     19,
+     29
+    ],
+    "steady_flagged": [
+     53,
+     922
+    ]
+   },
+   "cand": {
+    "changed": [
+     18,
+     29
+    ],
+    "steady_flagged": [
+     33,
+     922
+    ]
+   }
+  },
+  "new_yso": {
+   "v18": {
+    "changed": [
+     2,
+     7
+    ],
+    "steady_flagged": [
+     9,
+     64
+    ]
+   },
+   "cand": {
+    "changed": [
+     3,
+     7
+    ],
+    "steady_flagged": [
+     1,
+     64
+    ]
+   }
+  },
+  "new_yso2": {
+   "v18": {
+    "changed": [
+     18,
+     37
+    ],
+    "steady_flagged": [
+     52,
+     534
+    ]
+   },
+   "cand": {
+    "changed": [
+     16,
+     37
+    ],
+    "steady_flagged": [
+     10,
+     534
+    ]
+   }
+  },
+  "other_old": {
+   "v18": {
+    "changed": [
+     3,
+     6
+    ],
+    "steady_flagged": [
+     10,
+     149
+    ]
+   },
+   "cand": {
+    "changed": [
+     3,
+     6
+    ],
+    "steady_flagged": [
+     2,
+     149
+    ]
+   }
+  },
+  "ALL": {
+   "v18": {
+    "changed": [
+     497,
+     672
+    ],
+    "steady_flagged": [
+     1119,
+     11389
+    ]
+   },
+   "cand": {
+    "changed": [
+     525,
+     672
+    ],
+    "steady_flagged": [
+     347,
+     11389
+    ]
+   }
+  },
+  "uncat_all": {
+   "v18": [
+    72,
+    302
+   ],
+   "cand": [
+    73,
+    302
+   ]
+  },
+  "shortcut": {
+   "v18": {
+    "steady_flagged_red_or_masked": [
+     333,
+     2862
+    ],
+    "steady_flagged_ordinary": [
+     807,
+     9014
+    ],
+    "changed_found_red_or_masked": [
+     421,
+     534
+    ],
+    "changed_found_ordinary": [
+     94,
+     159
+    ]
+   },
+   "cand": {
+    "steady_flagged_red_or_masked": [
+     119,
+     2862
+    ],
+    "steady_flagged_ordinary": [
+     230,
+     9014
+    ],
+    "changed_found_red_or_masked": [
+     458,
+     534
+    ],
+    "changed_found_ordinary": [
+     82,
+     159
+    ]
+   }
+  },
+  "fakes_per_field_train": {
+   "v18": 2.567,
+   "cand": 0.299
+  }
+ },
+ "final": {
+  "tag": "cand25f",
+  "cut": 0.695,
+  "test_fields": 120,
+  "catalogued_changes": {
+   "v18": [
+    69,
+    95
+   ],
+   "cand": [
+    78,
+    95
+   ],
+   "diff": 9.0,
+   "ci95": [
+    2.0,
+    17.0
+   ],
+   "p_cand_worse": 0.0035
+  },
+  "uncatalogued_changes_all": {
+   "v18": [
+    17,
+    67
+   ],
+   "cand": [
+    13,
+    67
+   ],
+   "diff": -4.0,
+   "ci95": [
+    -11.0,
+    3.0
+   ],
+   "p_cand_worse": 0.8427
+  },
+  "uncatalogued_confirmed": {
+   "v18": [
+    1,
+    6
+   ],
+   "cand": [
+    0,
+    6
+   ],
+   "diff": -1.0,
+   "ci95": [
+    -3.0,
+    0.0
+   ],
+   "p_cand_worse": 0.6665
+  },
+  "changes_on_ordinary_stars": {
+   "v18": [
+    11,
+    22
+   ],
+   "cand": [
+    12,
+    22
+   ],
+   "diff": 1.0,
+   "ci95": [
+    -3.0,
+    5.0
+   ],
+   "p_cand_worse": 0.2412
+  },
+  "steady_flagged": {
+   "v18": [
+    199,
+    2435
+   ],
+   "cand": [
+    62,
+    2435
+   ],
+   "diff": -137.0,
+   "ci95": [
+    -165.0,
+    -109.0
+   ],
+   "p_cand_worse": 0.0
+  },
+  "steady_flagged_clusters": {
+   "v18": [
+    7,
+    268
+   ],
+   "cand": [
+    8,
+    268
+   ],
+   "diff": 1.0,
+   "ci95": [
+    -6.0,
+    8.0
+   ],
+   "p_cand_worse": 0.5727
+  },
+  "steady_flagged_red_or_masked": {
+   "v18": [
+    53,
+    606
+   ],
+   "cand": [
+    19,
+    606
+   ],
+   "diff": -34.0,
+   "ci95": [
+    -49.0,
+    -20.0
+   ],
+   "p_cand_worse": 0.0
+  },
+  "fakes_per_field": {
+   "v18": 4.571,
+   "cand": 0.509,
+   "fields": 58
+  },
+  "auc_test": {
+   "v18": 0.881,
+   "cand": 0.925
+  },
+  "GATES": {
+   "catalogued >= 75%": [
+    82.1,
+    true
+   ],
+   "uncatalogued (confirmed) >= 50%": [
+    0.0,
+    false
+   ],
+   "fakes/field <= 0.3": [
+    0.509,
+    false
+   ],
+   "steady flags <= v18": [
+    62,
+    true
+   ],
+   "cluster steady flags <= v18": [
+    8,
+    false
+   ],
+   "red/masked steady flags <= v18 (shortcut)": [
+    19,
+    true
+   ],
+   "ordinary-star changes >= v18 (shortcut)": [
+    12,
+    true
+   ],
+   "gains not luck (p<0.05)": [
+    0.0035,
+    true
+   ]
+  },
+  "ALL_GATES_PASS": false,
+  "calibration_test": [
+   [
+    "0.0-0.1",
+    24628,
+    0.001
+   ],
+   [
+    "0.1-0.2",
+    4905,
+    0.002
+   ],
+   [
+    "0.2-0.3",
+    3132,
+    0.002
+   ],
+   [
+    "0.3-0.4",
+    3934,
+    0.003
+   ],
+   [
+    "0.4-0.5",
+    1409,
+    0.006
+   ],
+   [
+    "0.5-0.6",
+    1511,
+    0.009
+   ],
+   [
+    "0.6-0.7",
+    856,
+    0.022
+   ],
+   [
+    "0.7-0.8",
+    426,
+    0.038
+   ],
+   [
+    "0.8-0.9",
+    129,
+    0.047
+   ],
+   [
+    "0.9-1.0",
+    212,
+    0.566
+   ]
+  ]
+ }
+}

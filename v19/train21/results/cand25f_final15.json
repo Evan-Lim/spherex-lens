@@ -1,0 +1,218 @@
+{
+ "tag": "cand25f",
+ "cut": 0.695,
+ "test_fields": 120,
+ "rows": {
+  "1 changes on normal stars >= 60%": {
+   "v18": "11/22 (50.0%)",
+   "cand": "12/22 (54.5%)",
+   "target": 60,
+   "n": 22,
+   "PASS": false
+  },
+  "2 medium normal-star changes (S/N 10-50) >= 50%": {
+   "v18": "1/6",
+   "cand": "0/6",
+   "target": 50,
+   "n": 6,
+   "PASS": false
+  },
+  "3 globular cluster fields (GC_*) >= 40%": {
+   "v18": "0/0 (0.0%)",
+   "cand": "0/0 (0.0%)",
+   "target": 40,
+   "n": 0,
+   "PASS": false
+  },
+  "4 changes in star clusters, all GC fields >= 50%": {
+   "v18": "7/10 (70.0%)",
+   "cand": "7/10 (70.0%)",
+   "target": 50,
+   "n": 10,
+   "PASS": true
+  },
+  "5 RR Lyrae fields >= 75%": {
+   "v18": "6/11 (54.5%)",
+   "cand": "7/11 (63.6%)",
+   "target": 75,
+   "n": 11,
+   "PASS": false
+  },
+  "6 young-star fields >= 60%": {
+   "v18": "4/8 (50.0%)",
+   "cand": "4/8 (50.0%)",
+   "target": 60,
+   "n": 8,
+   "PASS": false
+  },
+  "7 uncatalogued changes, all >= 35%": {
+   "v18": "17/67 (25.4%)",
+   "cand": "13/67 (19.4%)",
+   "target": 35,
+   "n": 67,
+   "PASS": false
+  },
+  "8 uncatalogued, ATLAS-confirmed >= 50% (>= 50 stars)": {
+   "v18": "1/6 (16.7%)",
+   "cand": "0/6 (0.0%)",
+   "target": 50,
+   "n": 6,
+   "PASS": false
+  },
+  "9 blazar fields >= 70% (>= 10 stars)": {
+   "v18": "0/0 (0.0%)",
+   "cand": "0/0 (0.0%)",
+   "target": 70,
+   "n": 0,
+   "PASS": false
+  },
+  "10 ATLAS false-confirm rate <= 5% (300 control stars)": {
+   "v18": "-",
+   "cand": "3/48 pairs (6.2%), 34 stars",
+   "target": 5,
+   "n": 34,
+   "PASS": false
+  },
+  "11 calibration: every score band within +-10%": {
+   "v18": "-",
+   "cand": "worst band off by 80 pts",
+   "bands": [
+    [
+     "0.0-0.1",
+     24628,
+     0.001
+    ],
+    [
+     "0.1-0.2",
+     4905,
+     0.002
+    ],
+    [
+     "0.2-0.3",
+     3132,
+     0.002
+    ],
+    [
+     "0.3-0.4",
+     3934,
+     0.003
+    ],
+    [
+     "0.4-0.5",
+     1409,
+     0.006
+    ],
+    [
+     "0.5-0.6",
+     1511,
+     0.009
+    ],
+    [
+     "0.6-0.7",
+     856,
+     0.022
+    ],
+    [
+     "0.7-0.8",
+     426,
+     0.038
+    ],
+    [
+     "0.8-0.9",
+     129,
+     0.047
+    ],
+    [
+     "0.9-1.0",
+     212,
+     0.566
+    ]
+   ],
+   "target": 10,
+   "PASS": false
+  },
+  "12 time split (later data <= 5 pts worse)": {
+   "v18": "-",
+   "cand": "not measured (needs a training run on early data only)",
+   "target": 5,
+   "PASS": false
+  },
+  "13 50% found by S/N 15": {
+   "v18": "-",
+   "cand": "first S/N band with >= 50% found: 0-7",
+   "bins": [
+    [
+     "0-7",
+     4,
+     3,
+     3
+    ],
+    [
+     "7-10",
+     4,
+     3,
+     1
+    ],
+    [
+     "10-15",
+     5,
+     2,
+     3
+    ],
+    [
+     "15-20",
+     0,
+     0,
+     0
+    ],
+    [
+     "20-50",
+     20,
+     13,
+     10
+    ],
+    [
+     "50-1e+09",
+     62,
+     57,
+     52
+    ]
+   ],
+   "target": 15,
+   "PASS": true
+  },
+  "14 every group >= 30 stars": {
+   "v18": "-",
+   "cand": "{'1 changes on normal stars >= 60%': 22, '2 medium normal-star changes (S/N 10-50) >= 50%': 6, '3 globular cluster fields (GC_*) >= 40%': 0, '4 changes in star clusters, all GC fields >= 50%': 10, '5 RR Lyrae fields >= 75%': 11, '6 young-star fields >= 60%': 8, '7 uncatalogued changes, all >= 35%': 67, '8 uncatalogued, ATLAS-confirmed >= 50% (>= 50 stars)': 6, '9 blazar fields >= 70% (>= 10 stars)': 0}",
+   "target": 30,
+   "PASS": false
+  },
+  "15 catalogued changes found >= 90%": {
+   "v18": "69/95 (72.6%)",
+   "cand": "78/95 (82.1%)",
+   "target": 90,
+   "n": 95,
+   "PASS": false
+  },
+  "guard: steady stars flagged <= 3%": {
+   "v18": "199/2435 (8.2%)",
+   "cand": "62/2435 (2.5%)",
+   "target": 3,
+   "n": 2435,
+   "PASS": true
+  },
+  "guard: fakes per field <= 0.3": {
+   "v18": 4.571,
+   "cand": 0.509,
+   "target": 0.3,
+   "PASS": false
+  }
+ },
+ "auc_test": {
+  "v18": 0.881,
+  "cand": 0.925
+ },
+ "n_pass": 3,
+ "n_rows": 17,
+ "V19": false
+}

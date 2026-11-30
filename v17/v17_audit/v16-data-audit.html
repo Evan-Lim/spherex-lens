@@ -1,0 +1,510 @@
+<title>SPHEREx-Lens v16 Data Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with wide tables scrolling inside their own frames; severity encoded as a left tag, not cards everywhere. */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#161a24; --muted:#5a6072; --line:#dcdfe8;
+  --ir:#c2410c; --ir-soft:#fdeee5; --sky:#2f4fa8; --sky-soft:#e8edfa;
+  --crit:#b42318; --crit-soft:#fde8e6; --high:#b45309; --high-soft:#fdf1df; --med:#4d5b7c; --med-soft:#eceff6; --ok:#15803d; --ok-soft:#e4f4e9;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f121a; --surface:#161b26; --fg:#e6e9f2; --muted:#9aa2b8; --line:#2a3142;
+  --ir:#fb8a4c; --ir-soft:#3a2216; --sky:#8fa8f0; --sky-soft:#1c2440;
+  --crit:#f87171; --crit-soft:#3b1717; --high:#fbbf24; --high-soft:#352a12; --med:#a9b4d0; --med-soft:#222a3b; --ok:#4ade80; --ok-soft:#14301f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f121a; --surface:#161b26; --fg:#e6e9f2; --muted:#9aa2b8; --line:#2a3142;
+  --ir:#fb8a4c; --ir-soft:#3a2216; --sky:#8fa8f0; --sky-soft:#1c2440;
+  --crit:#f87171; --crit-soft:#3b1717; --high:#fbbf24; --high-soft:#352a12; --med:#a9b4d0; --med-soft:#222a3b; --ok:#4ade80; --ok-soft:#14301f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;gap:44px}
+section{display:grid;gap:16px;min-width:0}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.1rem;letter-spacing:-.01em}
+h2{font-size:1.5rem;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.12rem}
+p{margin:0;max-width:70ch}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:4px;max-width:70ch}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ir)}
+.sub{color:var(--muted)}
+.mono,code{font-family:var(--f-mono);font-size:.88em}
+.num{font-variant-numeric:tabular-nums}
+.lede{font-size:1.08rem}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ir);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.crit{background:var(--crit-soft);color:var(--crit)} .high{background:var(--high-soft);color:var(--high)} .med{background:var(--med-soft);color:var(--med)} .ok{background:var(--ok-soft);color:var(--ok)} .ir{background:var(--ir-soft);color:var(--ir)} .sky{background:var(--sky-soft);color:var(--sky)}
+/* cycle strip */
+.cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.82rem}
+.cycle span.s{background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:6px}
+.cycle span.a{color:var(--muted)}
+/* question blocks */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;min-width:0}
+.q-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.ladder{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ladder li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
+.ladder b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ladder li.smart{background:var(--sky-soft);border-radius:6px;padding:8px 10px}
+.ladder li.smart b{color:var(--sky)}
+.loop{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.loop div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.loop div b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ir);font-weight:500}
+@media (max-width:560px){.ladder li,.loop div{grid-template-columns:1fr;gap:2px}}
+/* problem register */
+.prob{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prob:last-child{border-bottom:0}
+.prob .id{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);padding-top:2px}
+.prob .body{display:grid;gap:8px;min-width:0}
+.prob .title{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.prob .title strong{font-family:var(--f-display);font-size:1.05rem;font-weight:600}
+.prob ul{font-size:.94rem}
+.evid{font-size:.86rem;color:var(--muted)}
+.group-label{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(120px,200px) 1fr 64px;gap:10px;align-items:center;font-size:.86rem}
+.bar .track{height:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ir)}
+.bar .fill.sky{background:var(--sky)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (max-width:560px){.bar{grid-template-columns:1fr 56px}.bar .track{grid-column:1/-1;grid-row:2}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.op{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.op h3{display:flex;gap:8px;align-items:baseline}
+a{color:var(--sky)}
+a:focus-visible{outline:2px solid var(--ir);outline-offset:2px}
+footer{color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · data-centric review · 23 Nov 2026</div>
+  <h1>v16 real/bogus model: data audit and data-centric plan</h1>
+  <p class="lede sub">Every problem found in the v16 study, broken into its smallest parts and ranked from major to minor. Also covers the quality questions the data has to answer, where better labels can come from, and what to do to the data before the next training run. Nothing was trained, changed in the repo or deployed.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p>The v16 model is mainly held back by its data. The real-sky answer key is too small (65 variables, 30 of 41 patches with none), too easy (the hard 3–10% cases are thrown out) and too far from the simulations (a simple classifier tells simulated rows from real ones with AUC 0.88). The data to fix this already exists. Inside the same 42 sky patches there are about <b>1,010 large-amplitude catalogued variables</b> and <b>830 Gaia-classified variables brighter than G = 17</b>. The label-building rules discard about 95% of them.</p>
+    <p>Even the asteroid result that "passes" is not proven yet. 58 of 65 caught gives a 95% range of <b>79–95%</b>, and the low end is under the 80% target.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How this review was done</h2>
+  <p>Each quality question went around this loop until the data could answer it, or until it was clear that more data is needed first:</p>
+  <div class="cycle" aria-label="Analysis cycle">
+    <span class="s">Initial question</span><span class="a">→</span><span class="s">Explore data</span><span class="a">→</span><span class="s">Tidy data</span><span class="a">→</span><span class="s">Analyse</span><span class="a">→</span><span class="s">Refine question</span><span class="a">↺</span>
+  </div>
+  <p>Questions move from <b>broad</b> (general exploration) to <b>focused</b> (one area) to <b>precise</b> (an exact metric and comparison). Only the precise level is a SMART question: specific, measurable, achievable, relevant and with a clear end point. Per your planning rule, end points are done-criteria, not dates.</p>
+  <p class="sub">What was examined: all 9 v16 datasets (84,354 simulated rows, 4,282 real-sky detections in 41 patches, 1,253 detections in 67 asteroid fields), the production label file <code>ml/data/labels.parquet</code> (12,150 rows), the answer-key build logs, the 42 patches' exposure lists, the cloud vote store, and live catalogue counts from VizieR (VSX, ASAS-SN) and the Gaia archive.</p>
+</section>
+
+<section>
+  <h2>1. Quality questions</h2>
+  <p>Your three example questions plus two more that came out of the data. Each shows the ladder from broad to SMART, then what one pass of the loop found.</p>
+
+  <div class="q">
+    <div class="q-head"><h3>Q1 · Would NASA trust this model?</h3><span class="pill crit">data can't answer yet</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Will NASA trust this model and use it, at up to 98% accuracy?</span></li>
+      <li><b>Focused</b><span>Is the score reliable on the real sky, for each kind of object, with error bars an outside reviewer would accept?</span></li>
+      <li class="smart"><b>SMART</b><span>On at least 250 real-sky variables, 250 real-sky asteroids and 1,000 steady stars, from at least 20 patches never used in training, does the model reach recall ≥ 80% per class with the <i>lower</i> 95% bound ≥ 75%, steady-star false alarms ≤ 2% (upper bound ≤ 3%), and calibration error ≤ 5%?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Real exam: 65 variables, 581 steady stars. Asteroid exam: 65 asteroids, 76 steady stars.</span></div>
+      <div><b>Tidy</b><span>Computed Wilson 95% intervals rather than single numbers.</span></div>
+      <div><b>Analyse</b><span>"Accuracy" can't be the target: a model that calls everything steady already scores <b>89.9%</b> (581 of 646) on the current exam. Variable recall 23% has a range of 14–35%. Asteroid recall 89% has a range of 79–95%. Reaching ±5 points at 80% needs about 250 examples per class, which is 4× more variables and 4× more asteroids than exist today.</span></div>
+      <div><b>Refine</b><span>Changed "98% accuracy" to per-class recall and false-alarm rate with confidence bounds, plus the sample sizes those bounds need. That turns this into a data-collection target (sections 3–4).</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q2 · Can the model learn by itself from the website?</h3><span class="pill crit">no data in the loop</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Can the model teach itself from the countless detections on the SPHEREx-Lens website?</span></li>
+      <li><b>Focused</b><span>Does the website produce labels the model can trust, and enough of them?</span></li>
+      <li class="smart"><b>SMART</b><span>Does the vote store reach at least 500 detections, each with at least 3 independent non-"unsure" votes and at least 80% agreement, spread over at least 20 patches, before any retraining from votes is switched on?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>The code is ready: <code>spherexlens/ml/active.py</code> picks the most uncertain detections for voting and can retrain from votes. The cloud vote bucket holds <b>5 vote files, all from 15 Nov</b>. The one I could read is "unsure"; the other four would not parse in my check. The live feature cache has 160 detections.</span></div>
+      <div><b>Tidy</b><span>Separated "the loop exists" from "the loop has data".</span></div>
+      <div><b>Analyse</b><span>Learning from the model's own predictions without outside labels repeats its own mistakes. That's confirmation bias, so it isn't safe. Votes help only once they are numerous and agree with each other. The queue also sends only uncertain items, so votes would be biased towards hard cases.</span></div>
+      <div><b>Refine</b><span>Changed "self-learning" to "human-labelled feedback with a minimum vote count and agreement rule, plus a random sample in the queue". Until the store meets the SMART bar, votes are a collection project, not a training source.</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q3 · Why does it pass the metrics but fail on the real sky?</h3><span class="pill high">answered: domain gap</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>SPHEREx-Lens passes every metric, but real-sky detection is still poor. Why?</span></li>
+      <li><b>Focused</b><span>How different are the simulated training rows from the real sky, and which differences matter?</span></li>
+      <li class="smart"><b>SMART</b><span>Can a classifier separate simulated rows from real-sky rows (adversarial validation)? Goal after the data fixes: AUC ≤ 0.65, down from today's value, with no single feature group able to separate them above 0.60.</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Profiled all 84,354 simulated and 646 labelled real rows: missing values, value ranges, kinds and brightness.</span></div>
+      <div><b>Tidy</b><span>Dropped 6 features that are 100% empty (P9), since they crash the profiler.</span></div>
+      <div><b>Analyse</b><span>Simulated vs real: <b>AUC 0.88</b>. The <i>pattern of missing values alone</i> gives <b>0.79</b>. PSF-fit features fail on 9–12% of real detections but only 0–0.2% of simulated ones. Each simulator makes only one class, and the simulator can be guessed from the features 63% of the time against 35% by chance.</span></div>
+      <div><b>Refine</b><span>The simulated metrics measure skill on simulations. The next question is which simulated rows look like the real sky, and how to weight or regenerate the rest (D5, A3, M2).</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q4 · Are the answer-key labels themselves right? <span class="sub" style="font-weight:400">(new)</span></h3><span class="pill high">answered: too strict, too thin</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the model failing, or is the answer key failing?</span></li>
+      <li><b>Focused</b><span>How many real variables enter the label funnel, where are they lost, and how close are the kept labels to the cut-offs?</span></li>
+      <li class="smart"><b>SMART</b><span>For the 42 patches: of the catalogued variables present, what share becomes a usable label, and what share of kept labels sits within 1.5× of a cut-off (10% change, 3% steady)? Target: ≥ 30% kept and ≤ 20% near a cut-off.</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Counted catalogue entries per patch (VizieR, Gaia) and parsed the answer-key build logs.</span></div>
+      <div><b>Tidy</b><span>The CfA VizieR mirror sometimes returned 0 rows. Retried and kept the larger of two runs, so counts are lower bounds.</span></div>
+      <div><b>Analyse</b><span>About 1,010 large-amplitude VSX variables plus 830 Gaia variables (G &lt; 17) are in the patches, and 65 become labels (<b>≈ 4–6%</b>). <b>40%</b> of kept variables changed by only 10–15%, right next to the 10% cut. <b>1,519</b> real detections in the 3–10% "grey zone" are thrown away, so the model never sees the hard middle.</span></div>
+      <div><b>Refine</b><span>The label <i>definition</i> needs repair before the model is judged. Is it "a catalogued variable star" or "this star changed between these two visits"? Those are different questions (P3).</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-head"><h3>Q5 · Does the training sky look like the sky SPHEREx sees? <span class="sub" style="font-weight:400">(new)</span></h3><span class="pill high">answered: thin coverage</span></div>
+    <ol class="ladder">
+      <li><b>Broad</b><span>Is the data varied enough?</span></li>
+      <li><b>Focused</b><span>Which kinds of sky, and how many visits, are behind the labels?</span></li>
+      <li class="smart"><b>SMART</b><span>Do at least 20 of the patches each contribute at least 5 positive labels, covering bulge, disc, Magellanic Clouds, high latitude and ecliptic, with at least 3 visits behind each label?</span></li>
+    </ol>
+    <div class="loop">
+      <div><b>Explore</b><span>Visits per patch from the exposure lists; labels per patch from the exam.</span></div>
+      <div><b>Tidy</b><span>Grouped exposures into visits (gaps &gt; 20 days).</span></div>
+      <div><b>Analyse</b><span>Only 11 of 41 patches have any variable label. 3 patches (Bulge_East 23, LMC_South 10, SMC_Bar 10) hold 43 of 65. <b>22 of 42 patches have only 2 visits</b>, so there is one before/after pair and no light curve. LMC_North has 1 visit. The 6 ecliptic patches have <b>no</b> labelled rows at all, steady or variable, even though asteroids live there.</span></div>
+      <div><b>Refine</b><span>Choose new patches by what they add to the labels, not by fame. The LMC patches next to SPHEREx's south-pole deep field already have 800–900 exposures each and are underused.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Problem register, major to minor</h2>
+  <p>Each problem is split into its smallest parts. IDs are used by the plan in sections 4–5. <span class="pill crit">critical</span> blocks trust in the model; <span class="pill high">high</span> biases results; <span class="pill med">medium</span> wastes signal or adds noise; <span class="pill ok">low</span> is housekeeping.</p>
+
+  <div class="group-label">Critical</div>
+  <div>
+    <div class="prob"><span class="id">P1</span><div class="body">
+      <div class="title"><strong>Too few real-sky variable labels</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>65 variables on the "probable" key, 18 on the strict key, only 7 from VSX.</li>
+        <li>30 of 41 patches have zero variables, and 3 patches hold 66% of them (43 of 65).</li>
+        <li>Variable recall of 23% has a 95% range of 14–35%, too wide to compare model versions.</li>
+        <li>VSX-only recall (2 of 7) can't be measured at all.</li>
+      </ul>
+      <div class="evid">Evidence: <code>realexam6p_m</code> per-patch counts; Wilson intervals.</div>
+    </div></div>
+
+    <div class="prob"><span class="id">P2</span><div class="body">
+      <div class="title"><strong>The label funnel throws away ~95% of real variables</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Catalogued and present: ≈ 1,010 VSX variables with amplitude ≥ 0.25 mag, 830 Gaia DR3 variables with G &lt; 17, 412 ASAS-SN. Kept: 65.</li>
+        <li>Loss 1, whole epoch pairs: 14 of 32 logged pairs were dropped because fewer than 30 "ordinary" comparison stars passed the G &lt; 17 + dominance rule. This hits crowded and Magellanic fields hardest.</li>
+        <li>Loss 2, too few matched exposures: 303 candidates had fewer than 3 wavelength-matched exposure pairs.</li>
+        <li>Loss 3, blends: 454 candidates were dropped by the strict key because the star gives under 50% of the light in its 15″ box.</li>
+        <li>Loss 4, no change seen: 172 catalogued variables changed by under 10% or under 3σ between the two visits, probably because they were caught at a similar phase.</li>
+      </ul>
+      <div class="evid">Evidence: VizieR/Gaia counts within 4.8′ of each patch centre (lower bounds, not de-duplicated between catalogues); STAT lines in <code>e6np*.log</code> and <code>e6ns*.log</code>.</div>
+    </div></div>
+
+    <div class="prob"><span class="id">P3</span><div class="body">
+      <div class="title"><strong>The label definition is ambiguous, and its gaps make the exam easier than reality</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Two different questions share one label: "is this a variable star?" (catalogue) and "did it change between these two visits?" (measurement).</li>
+        <li>Catalogued variables that did not change are neither labelled "steady" nor "variable". They simply vanish, so the class "known variable, quiet this time" doesn't exist.</li>
+        <li>Steady means change under 3% and variable means change of at least 10%. The 1,519 detections between 3% and 10% are discarded, so the reported false-alarm rate is measured only on easy cases.</li>
+        <li>40% of kept variables changed by 10–15%. Small errors in the zero point or scatter flip these labels.</li>
+        <li>Labels are hard 0/1 with no confidence attached, though the measurement gives a significance for each one.</li>
+      </ul>
+      <div class="evid">Evidence: <code>build_realexam6.py</code> rules; <code>extra</code> column (measured change) in the exam files.</div>
+    </div></div>
+
+    <div class="prob"><span class="id">P4</span><div class="body">
+      <div class="title"><strong>Simulated training data doesn't look like the real sky</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>Adversarial validation, simulated against labelled real rows, grouped by patch: AUC 0.88 (0.5 would mean "can't tell apart").</li>
+        <li>The missing-value pattern alone gives AUC 0.79. PSF-fit failures (FWHM ratio, ellipticity, PSF χ²) occur on 9–12% of real rows against 0–0.2% of simulated rows. Noise ratio is missing on 12% of real rows against 0.2%.</li>
+        <li>The shift is spread thinly over many features, with no single culprit (largest permutation drops: exposure quality, ecliptic latitude, field-context features). It has to be fixed in how the data is generated, not by dropping one column.</li>
+      </ul>
+      <div class="evid">Evidence: HistGradientBoosting, 5-fold GroupKFold by patch, 8,000 simulated rows against 646 real rows.</div>
+    </div></div>
+
+    <div class="prob"><span class="id">P5</span><div class="body">
+      <div class="title"><strong>Each simulator makes only one answer, which invites shortcuts</strong><span class="pill crit">critical</span></div>
+      <ul>
+        <li>5 of 6 simulated sets are single-class: cross-injections, star variability (×2) and asteroid-like are 100% "real"; fake movers are 100% "bogus".</li>
+        <li>The simulator can be identified from the features 63% of the time (chance is 35%). A model can learn "which simulator made this?" instead of "is it real?".</li>
+        <li>The default model <code>rb-2026.11.13-1</code> has the same flaw for dipoles: its model card shows dipoles score 100%, because almost no bogus dipoles exist.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P6</span><div class="body">
+      <div class="title"><strong>Most patches have only two visits</strong><span class="pill crit">critical for variables</span></div>
+      <ul>
+        <li>22 of 42 patches have 2 visits, 13 have 3, 5 have 4, and LMC_North has 1. That's one before/after pair for most of the sky.</li>
+        <li>With two samples, a variable star caught at the same phase looks steady (feeds P2 loss 4), and amplitude can't be told apart from noise.</li>
+        <li>The LMC patches near SPHEREx's south deep field have 815–906 exposures. That depth is used for wavelength matching but not as time sampling.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">High</div>
+  <div>
+    <div class="prob"><span class="id">P7</span><div class="body">
+      <div class="title"><strong>The asteroid exam only tests bright asteroids, and its "pass" is borderline</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Real asteroid S/N: 5th percentile 25, median 55. Simulated asteroid-like S/N: median 17. Faint asteroids are never tested on the real sky.</li>
+        <li>58 of 65 caught gives a 95% range of 79–95%, so the 80% target isn't met with confidence.</li>
+        <li>Only 76 steady stars in the asteroid fields: "0 false alarms" has a 95% upper bound of about 4%.</li>
+        <li>All 65 real asteroids appear as single positive/negative blobs (0 dipoles). Any feature that relies on dipole shape is useless for real asteroids.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P8</span><div class="body">
+      <div class="title"><strong>Optical catalogues give the wrong amplitude at SPHEREx wavelengths</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>VSX, Gaia and ASAS-SN amplitudes are optical (V, G). SPHEREx sees 0.75–5 µm, where pulsating stars usually vary less (RR Lyrae, Cepheids) and Miras still vary a lot. An "amplitude ≥ 0.25 mag" catalogue cut doesn't mean a 25% SPHEREx change.</li>
+        <li>So "catalogued variable" is a weak positive label until an infrared amplitude backs it. This partly explains loss 4 in P2.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P9</span><div class="body">
+      <div class="title"><strong>27% of the production features are always empty</strong><span class="pill high">high</span></div>
+      <ul>
+        <li><code>n_pairs_seen</code>, <code>colour_cross_detector</code>, <code>spec_ch4</code>, <code>spec_h2o</code>, <code>spec_nir_slope</code> and <code>asteroid_match</code> are 100% missing in every training set, and in <code>labels.parquet</code>.</li>
+        <li>Training and serving don't match: the website fills <code>asteroid_match</code> when its JPL check runs, but the model never saw a value. It's harmless today only because the trees never split on it.</li>
+        <li><code>n_pairs_seen</code> is exactly the multi-visit signal P6 needs, and it's left unused.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P10</span><div class="body">
+      <div class="title"><strong>The human-feedback loop is empty</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>5 vote files in the cloud store, all from 15 Nov. One is readable and says "unsure".</li>
+        <li>The vote queue sends only the most uncertain detections, so even many votes would be a biased sample.</li>
+        <li>There is no rule yet for the minimum number of voters per detection or for agreement.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P11</span><div class="body">
+      <div class="title"><strong>Labels leak into features</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>In the default model, "mask" bogus labels are defined by <code>masked_frac</code>, which is also a feature, so its importance is inflated. This is already noted in the model card.</li>
+        <li>Asteroid labels come from the JPL match. Using <code>asteroid_match</code> as a feature (P9) would let the asteroid exam grade itself, so it needs a separate holdout.</li>
+        <li>A wavelength-matched change feature would copy the variable answer key unless it is computed from <i>different exposures</i> than the label (see E2).</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P12</span><div class="body">
+      <div class="title"><strong>Calibration is fitted on too few real rows</strong><span class="pill high">high</span></div>
+      <ul>
+        <li>Real-sky calibration error is 6.2% on the main exam and 8.1–9.4% on asteroids. Both come from small sets: an isotonic fit on about 65 positives mostly memorises them.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Medium</div>
+  <div>
+    <div class="prob"><span class="id">P13</span><div class="body">
+      <div class="title"><strong>Mixed-up label vocabulary in <code>labels.parquet</code></strong><span class="pill med">medium</span></div>
+      <ul>
+        <li>The <code>category</code> column mixes two kinds of value: event types (<code>mover</code>, <code>brightening</code>, <code>fading</code>, <code>masked</code>, <code>edge</code>, <code>vsx_variable</code>) and 18 detector/half codes (<code>1/SPHEREx-D2</code>, <code>3/SPHEREx-D5</code>, …). This is the "Cofe/Coffee" problem.</li>
+        <li>Source names don't match between files: <code>injection</code> / <code>null_test</code> / <code>mask</code> / <code>answer_key</code> in parquet, numeric codes 0–41 in the sandbox. There's no shared dictionary.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P14</span><div class="body">
+      <div class="title"><strong>Capped and extreme values</strong><span class="pill med">medium</span></div>
+      <ul>
+        <li><code>bright_star_gmag</code> tops out at exactly 16.0, a catalogue cap that silently means "no bright star found", not a real magnitude.</li>
+        <li><code>psf_chi2</code> reaches 770,000 and <code>snr</code> reaches 31,600 (saturated stars). These are unbounded scales with no flag for saturation.</li>
+      </ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P15</span><div class="body">
+      <div class="title"><strong>85% of real-sky detections are unlabelled and unused</strong><span class="pill med">medium</span></div>
+      <ul><li>3,636 of 4,282 detections in the real exam carry no label. They would help with domain matching (D5) and unsupervised checks, but only once P3 is fixed, because many are the grey-zone cases.</li></ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P16</span><div class="body">
+      <div class="title"><strong>No real-sky labels on the ecliptic</strong><span class="pill med">medium</span></div>
+      <ul><li>Ecl_000, 030, 150, 180, 210 and 330 have 0 labelled rows (145 detections, all unlabelled). These are the patches with the most asteroids and zodiacal light.</li></ul>
+    </div></div>
+
+    <div class="prob"><span class="id">P17</span><div class="body">
+      <div class="title"><strong>The baseline model doesn't use colour</strong><span class="pill med">medium</span></div>
+      <ul><li>v16 found star colour drives the false brightness changes (blue −11% against red −29% before wavelength matching), yet the production feature set has no colour field filled (see P9).</li></ul>
+    </div></div>
+  </div>
+
+  <div class="group-label">Low</div>
+  <div>
+    <div class="prob"><span class="id">P18</span><div class="body">
+      <div class="title"><strong>Study data sits in a temp folder that is being cleaned</strong><span class="pill ok">low, urgent</span></div>
+      <ul>
+        <li>On 22 Nov part of the sandbox was cleared: <code>data_c</code>, <code>data_k</code>, <code>data_star2_k</code>, <code>data_fm2_k</code> and <code>realexam6p_k</code> are empty, and its Python environment lost <code>threadpoolctl</code>. The v16 inputs (<code>*_m</code> folders) survive for now.</li>
+      </ul>
+    </div></div>
+    <div class="prob"><span class="id">P19</span><div class="body">
+      <div class="title"><strong>Checked and fine</strong><span class="pill ok">no action</span></div>
+      <ul><li>No exact duplicate rows in any set. No NaN or float16 overflow in image stamps. Fewer than 1% of stamps have an empty plane (asteroid set only).</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Where better data can come from</h2>
+  <p>Counts marked <span class="pill sky">measured</span> come from live queries within 4.8′ of the 42 patch centres today. These are lower bounds, overlap between catalogues isn't removed, and the brightness cut is noted. The others come from the source papers.</p>
+
+  <div class="bars" aria-label="Variable labels: used vs available in the same 42 patches">
+    <div class="bar"><span>Used by v16 (probable key)</span><div class="track"><div class="fill sky" style="width:3.5%"></div></div><span class="v">65</span></div>
+    <div class="bar"><span>ASAS-SN in patches</span><div class="track"><div class="fill" style="width:22.4%"></div></div><span class="v">412</span></div>
+    <div class="bar"><span>Gaia DR3 variables, G &lt; 17</span><div class="track"><div class="fill" style="width:45.1%"></div></div><span class="v">830</span></div>
+    <div class="bar"><span>VSX, amplitude ≥ 0.25 mag</span><div class="track"><div class="fill" style="width:54.9%"></div></div><span class="v">1,010</span></div>
+    <div class="bar"><span>Gaia DR3 variables, all</span><div class="track"><div class="fill" style="width:83.5%"></div></div><span class="v">1,536</span></div>
+    <div class="bar"><span>VSX, all</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">2,752</span></div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Fit to SPHEREx</th><th>Use it for</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>SPHEREx deep fields</b> (north and south ecliptic poles) and the LMC patches next to the south pole</td><td>Hundreds of visits of the same sky. The LMC patches already hold 815–906 exposures.</td><td>Same instrument, same wavelengths, same artefacts</td><td>Real light curves, so a variable can be confirmed from many visits, not two (P2, P6). Steady stars confirmed over many visits.</td><td><span class="pill ok">first choice</span></td></tr>
+      <tr><td><b>SPHEREx Level-2 flag maps</b> plus the artefact papers (electrical-artefact bestiary, persistence flagging)</td><td>Per-pixel flags for persistence, ghosts, transients and outliers</td><td>Native</td><td>Real "bogus" labels from SPHEREx itself, instead of only half-split nulls (P5). Define a glitch taxonomy.</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>VSX</b> (AAVSO) <span class="pill sky">measured</span></td><td>2,752 entries in patches, 1,010 with amplitude ≥ 0.25 mag. Includes OGLE designations.</td><td>Optical amplitudes (P8)</td><td>Candidate positives, re-measured at matched wavelength</td><td><span class="pill ok">use, re-measure</span></td></tr>
+      <tr><td><b>Gaia DR3 variability classifier</b> <span class="pill sky">measured</span></td><td>1,536 in patches (830 with G &lt; 17). 12.4 M sources in 24 classes all-sky.</td><td>Optical, but gives the variability class</td><td>Class-aware labels (Mira vs RR Lyrae vs eclipsing), so expected infrared amplitude can be set per class</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>OGLE Collection of Variable Stars</b></td><td>&gt; 1 M variables in the bulge, LMC and SMC: 9 of our patches. Includes 65,981 Miras.</td><td>Optical I-band, deep, long baselines</td><td>Dense, well-classified positives exactly where our patches are crowded. Periods let us predict the phase at each SPHEREx visit (fixes loss 4).</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>VVV / VIVA and VIVACE</b></td><td>Near-infrared K<sub>s</sub> light curves for the bulge and disc: 45 M candidates (VIVA, about 10:1 contaminated), about 1.4 M likely variables (VIVACE)</td><td>K<sub>s</sub> ≈ 2.2 µm is inside the SPHEREx range</td><td>Infrared amplitudes for bulge stars, the direct fix for P8 in Baade's Window and the Bulge patches. Use VIVACE, not raw VIVA.</td><td><span class="pill ok">use (bulge)</span></td></tr>
+      <tr><td><b>unTimely</b> (WISE/NEOWISE W1 3.4 µm, W2 4.6 µm, 2010–2020) and its variability catalogue</td><td>16–17 points per light curve, full sky. The variability catalogue reports 8.3 M W1 variables.</td><td>Overlaps the SPHEREx red end</td><td>All-sky infrared variability check for any candidate, including high-latitude patches. The variability catalogue is a preprint, so treat it as supporting evidence only.</td><td><span class="pill high">use with care</span></td></tr>
+      <tr><td><b>ASAS-SN variables</b> <span class="pill sky">measured</span></td><td>412 in patches. Bright stars (V ≲ 17).</td><td>Optical</td><td>Bright-star positives, and cross-checking VSX</td><td><span class="pill med">secondary</span></td></tr>
+      <tr><td><b>JPL Horizons / SBDB + NEOWISE single-exposure tracklets</b> (MPC-vetted)</td><td>Predicted asteroid positions at each SPHEREx exposure. Infrared detections of the same asteroids.</td><td>NEOWISE is infrared, close in wavelength</td><td>More real asteroids, including fainter ones (V 19–20.5), and ecliptic patches (P7, P16). Use MPC-vetted tracklets only.</td><td><span class="pill ok">use</span></td></tr>
+      <tr><td><b>ZTF artefact dataset</b> (Zenodo 15076426)</td><td>1,127 expert-labelled optical artefacts, 1,213 tags, 28×28 and 63×63 FITS</td><td>Different telescope, pixel scale and wavelength</td><td>Template for a labelled glitch vocabulary. Not for direct training.</td><td><span class="pill med">reference only</span></td></tr>
+      <tr><td><b>Kaggle PLAsTiCC</b> (and the 2025 TDE challenge)</td><td>Simulated LSST optical light curves, 18 classes</td><td>Simulated, optical, no images</td><td>Not useful for image real/bogus. Possibly for a light-curve classifier much later.</td><td><span class="pill crit">skip</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">No public Kaggle real/bogus image set exists for infrared data. The nearest image sets (ZTF, ATLAS, DES) are optical and would add their own domain gap.</p>
+</section>
+
+<section>
+  <h2>4. Data-centric plan (before any training)</h2>
+  <p>Each operation names the problems it fixes and a check that says when it's done.</p>
+  <div class="grid2">
+    <div class="op">
+      <h3><span class="pill ir">Clean</span></h3>
+      <ul>
+        <li><b>C1</b> Remove the 6 always-empty features, or fill them for real: <code>n_pairs_seen</code> from the visit count and <code>asteroid_match</code> with its own holdout. <i>Done when</i> no training column is more than 95% missing. (P9)</li>
+        <li><b>C2</b> Replace the capped <code>bright_star_gmag</code> = 16 with "none within limit" plus a flag, log-scale <code>snr</code> and <code>psf_chi2</code>, and add a saturation flag. <i>Done when</i> no feature has a hidden sentinel value. (P14)</li>
+        <li><b>C3</b> Move all study data out of the temp folder into a versioned data folder, with a manifest and checksums. <i>Done when</i> a clean checkout can rebuild every table. (P18)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Label consistently</span></h3>
+      <ul>
+        <li><b>L1</b> Split <code>category</code> into <code>event_type</code> and <code>detector_half</code>. One shared source dictionary for parquet and sandbox. (P13)</li>
+        <li><b>L2</b> Four label classes instead of two: <i>changed-real</i>, <i>steady</i>, <i>catalogued-but-quiet</i>, <i>grey-zone</i>. Only the first two train the classifier. The other two go into evaluation. (P3)</li>
+        <li><b>L3</b> Soft labels: store the measured change and its significance with every label, and weight training by it. (P3, P12)</li>
+        <li><b>L4</b> Positives need two sources to agree, for example an OGLE/VSX/Gaia class <i>and</i> an infrared light curve (VVV, unTimely or SPHEREx multi-visit) <i>and</i> a SPHEREx matched-wavelength change. (P2, P8)</li>
+        <li><b>L5</b> Vote rules: at least 3 non-"unsure" votes and at least 80% agreement, plus 20% random items in the queue. (P10)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Augment</span></h3>
+      <ul>
+        <li><b>A1</b> Relax the funnel. Allow ordinary comparison stars down to G &lt; 18 chosen locally, use every visit pair in multi-visit patches, and use catalogue periods to skip visit pairs at the same phase. <i>Done when</i> at least 250 variables come from at least 20 patches. (P1, P2, P6)</li>
+        <li><b>A2</b> Add patches chosen for label yield: the 18 patches already holding at least 10 large-amplitude VSX stars, more OGLE bulge and Magellanic fields, and the ecliptic-pole deep fields. (P1, P16)</li>
+        <li><b>A3</b> Make every simulator produce both classes: bogus dipoles from misregistered bright stars, bogus monopoles from persistence and ghosts using SPHEREx flags, real movers as split blobs. <i>Done when</i> the simulator can be guessed from features no better than 45% of the time (chance 35%). (P5)</li>
+        <li><b>A4</b> Inject real infrared light curves (VVV / unTimely amplitudes by class) into real SPHEREx images at the right wavelength, not generic brightness steps. (P8)</li>
+        <li><b>A5</b> Simulate PSF-fit failures and blends at the real-sky rate (9–12%). <i>Done when</i> missing-value patterns alone separate simulated from real at AUC ≤ 0.60. (P4)</li>
+        <li><b>A6</b> Faint real asteroids (V 19–20.5) from JPL predictions in ecliptic patches, plus 1,000 or more steady stars in asteroid fields. (P7, P16)</li>
+      </ul>
+    </div>
+    <div class="op">
+      <h3><span class="pill ir">Engineer features</span></h3>
+      <ul>
+        <li><b>E1</b> Multi-visit features when a patch has 3 or more visits: constancy χ², robust amplitude, and number of visits where the source is detected. (P6, P9)</li>
+        <li><b>E2</b> Split the exposures. Use half of the wavelength-matched exposures for the label and the other half for a "matched change" feature. The two halves are independent measurements, so the feature doesn't repeat the label. (P11)</li>
+        <li><b>E3</b> Colour features from the SPHEREx spectrum itself (blue/red slope), filling <code>colour_cross_detector</code>. (P17)</li>
+        <li><b>E4</b> Missing-value indicators as explicit columns (for example "PSF fit failed"), so missingness is a known signal and not a hidden one. (P4)</li>
+        <li><b>E5</b> Split-blob pairing for movers: distance and flux ratio between a + blob and a − blob in the same pair, the real signature of an asteroid. (P7)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Algorithm changes</h2>
+  <p>These come from the problems above, not from copying another project.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Change</th><th>Why, in SPHEREx-Lens terms</th><th>Fixes</th></tr></thead>
+    <tbody>
+      <tr><td><b>M1</b> Three separate decisions instead of one "real" score: glitch vs astrophysical, asteroid vs not, changed vs steady</td><td>The three have different evidence (image shape, motion, brightness over time) and different label sources. One score hides that variables fail while glitch rejection works. Variability keeps being decided by measurement (E1, E2), with ML as a check.</td><td>P1, P3, P7</td></tr>
+      <tr><td><b>M2</b> Weight simulated rows by how real-sky-like they look (density-ratio weights from the adversarial classifier), capped so no row dominates</td><td>Simulated rows that look like the real sky count more, so the 0.88 gap stops steering the model. Cheaper than regenerating everything.</td><td>P4</td></tr>
+      <tr><td><b>M3</b> Learn from soft labels (L3) with a noise-tolerant loss</td><td>40% of positives sit near the cut-off. A hard 0/1 label there is partly noise.</td><td>P3</td></tr>
+      <tr><td><b>M4</b> Pick each class's threshold for a false-alarm budget (≤ 2% steady), not 0.5</td><td>Users care about false alarms on steady stars. 0.5 has no meaning after reweighting.</td><td>P12</td></tr>
+      <tr><td><b>M5</b> Calibrate with a 2-parameter fit until a class has 300 or more real labels, then switch to isotonic</td><td>Isotonic calibration on about 65 positives memorises them.</td><td>P12</td></tr>
+      <tr><td><b>M6</b> Report every metric with a patch-bootstrap 95% interval, and keep leave-patches-out evaluation</td><td>Patches differ more than detections do. Intervals stop "pass" claims like the 89% asteroid result.</td><td>P1, P7</td></tr>
+      <tr><td><b>M7</b> Use unlabelled real detections only for domain matching, not self-training</td><td>Self-training on 3,636 unlabelled rows would copy the current bias (Q2).</td><td>P10, P15</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. Gates before the next training run</h2>
+  <p>Training starts only when all of these hold, as you asked: data first.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Gate</th><th>Today</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>Real-sky variables (two-source agreed)</td><td class="num">65 (18 strict)</td><td class="num">≥ 250 from ≥ 20 patches</td></tr>
+      <tr><td>Real-sky asteroids</td><td class="num">65, S/N ≥ 25</td><td class="num">≥ 250, including ≥ 50 at V 19–20.5</td></tr>
+      <tr><td>Steady stars in exams</td><td class="num">581 + 76</td><td class="num">≥ 1,000, ecliptic included</td></tr>
+      <tr><td>Patches with ≥ 5 positives</td><td class="num">5</td><td class="num">≥ 20</td></tr>
+      <tr><td>Simulated vs real separability (AUC)</td><td class="num">0.88</td><td class="num">≤ 0.65</td></tr>
+      <tr><td>Simulator identifiable from features</td><td class="num">63% (chance 35%)</td><td class="num">≤ 45%</td></tr>
+      <tr><td>Always-empty feature columns</td><td class="num">6 of 22</td><td class="num">0</td></tr>
+      <tr><td>Labels with confidence and source recorded</td><td class="num">0%</td><td class="num">100%</td></tr>
+      <tr><td>Votes usable for training (≥ 3 votes, ≥ 80% agreement)</td><td class="num">0</td><td class="num">≥ 500 before votes are switched on</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Blocker to flag: A1, A2 and A6 need new SPHEREx downloads from IRSA, which was unstable last week (502 errors), and VizieR's main server timed out today. Both may slow data collection.</p>
+</section>
+
+<section>
+  <h2>7. Limits of this review</h2>
+  <ul>
+    <li>Catalogue counts are lower bounds. The VizieR mirror dropped some answers, so I kept the larger of two runs, and overlap between VSX, Gaia and ASAS-SN wasn't removed.</li>
+    <li>OGLE, VVV and unTimely numbers come from their papers and weren't counted per patch. The unTimely variability catalogue is a 2025 preprint.</li>
+    <li>The funnel figures come from the logged build runs (32 epoch pairs), not a fresh rebuild.</li>
+    <li>4 of 5 vote files couldn't be read in my check. That may be a format issue rather than empty votes.</li>
+    <li>No model was trained or retrained. All numbers describe the data and the existing v16 results.</li>
+  </ul>
+</section>
+
+<footer>
+  <div><b>Sources:</b>
+    <a href="https://arxiv.org/pdf/2509.08894">OGLE review (2025)</a> ·
+    <a href="https://uhra.herts.ac.uk/id/eprint/8655/">VVV VIVA-I</a> ·
+    <a href="https://arxiv.org/pdf/2110.15371">VIVACE</a> ·
+    <a href="https://arxiv.org/pdf/2209.14327">unTimely</a> ·
+    <a href="https://arxiv.org/abs/2511.22071v1">unTimely variables (preprint)</a> ·
+    <a href="https://ui.adsabs.harvard.edu/abs/2023A&amp;A...674A..14R">Gaia DR3 classification</a> ·
+    <a href="https://dc.g-vo.org/rr/q/lp/custom/CDS.VizieR/II/366">ASAS-SN II/366</a> ·
+    <a href="https://zenodo.org/records/15076426">ZTF artefact dataset</a> ·
+    <a href="https://arxiv.org/pdf/2504.08053">artefact dataset paper</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/SPHEREx/docs/SPHEREx_Expsupp_QR.pdf">SPHEREx Explanatory Supplement</a> ·
+    <a href="https://arxiv.org/pdf/2608.09862">SPHEREx artefact bestiary</a> ·
+    <a href="https://arxiv.org/pdf/2608.21639">SPHEREx persistence flagging</a> ·
+    <a href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec4_3.html">NEOWISE moving objects</a> ·
+    <a href="https://huggingface.co/datasets/BrachioLab/PLAsTiCC">PLAsTiCC mirror</a>
+  </div>
+  <div>Analysis scripts: <span class="mono">scratchpad/dc/audit1.py, audit2.py, counts.py</span>. Read-only on the repo and the v16 sandbox.</div>
+</footer>
+</div>

@@ -1,0 +1,22 @@
+{
+ "track": 4,
+ "updated": "2026-11-23 19:06",
+ "state": "COMPLETE (gates partly failed, documented)",
+ "milestones": {
+  "sia_listing": "done",
+  "download": "done: 5675 QR3 rows listed, cut-outs in cache/ (949 MB), ~3% rejected (centre <12 px from edge)",
+  "ogle": "done (track6 parse + ogle/ogle_extra_stars.csv bulge ECL)",
+  "vclass_map": "done vclass_map.csv",
+  "exam_build": "done: realexam8/*.npz 42 patches, 23178 rows; variant realexam8_sig5 (17 patches, regular pairs only)",
+  "phase_targeted": "done: 347 runs, 10 changed (6 pulsator, 4 EB), 1 detected",
+  "funnel": "done funnel.csv / funnel_sig5.csv",
+  "summary": "summary_raw.md (+ summary.json, summary_sig5.json); SUMMARY.md blocked for subagent report files"
+ },
+ "gates": {
+  "changed_real>=250": "PASS 281",
+  "patches>=20": "FAIL 14 patches with changed_real (9 with >=5)",
+  "pulsator>=30": "FAIL 6",
+  "eclipsing>=30": "FAIL 11",
+  "detection_rate>=60%": "FAIL 13.7% (sigma5 variant 15.4%)"
+ }
+}

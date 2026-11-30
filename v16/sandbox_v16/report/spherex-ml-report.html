@@ -1,0 +1,221 @@
+<title>SPHEREx-Lens Real/Bogus Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column (~70ch) with full-width tables in scroll boxes; scorecard first, detail after. */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --fg:#17202b; --muted:#5a6676; --line:#d9dee5;
+  --accent:#b4441c;            /* infrared red: SPHEREx sees 0.75-5 micron */
+  --ok:#1d7a46; --ok-bg:#e3f3ea; --bad:#a3262a; --bad-bg:#fbe7e7; --warn:#8a5a00; --warn-bg:#fdf1d8;
+  --code-bg:#eef1f5;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --panel:#161d25; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2b3540;
+  --accent:#f08a5d; --ok:#5fd394; --ok-bg:#12301f; --bad:#ff8a8a; --bad-bg:#3a1719; --warn:#f2c46b; --warn-bg:#33270e; --code-bg:#1d2630; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --panel:#161d25; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2b3540;
+  --accent:#f08a5d; --ok:#5fd394; --ok-bg:#12301f; --bad:#ff8a8a; --bad-bg:#3a1719; --warn:#f2c46b; --warn-bg:#33270e; --code-bg:#1d2630; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.45rem;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:1.1rem}
+p,ul,ol{margin:0;max-width:70ch}
+section{display:grid;gap:14px}
+ul,ol{padding-left:1.3em;display:grid;gap:6px}
+.eyebrow{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.08rem;color:var(--muted)}
+.meta{font:.85rem var(--mono);color:var(--muted)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+.pill{display:inline-block;font:600 .75rem var(--mono);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pass{color:var(--ok);background:var(--ok-bg)} .fail{color:var(--bad);background:var(--bad-bg)} .part{color:var(--warn);background:var(--warn-bg)}
+.callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:16px 18px;display:grid;gap:10px}
+.final{font-weight:600}
+.final td{background:var(--code-bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.card h3{font-size:1rem}
+.small{font-size:.88rem;color:var(--muted)}
+.path{font:.8rem var(--mono);word-break:break-all;color:var(--muted)}
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:10px">
+  <div class="eyebrow">SPHEREx-Lens · machine-learning study · final report</div>
+  <h1>SPHEREx-Lens real/bogus model, version 16</h1>
+  <p class="lede">An offline study, run after the demo was recorded, of how far a machine-learning model can go in sorting real changes on the sky from image glitches in SPHEREx DR1 data. It covers each version, what goes into the model, the problems found, the tools used and the results against the targets.</p>
+  <p class="meta">15 Nov 2026 · sandbox study · the system shown in the demo video is unchanged</p>
+</header>
+
+<div class="callout">
+  <h3>How this report relates to the demo, slides and paper</h3>
+  <p>The demo system, slides and paper stay as recorded. Their scope statement lists a machine-learning real/bogus classifier as out of scope, and the website's ML score (<code>rb-2026.11.13-1</code>) is described as a ranking aid that never decides. Everything in this report is a separate sandbox study that builds on that system without changing it. Read it as future work: what an ML classifier can and cannot do on SPHEREx data, and what the pipeline would need first.</p>
+</div>
+
+<section>
+  <h2>1. Bottom line</h2>
+  <p>Version 16 is a strong <b>glitch filter</b> and a working <b>asteroid finder</b>: it catches 89% of genuine real-sky asteroids with no false alarms on steady stars, and its probabilities are well calibrated. It is <b>not</b> a variable-star finder. It confirms only about 1 in 4 of the trustworthy real variable stars, and the study shows why. Six of the nine target lines pass; the three that fail are all about variable stars.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Target</th><th>Goal</th><th>Version 16 result</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Genuine real-sky asteroids caught (67 fields, never used in training)</td><td class="num">&gt; 80%</td><td class="num">89.2% (58 of 65)</td><td><span class="pill pass">pass</span></td></tr>
+      <tr><td>Realistic simulated asteroids caught (2,630)</td><td class="num">&gt; 80%</td><td class="num">84.8%</td><td><span class="pill pass">pass</span></td></tr>
+      <tr><td>Gaia variables caught, real sky</td><td class="num">&gt; 80%</td><td class="num">22.4% (13 of 58)</td><td><span class="pill fail">miss</span></td></tr>
+      <tr><td>VSX variables caught, real sky</td><td class="num">&gt; 80%</td><td class="num">28.6% (2 of 7)</td><td><span class="pill fail">miss, too few to judge</span></td></tr>
+      <tr><td>Real objects caught overall (asteroids + variables)</td><td class="num">&gt; 80%</td><td class="num">56% (73 of 130)</td><td><span class="pill fail">miss</span></td></tr>
+      <tr><td>False alarms on steady stars, real sky (581 in the main exam)</td><td class="num">&lt; 5%</td><td class="num">1.9%</td><td><span class="pill pass">pass</span></td></tr>
+      <tr><td>False alarms on steady stars in the asteroid fields (76)</td><td class="num">&lt; 5%</td><td class="num">0.0%</td><td><span class="pill pass">pass</span></td></tr>
+      <tr><td>Simulated glitches let through (43,930)</td><td class="num">&lt; 5%</td><td class="num">3.0%</td><td><span class="pill pass">pass</span></td></tr>
+      <tr><td>Calibration error (ECE, real sky)</td><td class="num">&lt; 10%</td><td class="num">6.2% main exam · 8.1% asteroid exam</td><td><span class="pill pass">pass</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Threshold 0.5. Main-exam numbers are leave-patches-out: every sky patch is scored by a model that never saw that patch in any stage. The asteroid exam uses 67 fields built around known asteroids that were never used in training. Variable-star labels come from the "probable" answer key (section 5); on the stricter key the model catches 2 of 18.</p>
+</section>
+
+<section>
+  <h2>2. What the model is</h2>
+  <p>A two-stage model, built the way survey teams such as ZTF build theirs: experts trained on simulations, then a small judge trained on what the real sky looks like.</p>
+  <div class="cols">
+    <div class="card"><h3>Stage 1: simulation experts</h3><p class="small">A LightGBM tree model on 55 numbers per detection, and a PyTorch convolutional network on the 4 × 21 × 21 image stamp (epoch A, epoch B, difference, significance). Both are trained only on simulated rows: injected sources and glitches with known answers.</p></div>
+    <div class="card"><h3>Stage 2: real-sky judge</h3><p class="small">A small LightGBM model (7 leaves, 300 trees, 5 seeds averaged) that takes both experts' opinions plus the key physics numbers. It learns from real-sky rows, weighted heavily, and simulated rows. Expert opinions for its training rows come from an inner leave-patches-out loop, so it never sees an opinion formed on its own data.</p></div>
+  </div>
+  <h3>The 55 numbers per detection</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Group</th><th>Count</th><th>What they measure</th></tr></thead>
+    <tbody>
+      <tr><td>Production features</td><td class="num">16</td><td>The website's own detection features: signal-to-noise, PSF fit χ², FWHM ratio, dipole separation, masked fraction, distance to and brightness of the nearest bright star, detection kind.</td></tr>
+      <tr><td>Derived stamp numbers</td><td class="num">7</td><td>Shape of the difference image: symmetry, peak sharpness, positive vs negative flux.</td></tr>
+      <tr><td>Physics residuals</td><td class="num">6</td><td>How well the difference fits a pure brightness change against a pure shift.</td></tr>
+      <tr><td>Brightness-vs-shift decomposition</td><td class="num">7</td><td>Fit D = α·M + b<sub>x</sub>·∂M/∂x + b<sub>y</sub>·∂M/∂y + c over the inner disc: brightness share, shift size, fit quality of each part.</td></tr>
+      <tr><td>Field context</td><td class="num">10</td><td>The same decomposition run on about 100 ordinary stars in the same difference image, so each detection is judged against how much steady stars appear to change and shift in that pair.</td></tr>
+      <tr><td>Colour-aware photometry</td><td class="num">9</td><td>Gaia BP−RP and G−W1 colour of the star underneath, how much it dominates its 15″ box, and its brightness change corrected for stars of the same colour.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>3. Versions</h2>
+  <p>Each version answered one question. The answer key changed three times along the way (section 5), so results are only comparable within the same key.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Version</th><th>What changed</th><th>Answer key</th><th>Real variables</th><th>Glitches let through</th><th>Steady false alarms</th><th>ECE</th></tr></thead>
+    <tbody>
+      <tr><td>v3–v8</td><td>Single-stage trees, CNN, ensembles, leakage checks, then the first two-stage design</td><td>early</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+      <tr><td>v9</td><td>Trees + CNN experts, nested leave-patches-out judge</td><td>v3 (raw change)</td><td class="num">62%</td><td class="num">10.8%</td><td class="num">n/a</td><td class="num">9.7%</td></tr>
+      <tr><td>v10</td><td>Brightness-vs-shift decomposition in the judge</td><td>v3</td><td class="num">74%</td><td class="num">13.4%</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+      <tr><td>v11</td><td>Decomposition in the tree expert too</td><td>v3</td><td class="num">81%</td><td class="num">15.6%</td><td class="num">0.4%</td><td class="num">5.6%</td></tr>
+      <tr><td>v12</td><td>Field-context features; realistic fake movers</td><td>v4 (field zero point)</td><td class="num">36%</td><td class="num">2.3%</td><td class="num">0.0%</td><td class="num">3.9%</td></tr>
+      <tr><td>v13</td><td>v12 retrained on the colour-corrected key</td><td>v5 (colour + blends)</td><td class="num">1 of 5</td><td class="num">1.9%</td><td class="num">3.2%</td><td class="num">3.6%</td></tr>
+      <tr><td>v14</td><td>Colour-aware photometry features</td><td>v5</td><td class="num">1 of 5</td><td class="num">2.2%</td><td class="num">1.8%</td><td class="num">2.8%</td></tr>
+      <tr><td>v15</td><td>Wavelength-matched images; outlier-flag fix for asteroids</td><td>v6 (matched wavelength)</td><td class="num">1 of 14</td><td class="num">0.7%</td><td class="num">0.9%</td><td class="num">4.1%</td></tr>
+      <tr class="final"><td>v16</td><td>v15 retrained with 16 more patches (bulge, Magellanic Clouds, ecliptic)</td><td>v6</td><td class="num">23% (15 of 65)</td><td class="num">3.0%</td><td class="num">1.9%</td><td class="num">6.2%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The high variable scores of v9–v11 are not real skill: section 5 shows that most of those "variables" were artefacts the model had learned to recognise. From v12 on the key is trustworthy, and the scores fall to what the data supports.</p>
+</section>
+
+<section>
+  <h2>4. Data</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Set</th><th>Size</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>SPHEREx DR1 exposures, full sets</td><td class="num">13,003 exposures, 42 patches, 2.5 GB</td><td>Every exposure covering each patch, not one per detector, so stars can be compared at the same wavelength.</td></tr>
+      <tr><td>Simulated rows</td><td class="num">84,354 (40,424 real, 43,930 glitch)</td><td>Stage-1 training. Injected movers, brightening and fading sources, star-anchored variability, realistic asteroids, half-split nulls and fake movers.</td></tr>
+      <tr><td>Real-sky main exam</td><td class="num">646 labelled (58 Gaia, 7 VSX, 581 steady), 22 patches</td><td>Judge training and real-sky scoring, leave-patches-out.</td></tr>
+      <tr><td>Real-sky asteroid exam</td><td class="num">67 fields, 65 asteroids, 76 steady stars, 136 exposures</td><td>Final test only, never used in training.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>5. The answer key, and why it changed</h2>
+  <p>The hardest part of this study was not the model but knowing the true answer. Each correction below made the exam smaller and more honest.</p>
+  <ol>
+    <li><b>Field zero points (key v4).</b> Box photometry between two epochs showed whole-field offsets from −52% to +49%, plus a star-to-star spread of ±7–25%. About two thirds of the first key's "variables" were noise. Fix: measure each star relative to ordinary stars in the same image.</li>
+    <li><b>Colour (key v5).</b> In Baade's Window ordinary blue stars "changed" by −11% and red ones by −29%, and most bulge "variables" were red giants. Fix: compare each star only with ordinary stars of the same colour, and drop stars that do not dominate their 15″ box. Only 5 trustworthy variables remained.</li>
+    <li><b>Wavelength (key v6).</b> The cause of both effects above. SPHEREx's linear variable filters put a different wavelength on each part of the detector, and the pipeline kept one exposure per detector per epoch. So the two epochs saw each star at different wavelengths (D1: 1.01 µm against 0.91 µm), and a star's spectrum looked like a brightness change. Using all 13,003 exposures and comparing each star at matched wavelength, every field's zero point comes out at 1.00 ± 0.01. Key v6 counts a variable only if a catalogued variable changed by at least 10% and at least 3× the scatter at the same wavelength.</li>
+    <li><b>Asteroids.</b> The only two "real-sky asteroids" in the early exams were V = 24 objects, far too faint for SPHEREx: chance matches with star residuals. Asteroid labels now require V ≤ 20.5.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>6. Problems found in the pipeline</h2>
+  <p>These came out of building the exams. None of them is changed in the demo system. They are listed here as findings for future work.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Finding</th><th>Effect</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Epochs compared at different wavelengths</td><td>"Brightness changed" values are mostly spectral artefacts, by up to tens of percent</td><td>Mismatch per detector 4–16% at Baade's Window; matched selection brings it to 0.02–0.31%</td></tr>
+      <tr><td>OUTLIER flag (bit 19) masked in the co-add</td><td>SPHEREx flags a moving asteroid's pixels as outliers, so the stack erased them</td><td>Asteroid found in 14 of 40 fields with the mask, in 64 of 67 without it, with no extra false alarms</td></tr>
+      <tr><td>No brightness limit on asteroid matches</td><td>Objects too faint for SPHEREx could be labelled known asteroids</td><td>A V = 24 asteroid "matched" a star residual in M55</td></tr>
+      <tr><td>IRSA search radius 0.1°</td><td>Searches time out when IRSA is loaded</td><td>A 0.001° point search returns the same exposures in about 4 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Fixes for all four, and an "experimental" label on the ML score, were written and pass all 266 tests. They are kept out of the recorded system on purpose and wait for a decision after the demo.</p>
+</section>
+
+<section>
+  <h2>7. Why variable stars fail</h2>
+  <p>Lowering the threshold catches more variables, but false alarms rise much faster. On the real sky the model separates variables from steady stars only moderately well (AUC 0.86).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Threshold</th><th>Variables caught</th><th>Steady false alarms</th><th>Glitches let through</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0.50</td><td class="num">23%</td><td class="num">1.9%</td><td class="num">3.0%</td></tr>
+      <tr><td class="num">0.20</td><td class="num">42%</td><td class="num">3.8%</td><td class="num">9.5%</td></tr>
+      <tr><td class="num">0.05</td><td class="num">58%</td><td class="num">9.8%</td><td class="num">25%</td></tr>
+      <tr><td class="num">0.01</td><td class="num">80%</td><td class="num">24%</td><td class="num">49%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>It is a measurement question.</b> Once wavelengths are matched, "is this a real variable?" means "did this star's flux change at the same wavelength?". Two stacked images alone don't show that reliably. Giving the model that same measurement would make it pass, but only by repeating the answer key, so it would prove nothing.</li>
+    <li><b>Few clean examples.</b> 65 probable variables, only 18 under the strict key, and only 7 from VSX. 54% are blended with brighter neighbours at SPHEREx's 6.2″ pixels.</li>
+    <li><b>Even clean cases are hard.</b> Variables that dominate their box, or that changed by more than 20%, are caught only 27–33% of the time.</li>
+  </ul>
+  <div class="callout">
+    <h3>Recommendation for future work</h3>
+    <p>Decide variability by wavelength-matched differential photometry, a direct and validated measurement, and keep machine learning for what it does well here: rejecting glitches and confirming asteroids. More VSX examples would need fainter calibration stars in the Magellanic Clouds, where the current G &lt; 17 limit left two patches without labels.</p>
+  </div>
+</section>
+
+<section>
+  <h2>8. In the website (optional, off by default)</h2>
+  <p>v16 is built into the website code as a second model that is switched off unless <code>SPHEREX_ML_MODEL=v16</code> is set. Without that setting the website runs the original <code>rb-2026.11.13-1</code> exactly as in the demo, so the recorded video stays accurate. Nothing was deployed or pushed.</p>
+  <ul>
+    <li><b>Same slot, no new parts.</b> v16 fills the existing ML score on each detection. It runs no CNN, and its trees were exported from LightGBM to plain arrays and are evaluated with NumPy, so the website gains no new dependency. The model file is 0.6 MB.</li>
+    <li><b>Checked against training.</b> The website reproduces the training features to within 1 part in 10 million on real fields, and its tree evaluation matches LightGBM exactly. On two cached patches it scores every detection.</li>
+    <li><b>Held-out results of this website version (no CNN):</b> real-sky asteroids 90.8% (59 of 65) with 0 of 76 steady stars flagged and calibration error 9.4%; simulated asteroids 80.7%; glitches let through 2.1%; steady false alarms 1.9%; calibration error 5.8%; real variables 23%.</li>
+  </ul>
+  <p class="small">Files: <span class="path">spherexlens/ml/v16.py</span>, <span class="path">ml/models/real_bogus-rb-v16-2026.11.15.joblib</span>, the switch in <span class="path">config.py</span> and <span class="path">spherexlens/ml/serve.py</span>, and the tests in <span class="path">tests/test_ml_v16.py</span>. These, and the fixes in section 6, are local only and not committed.</p>
+</section>
+
+<section>
+  <h2>9. Tools and data sources</h2>
+  <div class="cols">
+    <div class="card"><h3>Modelling</h3><p class="small">LightGBM 4.7.0 (final model) · PyTorch 2.6.0 with CUDA on an RTX 4050 laptop GPU (CNN) · scikit-learn 1.9.1 (folds, metrics) · XGBoost 3.2.0, CatBoost 1.2.10 and Optuna 5.0.0 (compared and tuned in earlier versions) · NumPy 2.4.6, SciPy 1.17.1</p></div>
+    <div class="card"><h3>Astronomy</h3><p class="small">Astropy 8.0.2 (FITS, WCS, wavelength tables) · the SPHEREx-Lens pipeline itself for co-adds, ZOGY subtraction, detection and features · a local two-body orbit model checked against JPL Horizons (Ceres within 9″)</p></div>
+    <div class="card"><h3>Data</h3><p class="small">SPHEREx DR1 Level-2 images: IRSA SIA2 search and cutouts, plus NASA's public AWS copy read by byte ranges · Gaia DR3 (IRSA, MAST fallback) · AllWISE and VSX (VizieR) · JPL orbit elements, Horizons and sb_ident · CADC SSOIS</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>10. Where everything is</h2>
+  <p class="small">All study files are in a sandbox outside the repository. Key ones:</p>
+  <ul class="small">
+    <li><span class="path">mlsandbox/v15.py</span>, the model code used for v15 and v16 (<code>stage1</code> trains the experts; <code>stage2</code> trains the judge)</li>
+    <li><span class="path">mlsandbox/results/v16p/</span>, the final scores and stage-1 opinions</li>
+    <li><span class="path">mlsandbox/matched.py</span> and <span class="path">specphot.py</span>, wavelength-matched co-adds and photometry</li>
+    <li><span class="path">mlsandbox/build_realexam6.py</span>, the answer key v6; <span class="path">astcand.py</span>, <span class="path">astpairs.py</span> and <span class="path">build_astexam.py</span>, the asteroid exam</li>
+    <li><span class="path">mlsandbox/s3cut.py</span>, partial reads of SPHEREx files from NASA's AWS copy</li>
+  </ul>
+</section>
+
+</div>

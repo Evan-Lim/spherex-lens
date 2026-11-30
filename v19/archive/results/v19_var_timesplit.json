@@ -1,0 +1,219 @@
+{
+ "split": "train: real rows from DR1-only visit pairs (+ all simulations); test: rows from pairs involving QR3",
+ "n_train_real": 222,
+ "n_test": 401,
+ "n_test_changed": 168,
+ "n_test_stars_changed": 54,
+ "v18_recipe": {
+  "auc": 0.9945,
+  "thresholds_from_training_period": {
+   "candidate": 0.7216,
+   "review": 0.4354
+  },
+  "at_0.5": {
+   "caught": [
+    159,
+    168
+   ],
+   "false_alarms": [
+    4,
+    233
+   ],
+   "caught_wilson": [
+    0.9013335040253374,
+    0.9715633963759625
+   ],
+   "stars_caught": [
+    45,
+    54
+   ],
+   "ml_or_measurement": {
+    "caught": [
+     160,
+     168
+    ],
+    "false_alarms": [
+     5,
+     233
+    ],
+    "stars_caught": [
+     46,
+     54
+    ]
+   }
+  },
+  "at_train_candidate": {
+   "caught": [
+    158,
+    168
+   ],
+   "false_alarms": [
+    3,
+    233
+   ],
+   "caught_wilson": [
+    0.8939080268351954,
+    0.9673502482274204
+   ],
+   "stars_caught": [
+    44,
+    54
+   ],
+   "ml_or_measurement": {
+    "caught": [
+     159,
+     168
+    ],
+    "false_alarms": [
+     4,
+     233
+    ],
+    "stars_caught": [
+     45,
+     54
+    ]
+   }
+  },
+  "review_band": {
+   "n": 2,
+   "real_share": 0.5
+  },
+  "shortcut_checks": {
+   "quiet_vs_steady_auc": 0.544,
+   "auc_by_brightness": {
+    "G0-14": {
+     "auc": 0.976,
+     "n_pos": 7,
+     "n_neg": 166
+    },
+    "G14-15.5": {
+     "auc": 1.0,
+     "n_pos": 40,
+     "n_neg": 61
+    },
+    "G15.5-17": {
+     "auc": 1.0,
+     "n_pos": 104,
+     "n_neg": 5
+    },
+    "G17-25": {
+     "n_pos": 12,
+     "n_neg": 0,
+     "auc": null
+    }
+   }
+  },
+  "ece": 0.0212
+ },
+ "v19_simple": {
+  "auc": 0.9901,
+  "thresholds_from_training_period": {
+   "candidate": 0.7533,
+   "review": 0.5822
+  },
+  "at_0.5": {
+   "caught": [
+    159,
+    168
+   ],
+   "false_alarms": [
+    6,
+    233
+   ],
+   "caught_wilson": [
+    0.9013335040253374,
+    0.9715633963759625
+   ],
+   "stars_caught": [
+    45,
+    54
+   ],
+   "ml_or_measurement": {
+    "caught": [
+     161,
+     168
+    ],
+    "false_alarms": [
+     7,
+     233
+    ],
+    "stars_caught": [
+     47,
+     54
+    ]
+   }
+  },
+  "at_train_candidate": {
+   "caught": [
+    158,
+    168
+   ],
+   "false_alarms": [
+    3,
+    233
+   ],
+   "caught_wilson": [
+    0.8939080268351954,
+    0.9673502482274204
+   ],
+   "stars_caught": [
+    44,
+    54
+   ],
+   "ml_or_measurement": {
+    "caught": [
+     160,
+     168
+    ],
+    "false_alarms": [
+     4,
+     233
+    ],
+    "stars_caught": [
+     46,
+     54
+    ]
+   }
+  },
+  "review_band": {
+   "n": 3,
+   "real_share": 0.0
+  },
+  "shortcut_checks": {
+   "quiet_vs_steady_auc": 0.353,
+   "auc_by_brightness": {
+    "G0-14": {
+     "auc": 0.945,
+     "n_pos": 7,
+     "n_neg": 166
+    },
+    "G14-15.5": {
+     "auc": 1.0,
+     "n_pos": 40,
+     "n_neg": 61
+    },
+    "G15.5-17": {
+     "auc": 0.996,
+     "n_pos": 104,
+     "n_neg": 5
+    },
+    "G17-25": {
+     "n_pos": 12,
+     "n_neg": 0,
+     "auc": null
+    }
+   }
+  },
+  "ece": 0.0267
+ },
+ "measurement_only": {
+  "caught": [
+   83,
+   168
+  ],
+  "false_alarms": [
+   1,
+   233
+  ]
+ }
+}

@@ -1,0 +1,301 @@
+
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">SPHEREx-Lens · model audit · candidate cand22 · 27 Nov 2026</div>
+  <h1>Is cand22 a real improvement, and what would make v19 a big one</h1>
+  <p class="lede sub">A data-centric audit of the newest candidate model (red/blue detectors plus 72 new sky fields), measured only on stars the models never trained on. It ends with a plan to collect 10 times more training data.</p>
+</header>
+
+<section>
+  <div class="callout">
+    <strong style="font-family:var(--f-display);font-size:1.1rem">Bottom line</strong>
+    <p><b>cand22 is better than v18, but not yet by a big margin.</b> On fields neither model has seen, it finds more real changes (46 against 40 of 76) at the same number of steady stars flagged by mistake, and it lets through less than half the fakes (0.26 against 0.67 per field). A resampling test says these gains are very unlikely to be luck.</p>
+    <p><b>The audit found a hidden label problem that limits every model so far.</b> A star could only be labelled "changed" if it was already in a variable-star catalogue. So the models mostly learned "known variable stars change". On 79 stars that changed but are in no catalogue, v18 finds 14 and cand22 finds 19. For a tool meant to find new things, this is the biggest gap.</p>
+    <p><b>Two quick fixes already help.</b> Removing two star-colour inputs that let the model recognise red giants makes it slightly better on every count (version <span class="mono">cand22nc</span>: 48 of 76 changes, 22 of 79 uncatalogued, 0.24 fakes per field).</p>
+    <p><b>A big v19 needs more and better data, not a new algorithm:</b></p>
+    <ul>
+      <li>Label changes on uncatalogued stars, confirmed by another survey.</li>
+      <li>Plant test changes on real stars of every colour and brightness.</li>
+      <li>Collect 10 times more real fields, with no single region dominating.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Scoreboard</h2>
+  <p>All numbers are on fields v18 never trained on (the 72 new fields plus 13 old patches). Each candidate is set so that it flags about as many steady stars as v18 does. The candidates' scores are out of fold: each field was scored by a model trained without it.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th class="r">v18</th><th class="r">cand22</th><th class="r">cand22nc</th></tr></thead>
+    <tbody>
+      <tr><td>Catalogued changes found (76 stars)</td><td class="r">40</td><td class="r">46</td><td class="r"><b>48</b></td></tr>
+      <tr><td><b>Uncatalogued changes found (79 stars)</b></td><td class="r">14</td><td class="r">19</td><td class="r"><b>22</b></td></tr>
+      <tr><td>Steady stars flagged by mistake (1,713)</td><td class="r">143</td><td class="r">141</td><td class="r">140</td></tr>
+      <tr><td>Fakes per field (18 website fields)</td><td class="r">0.67</td><td class="r">0.26</td><td class="r"><b>0.24</b></td></tr>
+      <tr><td>Ranking score, unseen fields (1 = perfect)</td><td class="r">0.834</td><td class="r">0.894</td><td class="r"><b>0.897</b></td></tr>
+      <tr><td>Guesses "LMC" from the star alone (lower is better)</td><td class="r">0.883</td><td class="r"><b>0.713</b></td><td class="r">0.733</td></tr>
+      <tr><td>Changes only the blue half sees (21)</td><td class="r">5</td><td class="r">10</td><td class="r"><b>12</b></td></tr>
+      <tr><td>Changes only the red half sees (23)</td><td class="r">7</td><td class="r">11</td><td class="r">11</td></tr>
+      <tr><td>Chance the extra changes are luck</td><td class="r">–</td><td class="r">1.3%</td><td class="r">0.3%</td></tr>
+      <tr><td>Chance the lower fakes are luck</td><td class="r">–</td><td class="r">0.1%</td><td class="r">&lt;0.1%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="evid">cand21 was trained before the globular-cluster fields existed, so it is compared only on the 48 changing stars without them: v18 36, cand21 40, cand22 42 (steady flags 125 / 124 / 125). cand22nc is cand22 with two colour inputs removed (problem P22). Re-running the training gives the same scores, so the results are reproducible.</p>
+</section>
+
+<section>
+  <h2>Problems found, most serious first</h2>
+
+  <div class="prob">
+    <div class="id">P21</div>
+    <div class="body">
+      <div class="title"><span class="pill crit">critical</span><strong>"Changed" only exists for already-catalogued variable stars</strong></div>
+      <ul>
+        <li>The labelling rule gives "changed" only to stars in a variable-star catalogue (VSX, Gaia, ASAS-SN, OGLE). An uncatalogued star that changed by 10% or more goes to "grey zone" and is left out. Steady stars must be uncatalogued.</li>
+        <li>So on unseen fields, all 2,454 uncatalogued rows are "not changed", and every "changed" row is a catalogued variable.</li>
+        <li>The model only needs to spot "looks like a known variable" to score well. "Is a catalogued long-period variable" alone scores 0.83, as high as v18.</li>
+        <li>Result: on 79 uncatalogued stars that really changed, models find 18–28%, against 53–63% for catalogued ones.</li>
+      </ul>
+      <div class="evid">Evidence: build21.py label rule (catvar → changed_real; ordinary → steady or grey_zone "uncatalogued_change"); 198 such rows in the label files, 89 of them matched by the website path (79 stars). Fix: plan steps S1 and S4.</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P22</div>
+    <div class="body">
+      <div class="title"><span class="pill high">high</span><strong>A second copy of star colour leaked into the model</strong></div>
+      <ul>
+        <li>v19 training removed the colour inputs e1_bprp and e1_w1w2 because they pick out red giants, not change. The same colours were still present as col0 (BP−RP) and col1 (G−W1).</li>
+        <li>G−W1 alone scores 0.83 on unseen fields.</li>
+        <li>Removing col0 and col1 improves the model on every count (cand22nc in the scoreboard).</li>
+      </ul>
+      <div class="evid">Fix: done in the experiment; keep it for v19 (T21_EXTRA_DROP=col0,col1).</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P23</div>
+    <div class="body">
+      <div class="title"><span class="pill high">high</span><strong>Faint changes are missed</strong></div>
+      <ul>
+        <li>cand22 misses 30 of 76 catalogued changes on unseen fields. The missed ones have a median signal-to-noise of 13; the found ones, 173.</li>
+        <li>21 of the 30 misses are in the new globular-cluster fields.</li>
+        <li>18 of the 30 got their label from the star table, not a matched detection. Some of these may be a neighbour's change, so part of the "miss" may be label noise.</li>
+      </ul>
+      <div class="evid">Fix: plant faint test changes (S/N 6–20) on real stars (S2); confirm the labels with another survey (S4).</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P24</div>
+    <div class="body">
+      <div class="title"><span class="pill high">high</span><strong>Too few real changing stars, and too many from one place</strong></div>
+      <ul>
+        <li>Only 184 changing stars in total, 76 on the fair test. The gain over v18 has a wide range: +0 to +12 stars.</li>
+        <li>The LMC supplies 70 of the 184 (38%) from just 4 fields (17.5 per field). A typical new field gives about 1.</li>
+        <li>The north-pole fields gave 0 changing stars, and the blazar fields 2.</li>
+      </ul>
+      <div class="evid">Fix: S3, with fields chosen for many variable stars, and a rule that no region gives more than 20% of the changing stars.</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P25</div>
+    <div class="body">
+      <div class="title"><span class="pill med">medium</span><strong>v18's scores on its own training patches are flattering</strong></div>
+      <ul>
+        <li>v18 was trained on real stars from 23 old patches (LMC, SMC, bulge, M22, M4, M55, SgrA* and others). Its numbers there are from stars it has seen.</li>
+        <li>Earlier "losses" of the candidate in the bulge and SMC came from this. All comparisons in this audit use unseen fields only.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P26</div>
+    <div class="body">
+      <div class="title"><span class="pill med">medium</span><strong>Globular-cluster centres are still hard</strong></div>
+      <ul>
+        <li>Adding 10 clusters fixed M22: steady stars wrongly flagged there dropped from 27 to 10 out of 59 (held out), the same as v18 gets after training on M22.</li>
+        <li>Inside the 10 new clusters, cand22 still flags 47 of 583 steady stars, against 18 for v18. They are spread thinly, mostly stars that changed about 3%.</li>
+      </ul>
+      <div class="evid">Fix: more cluster fields in S3; injected changes in crowded fields (S2).</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P27</div>
+    <div class="body">
+      <div class="title"><span class="pill med">medium</span><strong>Scores are not probabilities</strong></div>
+      <ul>
+        <li>On unseen fields, cand22 scores of 0.9–1.0 are real changes 93% of the time; 0.8–0.9, 56%; below 0.8, at most 15%.</li>
+        <li>v18's top band (0.9–1.0) is real only 57% of the time.</li>
+        <li>So cand22's top band can be trusted. Its middle ("review") band is mostly not real.</li>
+      </ul>
+      <div class="evid">Fix: calibrate scores on held-out data (S6), and set the public and review cut-offs from that.</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P28</div>
+    <div class="body">
+      <div class="title"><span class="pill med">medium</span><strong>The fakes number rests on 18 fields, and a few fields make most of it</strong></div>
+      <ul>
+        <li>At its setting, cand22's fakes come from Barnard's Star (2.29 per field), Ring M57 (1.05), Whirlpool M51 (0.77), 3C 273 (0.58) and Epsilon Indi B (0.14). The other 13 fields have none.</li>
+      </ul>
+      <div class="evid">Fix: run the website-mode fake test on 100+ fields (S5).</div>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P29</div>
+    <div class="body">
+      <div class="title"><span class="pill med">medium</span><strong>Not yet tested the way a professional system would be</strong></div>
+      <ul>
+        <li>No test across time: train on DR1, test on the later QR3 data.</li>
+        <li>Not run on the live website with red/blue detection switched on.</li>
+        <li>No label is confirmed by an independent survey.</li>
+        <li>The code changes (red/blue stacks, the noise fix) are not committed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="id">P30</div>
+    <div class="body">
+      <div class="title"><span class="pill med">medium</span><strong>Running the data jobs is fragile</strong></div>
+      <ul>
+        <li>When the computer session ended on 26 Nov, every background job stopped. They resumed from the saved cut-outs, but by hand.</li>
+        <li>Two downloaders overlapped and fetched the same fields twice.</li>
+        <li>Free disk space is 55 GB, and the 72 new fields use 1.5 GB.</li>
+      </ul>
+      <div class="evid">Fix: one job queue that resumes itself, and deleting cut-outs once their measurements are saved.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What works</h2>
+  <ul>
+    <li><span class="pill ok">ok</span> <b>Red/blue detectors add real value.</b> Their inputs carry about 7% of the model's decisions, the red-stack signal is its 3rd–4th most used input, and changes only one half sees are found twice as often as by v18.</li>
+    <li><span class="pill ok">ok</span> <b>The LMC location shortcut is smaller</b> (0.88 → 0.71).</li>
+    <li><span class="pill ok">ok</span> <b>The crowded-field quality bug (P20) is fixed.</b> The co-add compares each detector with its own usual noise. Proxima Cen now uses 6 detectors instead of 2, and SgrA* 5 instead of 1.</li>
+    <li><span class="pill ok">ok</span> <b>The results are reproducible:</b> re-running the training gives identical scores.</li>
+    <li><span class="pill ok">ok</span> <b>Catalogue outage handled:</b> the ESA Gaia archive answers with a web page, so Gaia variable classes now come from the VizieR copy.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where the training data comes from</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Region</th><th class="r">Fields</th><th class="r">Rows</th><th class="r">Changing stars</th><th class="r">Steady stars</th><th class="r">Changing per field</th></tr></thead>
+    <tbody>
+      <tr><td>LMC ★</td><td class="r">4</td><td class="r">586</td><td class="r">70</td><td class="r">169</td><td class="r"><b>17.5</b></td></tr>
+      <tr><td>SMC ★</td><td class="r">2</td><td class="r">111</td><td class="r">5</td><td class="r">67</td><td class="r">2.5</td></tr>
+      <tr><td>Bulge (incl. M22, M4, M55) ★</td><td class="r">12</td><td class="r">447</td><td class="r">26</td><td class="r">346</td><td class="r">2.2</td></tr>
+      <tr><td>Other old patches</td><td class="r">18</td><td class="r">236</td><td class="r">7</td><td class="r">149</td><td class="r">0.4</td></tr>
+      <tr><td>New: long-period variables</td><td class="r">39</td><td class="r">1,510</td><td class="r">38</td><td class="r">960</td><td class="r">1.0</td></tr>
+      <tr><td>New: globular clusters</td><td class="r">10</td><td class="r">842</td><td class="r">28</td><td class="r">583</td><td class="r">2.8</td></tr>
+      <tr><td>New: young stars</td><td class="r">10</td><td class="r">107</td><td class="r">8</td><td class="r">64</td><td class="r">0.8</td></tr>
+      <tr><td>New: blazars</td><td class="r">6</td><td class="r">49</td><td class="r">2</td><td class="r">36</td><td class="r">0.3</td></tr>
+      <tr><td>New: north ecliptic pole</td><td class="r">3</td><td class="r">14</td><td class="r">0</td><td class="r">14</td><td class="r">0</td></tr>
+      <tr><td><b>Total</b></td><td class="r"><b>104</b></td><td class="r"><b>3,902</b></td><td class="r"><b>184</b></td><td class="r"><b>2,388</b></td><td class="r"><b>1.8</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="evid">★ some or all patches used in v18's training. Fields with no labelled rows are not counted. Training also uses 6,007 fake rows from 18 website fields (website-mode null test) and 84,354 simulated rows from v18. The simulated rows have no v19 or red/blue inputs. 80% of real rows are "steady by catalogue match" labels at half weight. One LMC star has 31 rows, which per-star weighting evens out.</p>
+</section>
+
+<section>
+  <h2>How much a score can be trusted</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Score band</th><th class="r">v18 rows</th><th class="r">v18 real</th><th class="r">cand22 rows</th><th class="r">cand22 real</th></tr></thead>
+    <tbody>
+      <tr><td>0.9 – 1.0</td><td class="r">105</td><td class="r">57%</td><td class="r">68</td><td class="r"><b>93%</b></td></tr>
+      <tr><td>0.8 – 0.9</td><td class="r">34</td><td class="r">12%</td><td class="r">18</td><td class="r">56%</td></tr>
+      <tr><td>0.7 – 0.8</td><td class="r">32</td><td class="r">16%</td><td class="r">20</td><td class="r">10%</td></tr>
+      <tr><td>0.6 – 0.7</td><td class="r">28</td><td class="r">4%</td><td class="r">26</td><td class="r">15%</td></tr>
+      <tr><td>0.5 – 0.6</td><td class="r">33</td><td class="r">15%</td><td class="r">45</td><td class="r">11%</td></tr>
+      <tr><td>0.4 – 0.5</td><td class="r">50</td><td class="r">2%</td><td class="r">52</td><td class="r">4%</td></tr>
+      <tr><td>0.3 – 0.4</td><td class="r">47</td><td class="r">4%</td><td class="r">97</td><td class="r">7%</td></tr>
+      <tr><td>0.0 – 0.3</td><td class="r">2,270</td><td class="r">2%</td><td class="r">2,273</td><td class="r">1%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="evid">Rows of labelled stars on unseen fields (catalogued changes vs steady). A row is one star in one visit pair.</p>
+</section>
+
+<section>
+  <h2>Plan: a big v19 with 10 times more training data</h2>
+  <p>Where the data comes from and how each step is judged done. Steps S1 and S2 need no new downloads and can start at once. S3 is the large download.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Today</th><th>v19 target (10×)</th></tr></thead>
+    <tbody>
+      <tr><td>Real changing stars (catalogued)</td><td class="r">184</td><td class="r"><b>≥ 1,800</b></td></tr>
+      <tr><td>Real changing stars (uncatalogued, confirmed)</td><td class="r">0 in training · 79 test</td><td class="r"><b>≥ 800</b></td></tr>
+      <tr><td>Steady stars</td><td class="r">2,388</td><td class="r"><b>≥ 24,000</b></td></tr>
+      <tr><td>Real sky fields</td><td class="r">114</td><td class="r"><b>≥ 700</b></td></tr>
+      <tr><td>Planted changes with all v19 inputs</td><td class="r">0</td><td class="r"><b>≥ 20,000</b></td></tr>
+      <tr><td>Fields in the fake test</td><td class="r">18</td><td class="r"><b>≥ 100</b></td></tr>
+      <tr><td>Largest share of changing stars from one region</td><td class="r">38% (LMC)</td><td class="r"><b>≤ 20%</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid2">
+    <div class="op"><h3><span class="pill ir">S1</span> Fix the labels</h3>
+      <p>Use uncatalogued changes (≥10% at ≥3σ in our own measurement) as a separate "changed" class, and keep them as their own test set. Add more catalogued variables that did not change between two visits.</p>
+      <p class="evid">Done when: every report shows catalogued and uncatalogued changes separately, and uncatalogued labels confirmed in S4 are in training.</p></div>
+    <div class="op"><h3><span class="pill ir">S2</span> Plant test changes on real images</h3>
+      <p>Add brightness changes to real stars of every colour, brightness and crowding in the saved cut-outs, then run them through the website path with red/blue stacks. This makes unlimited changes on blue, faint and crowded stars, exactly where the model is weak.</p>
+      <p class="evid">Done when: at least 20,000 planted rows carry all v19 and stack inputs, and the report shows "found" against signal-to-noise (6–20, 20–60, 60+).</p></div>
+    <div class="op"><h3><span class="pill ir">S3</span> 10× real sky fields</h3>
+      <p>At least 600 new fields, chosen for many variable stars per cut-out outside the LMC and SMC: bulge windows, Milky Way plane cells rich in long-period variables, 30+ more globular clusters, open clusters, star-forming regions. Add random sky for steady stars, spread over ecliptic latitude.</p>
+      <p class="evid">Done when: the targets above are met, and cut-outs are deleted after their measurements are saved.</p></div>
+    <div class="op"><h3><span class="pill ir">S4</span> Independent confirmation</h3>
+      <p>Check every changing star, catalogued or not, against ATLAS forced photometry (your token is set up) on the SPHEREx dates. Add Gaia DR4 light curves when they are released.</p>
+      <p class="evid">Done when: each "changed" label is marked confirmed, contradicted or no data. Contradicted labels leave training.</p></div>
+    <div class="op"><h3><span class="pill ir">S5</span> Bigger fake test</h3>
+      <p>Run the website-mode fake test (two halves of the same visit) on at least 100 fields, including new ones.</p>
+      <p class="evid">Done when: fakes per field are known to ±0.1.</p></div>
+    <div class="op"><h3><span class="pill ir">S6</span> Training and testing</h3>
+      <p>Keep the colour inputs out (P22), calibrate scores on held-out data (P27), and add a test across time: train on DR1, test on QR3.</p>
+      <p class="evid">Done when: the gates below are measured on unseen fields and on the time split.</p></div>
+  </div>
+
+  <h3>Gates for calling it a big v19</h3>
+  <p>All are measured against v18 on unseen fields, at 0.3 fakes per field or fewer, with less than a 5% chance that each gain is luck:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Gate</th><th class="r">v18</th><th class="r">cand22nc today</th><th class="r">Big v19 needs</th></tr></thead>
+    <tbody>
+      <tr><td>Catalogued changes found</td><td class="r">53%</td><td class="r">63%</td><td class="r"><b>≥ 75%</b></td></tr>
+      <tr><td>Uncatalogued changes found</td><td class="r">18%</td><td class="r">28%</td><td class="r"><b>≥ 50%</b></td></tr>
+      <tr><td>Fakes per field</td><td class="r">0.67</td><td class="r">0.24</td><td class="r"><b>≤ 0.3</b></td></tr>
+      <tr><td>Steady stars flagged</td><td class="r">143</td><td class="r">140</td><td class="r"><b>≤ v18</b></td></tr>
+      <tr><td>Steady stars flagged in clusters</td><td class="r">18 / 583</td><td class="r">46 / 583</td><td class="r"><b>≤ v18</b></td></tr>
+      <tr><td>Still better than v18 on the DR1 → QR3 test</td><td class="r">–</td><td class="r">not run</td><td class="r"><b>yes</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Blockers</h3>
+  <ul>
+    <li><b>Download speed:</b> about 0.2 MB/s per stream from the SPHEREx copy on AWS, about 35 MB per field. Six streams in parallel.</li>
+    <li><b>Disk:</b> 55 GB free. 600 fields of cut-outs fit only if each field's cut-outs are deleted after processing.</li>
+    <li><b>ATLAS:</b> requests queue on their server, so checking thousands of stars is slow. It runs alongside S3.</li>
+    <li><b>ESA Gaia archive</b> is still down (VizieR copies used). Gaia DR4 light curves are not yet released.</li>
+    <li><b>Sessions ending</b> stop background jobs. They need to resume by themselves (P30).</li>
+    <li>A big gain is the goal, not a promise. The gates say honestly whether it happened. A model that misses them stays a candidate.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Limits of this audit</h2>
+  <ul>
+    <li>Uncatalogued "changes" come from our own photometry and are not yet independently confirmed. Some may be artefacts, especially in crowded clusters.</li>
+    <li>The fair test has 76 catalogued and 79 uncatalogued changing stars, so ±5 stars is within the noise.</li>
+    <li>The fakes number covers 18 website fields only.</li>
+    <li>No model was saved, and nothing was committed or pushed.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>Analysis files: <span class="mono">C:\Users\User\spherex-ml\v19\train21\</span> (results/cand21*.json, cand22*.json, cand22nc*.json, compare3.json; check_fair.py, boot_fair.py, uncat_check.py, extra_uncat.py, compare3.py) and <span class="mono">C:\Users\User\spherex-ml\v19\audit22\stats22.json</span>.</div>
+</footer>
+</div>

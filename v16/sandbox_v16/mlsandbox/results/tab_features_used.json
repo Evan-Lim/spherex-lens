@@ -1,0 +1,20 @@
+{
+ "used": [
+  "snr",
+  "snr_minus",
+  "fwhm_ratio",
+  "ellipticity",
+  "psf_chi2",
+  "dipole_symmetry",
+  "dipole_sep_px",
+  "kind_dipole",
+  "kind_monopole",
+  "kind_monopole_negative",
+  "bright_star_dist_arcsec",
+  "bright_star_gmag",
+  "masked_frac",
+  "noise_ratio",
+  "exposure_quality",
+  "abs_ecl_lat_deg"
+ ]
+}

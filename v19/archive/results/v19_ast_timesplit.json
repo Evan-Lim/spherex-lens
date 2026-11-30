@@ -1,0 +1,151 @@
+{
+ "split": "time: train fields with epoch < MJD 61062.4, test later fields",
+ "n_fields_train": 1218,
+ "n_fields_test": 877,
+ "auc_test_ast_vs_steady_glitch": 0.9966,
+ "global_threshold": {
+  "asteroids_caught": [
+   537,
+   570
+  ],
+  "caught_wilson": [
+   0.9198091056137102,
+   0.9584820465091056
+  ],
+  "unexplained_per_field": 0.377,
+  "asteroid_share_of_flags": 0.607,
+  "hi_glitch_passed": [
+   17,
+   964
+  ],
+  "steady_flagged": [
+   0,
+   3730
+  ],
+  "per_detector": {
+   "D1": {
+    "caught": [
+     130,
+     136
+    ],
+    "unexplained_per_field": 0.084
+   },
+   "D2": {
+    "caught": [
+     133,
+     142
+    ],
+    "unexplained_per_field": 0.112
+   },
+   "D3": {
+    "caught": [
+     109,
+     115
+    ],
+    "unexplained_per_field": 0.193
+   },
+   "D4": {
+    "caught": [
+     86,
+     95
+    ],
+    "unexplained_per_field": 1.294
+   },
+   "D5": {
+    "caught": [
+     32,
+     35
+    ],
+    "unexplained_per_field": 0.333
+   },
+   "D6": {
+    "caught": [
+     47,
+     47
+    ],
+    "unexplained_per_field": 0.598
+   }
+  }
+ },
+ "per_detector_thresholds": {
+  "asteroids_caught": [
+   532,
+   570
+  ],
+  "caught_wilson": [
+   0.9098177117739049,
+   0.9510470286004423
+  ],
+  "unexplained_per_field": 0.307,
+  "asteroid_share_of_flags": 0.641,
+  "hi_glitch_passed": [
+   29,
+   964
+  ],
+  "steady_flagged": [
+   0,
+   3730
+  ],
+  "per_detector": {
+   "D1": {
+    "caught": [
+     132,
+     136
+    ],
+    "unexplained_per_field": 0.217
+   },
+   "D2": {
+    "caught": [
+     138,
+     142
+    ],
+    "unexplained_per_field": 0.367
+   },
+   "D3": {
+    "caught": [
+     110,
+     115
+    ],
+    "unexplained_per_field": 0.307
+   },
+   "D4": {
+    "caught": [
+     73,
+     95
+    ],
+    "unexplained_per_field": 0.265
+   },
+   "D5": {
+    "caught": [
+     32,
+     35
+    ],
+    "unexplained_per_field": 0.308
+   },
+   "D6": {
+    "caught": [
+     47,
+     47
+    ],
+    "unexplained_per_field": 0.451
+   }
+  }
+ },
+ "thresholds": {
+  "global": 0.2836,
+  "per_detector": {
+   "D1": 0.1005,
+   "D2": 0.0654,
+   "D3": 0.1348,
+   "D4": 0.7488,
+   "D5": 0.3059,
+   "D6": 0.4182
+  }
+ },
+ "review_tier_by_purity": {
+  "floor_from_training_period": null,
+  "test_band_size_per_field": 0.0,
+  "test_band_asteroid_share": null,
+  "note": "None = no band below the public threshold reaches 10% asteroids: no review tier for asteroids"
+ }
+}

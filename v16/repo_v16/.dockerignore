@@ -1,0 +1,17 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.venv
+venv
+.ipynb_checkpoints
+notebooks
+site
+*.log
+*.fits
+*.fits.gz
+cloud/terraform/.terraform
+cloud/terraform/terraform.tfstate
+cloud/terraform/terraform.tfstate.*
+cloud/terraform/terraform.tfvars
+.DS_Store

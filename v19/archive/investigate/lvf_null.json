@@ -1,0 +1,128 @@
+[
+ {
+  "field": "Andromeda_M31",
+  "intra_slot_med": 0.0234,
+  "null_fa": 24.2726,
+  "ksc": 124,
+  "n_real": 12
+ },
+ {
+  "field": "Barnards_Star",
+  "intra_slot_med": 0.0183,
+  "null_fa": 103.9354,
+  "ksc": 559,
+  "n_real": 12
+ },
+ {
+  "field": "Betelgeuse",
+  "intra_slot_med": 0.0227,
+  "null_fa": 242.3047,
+  "ksc": 0,
+  "n_real": 9
+ },
+ {
+  "field": "Crab_M1",
+  "intra_slot_med": 0.0234,
+  "null_fa": 100.1461,
+  "ksc": 701,
+  "n_real": 12
+ },
+ {
+  "field": "Epsilon_Indi_B",
+  "intra_slot_med": 0.0232,
+  "null_fa": 16.8034,
+  "ksc": 123,
+  "n_real": 18
+ },
+ {
+  "field": "Orion_M42",
+  "intra_slot_med": 0.023,
+  "null_fa": 68.1002,
+  "ksc": 0,
+  "n_real": 12
+ },
+ {
+  "field": "Pleiades_M45",
+  "intra_slot_med": 0.0234,
+  "null_fa": 23.48,
+  "ksc": 107,
+  "n_real": 12
+ },
+ {
+  "field": "Proxima_Cen",
+  "intra_slot_med": 0.0158,
+  "null_fa": 142.8806,
+  "ksc": 515,
+  "n_real": 12
+ },
+ {
+  "field": "Quasar_3C273",
+  "intra_slot_med": 0.0188,
+  "null_fa": 15.7422,
+  "ksc": 90,
+  "n_real": 12
+ },
+ {
+  "field": "RW_Aurigae",
+  "intra_slot_med": 0.0231,
+  "null_fa": 69.3099,
+  "ksc": 475,
+  "n_real": 12
+ },
+ {
+  "field": "R_Draconis",
+  "intra_slot_med": 0.0229,
+  "null_fa": 30.4542,
+  "ksc": 9,
+  "n_real": 14
+ },
+ {
+  "field": "Ring_M57",
+  "intra_slot_med": 0.0228,
+  "null_fa": 67.3009,
+  "ksc": 558,
+  "n_real": 14
+ },
+ {
+  "field": "SgrA_star",
+  "intra_slot_med": 0.0231,
+  "null_fa": 81.1593,
+  "ksc": 0,
+  "n_real": 9
+ },
+ {
+  "field": "Sirius",
+  "intra_slot_med": 0.0238,
+  "null_fa": 64.7877,
+  "ksc": 110,
+  "n_real": 12
+ },
+ {
+  "field": "Sombrero_M104",
+  "intra_slot_med": 0.0232,
+  "null_fa": 29.4591,
+  "ksc": 270,
+  "n_real": 14
+ },
+ {
+  "field": "TRAPPIST_1",
+  "intra_slot_med": 0.0234,
+  "null_fa": 13.0693,
+  "ksc": 90,
+  "n_real": 12
+ },
+ {
+  "field": "WISE_0855",
+  "intra_slot_med": 0.0236,
+  "null_fa": 24.6129,
+  "ksc": 308,
+  "n_real": 18
+ },
+ {
+  "field": "Whirlpool_M51",
+  "intra_slot_med": 0.0233,
+  "null_fa": 43.9589,
+  "ksc": 282,
+  "n_real": 12
+ }
+]

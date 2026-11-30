@@ -1,0 +1,903 @@
+{
+ "pipeline": {
+  "pipeline_version": "2.0.0-dev",
+  "config_hash": "aa2c8d606c12",
+  "model_version": "rb-v18-2026.11.25"
+ },
+ "generated_utc": "2026-11-25T11:46:03Z",
+ "options": {
+  "quick": false,
+  "seed": 20261113,
+  "n_splits": 3,
+  "max_groups": null,
+  "max_per_half": null,
+  "max_per_band": null,
+  "n_trials": 20,
+  "snr_grid": [
+   3,
+   5,
+   7,
+   10,
+   15,
+   20
+  ],
+  "mu_grid": [
+   2,
+   5,
+   10,
+   20
+  ],
+  "n_boot": 1000
+ },
+ "detection_sigma_used": 6.0,
+ "s_normalisation": "pipeline",
+ "threshold": {
+  "sigma": 6.0,
+  "false_alarms_per_field": null,
+  "method": "config.DETECTION_SIGMA; the null test's raw peaks (mostly bright-star leftovers) are too many for an automatic choice, so the fake-candidate rate is the check",
+  "bh_fdr": {
+   "sigma_median": 3.393,
+   "sigma_range": [
+    3.393,
+    3.393
+   ],
+   "n_maps": 1,
+   "n_rejected_total": 341,
+   "q": 0.05
+  }
+ },
+ "null_test": {
+  "n_fields": 1,
+  "n_realisations": 12,
+  "n_false": 174,
+  "area_deg2": 0.21991,
+  "false_alarms_per_field": 18.0778,
+  "false_alarms_per_deg2": 791.249,
+  "candidate_false_alarms_per_field": 1.6624,
+  "per_field": {
+   "Quasar_3C273": {
+    "n_realisations": 12,
+    "n_false": 174,
+    "false_alarms_per_field": 18.0778,
+    "false_alarms_per_deg2": 791.249,
+    "n_false_candidates": 14
+   }
+  },
+  "skipped": [],
+  "definition": "detections in a ZOGY subtraction of two random halves of one epoch+band; field = one 180x180 3\" subtraction",
+  "ci95": [
+   12.5009,
+   23.5659
+  ]
+ },
+ "injection": {
+  "recall_overall": 0.4611,
+  "ci95": [
+   0.425,
+   0.4976
+  ],
+  "n": 720,
+  "by_category": {
+   "brightening": {
+    "recall": 0.7917,
+    "n": 120,
+    "n_recovered": 95,
+    "ci95": [
+     0.7105,
+     0.8547
+    ]
+   },
+   "fading": {
+    "recall": 0.8,
+    "n": 120,
+    "n_recovered": 96,
+    "ci95": [
+     0.7196,
+     0.8618
+    ]
+   },
+   "mover": {
+    "recall": 0.2938,
+    "n": 480,
+    "n_recovered": 141,
+    "ci95": [
+     0.2548,
+     0.336
+    ]
+   }
+  },
+  "grid": [
+   {
+    "snr": 3,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.75,
+    "n": 20,
+    "n_recovered": 15,
+    "ci95": [
+     0.5313,
+     0.8881
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.8,
+    "n": 20,
+    "n_recovered": 16,
+    "ci95": [
+     0.584,
+     0.9193
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 0,
+    "category": "fading",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 0,
+    "category": "fading",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 0,
+    "category": "fading",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 0,
+    "category": "fading",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.15,
+    "n": 20,
+    "n_recovered": 3,
+    "ci95": [
+     0.0524,
+     0.3604
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.95,
+    "n": 20,
+    "n_recovered": 19,
+    "ci95": [
+     0.7639,
+     0.9911
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.75,
+    "n": 20,
+    "n_recovered": 15,
+    "ci95": [
+     0.5313,
+     0.8881
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 20,
+    "category": "mover",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.95,
+    "n": 20,
+    "n_recovered": 19,
+    "ci95": [
+     0.7639,
+     0.9911
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 20,
+    "category": "mover",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 20,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.1611
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.3,
+    "n": 20,
+    "n_recovered": 6,
+    "ci95": [
+     0.1455,
+     0.519
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.95,
+    "n": 20,
+    "n_recovered": 19,
+    "ci95": [
+     0.7639,
+     0.9911
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 20,
+    "category": "mover",
+    "recall": 1.0,
+    "n": 20,
+    "n_recovered": 20,
+    "ci95": [
+     0.8389,
+     1.0
+    ]
+   }
+  ],
+  "n_fields": 1,
+  "psf_model": "epsf",
+  "snr_definition": "matched-filter SNR of the injected flux change against the noise measured on each co-add (config.EVAL_SNR_MODE)",
+  "match": "kind-correct detection within 1.5 px"
+ },
+ "answer_key": {
+  "n": 1,
+  "n_detected": 1,
+  "recall": 1.0,
+  "by_class": {
+   "vsx_variable": 1.0
+  },
+  "by_class_n": {
+   "vsx_variable": 1
+  },
+  "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall"
+ },
+ "pipeline_purity_estimate": {
+  "detections_per_field": 17.0,
+  "raw_false_alarms_per_field": 18.0778,
+  "candidate_false_alarms_per_field": 1.6624,
+  "purity": null,
+  "note": "raw purity is not meaningful (both counts include catalogued-star residuals); use null_test.candidate_false_alarms_per_field"
+ },
+ "classifier": {
+  "precision": 0.97,
+  "recall": 0.9217,
+  "f1": 0.9453,
+  "pr_auc": 0.99,
+  "ci95": {
+   "precision": [
+    0.9,
+    0.9937
+   ],
+   "recall": [
+    0.6988,
+    0.969
+   ],
+   "f1": [
+    0.8,
+    0.9766
+   ],
+   "pr_auc": [
+    0.9268,
+    0.9974
+   ],
+   "method": "field bootstrap, n=500"
+  },
+  "pr_curve": [
+   [
+    1.0,
+    0.451
+   ],
+   [
+    1.0,
+    0.4599
+   ],
+   [
+    0.9964,
+    0.4682
+   ],
+   [
+    0.9964,
+    0.4786
+   ],
+   [
+    0.9964,
+    0.4887
+   ],
+   [
+    0.9964,
+    0.5
+   ],
+   [
+    0.9964,
+    0.5119
+   ],
+   [
+    0.9964,
+    0.5243
+   ],
+   [
+    0.9964,
+    0.5364
+   ],
+   [
+    0.9964,
+    0.5501
+   ],
+   [
+    0.9964,
+    0.5645
+   ],
+   [
+    0.9964,
+    0.5785
+   ],
+   [
+    0.9964,
+    0.5945
+   ],
+   [
+    0.9964,
+    0.6114
+   ],
+   [
+    0.9964,
+    0.6292
+   ],
+   [
+    0.9964,
+    0.6467
+   ],
+   [
+    0.9929,
+    0.6643
+   ],
+   [
+    0.9929,
+    0.6855
+   ],
+   [
+    0.9893,
+    0.7038
+   ],
+   [
+    0.9893,
+    0.7277
+   ],
+   [
+    0.9893,
+    0.7534
+   ],
+   [
+    0.9893,
+    0.7809
+   ],
+   [
+    0.9893,
+    0.8081
+   ],
+   [
+    0.9858,
+    0.8369
+   ],
+   [
+    0.9858,
+    0.8711
+   ],
+   [
+    0.9786,
+    0.8987
+   ],
+   [
+    0.968,
+    0.9283
+   ],
+   [
+    0.9537,
+    0.9571
+   ],
+   [
+    0.9217,
+    0.97
+   ],
+   [
+    0.8932,
+    0.9843
+   ],
+   [
+    0.8505,
+    0.9876
+   ],
+   [
+    0.8114,
+    0.9956
+   ],
+   [
+    0.7722,
+    1.0
+   ],
+   [
+    0.726,
+    1.0
+   ],
+   [
+    0.6797,
+    1.0
+   ],
+   [
+    0.6335,
+    1.0
+   ],
+   [
+    0.5907,
+    1.0
+   ],
+   [
+    0.5445,
+    1.0
+   ],
+   [
+    0.4982,
+    1.0
+   ],
+   [
+    0.4555,
+    1.0
+   ],
+   [
+    0.4093,
+    1.0
+   ],
+   [
+    0.363,
+    1.0
+   ],
+   [
+    0.3167,
+    1.0
+   ],
+   [
+    0.274,
+    1.0
+   ],
+   [
+    0.2278,
+    1.0
+   ],
+   [
+    0.1815,
+    1.0
+   ],
+   [
+    0.1388,
+    1.0
+   ],
+   [
+    0.0925,
+    1.0
+   ],
+   [
+    0.0463,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  "calibration": [
+   [
+    0.0077,
+    0.0246,
+    325
+   ],
+   [
+    0.1447,
+    0.3,
+    10
+   ],
+   [
+    0.227,
+    0.2222,
+    9
+   ],
+   [
+    0.3362,
+    0.75,
+    8
+   ],
+   [
+    0.4629,
+    0.75,
+    4
+   ],
+   [
+    0.5167,
+    0.6667,
+    3
+   ],
+   [
+    0.6536,
+    0.6,
+    5
+   ],
+   [
+    0.7753,
+    0.6667,
+    3
+   ],
+   [
+    0.85,
+    0.9,
+    10
+   ],
+   [
+    0.9953,
+    0.9878,
+    246
+   ]
+  ],
+  "confusion": {
+   "labels": [
+    "real",
+    "bogus"
+   ],
+   "matrix": [
+    [
+     259,
+     22
+    ],
+    [
+     8,
+     334
+    ]
+   ]
+  },
+  "n": 623,
+  "n_real": 281,
+  "n_fields": 23,
+  "split": "nested leave-patches-out: GroupKFold(6) by sky patch, inner GroupKFold(3)",
+  "model_version": "rb-v18-2026.11.25"
+ },
+ "fields": [
+  {
+   "target": "Quasar_3C273",
+   "n_exposures": 24,
+   "epochs": [
+    1,
+    2
+   ],
+   "pair": [
+    1,
+    2
+   ],
+   "dt_years": 0.5847,
+   "n_exposures_pair": {
+    "1": 12,
+    "2": 12
+   },
+   "n_detections": 17,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 1,
+    "n_detected": 1,
+    "recall": 1.0,
+    "by_class": {
+     "vsx_variable": 1.0
+    },
+    "by_class_n": {
+     "vsx_variable": 1
+    },
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall"
+   },
+   "seconds": 5.6,
+   "injection_recall": 0.4611,
+   "injection_n": 720
+  }
+ ]
+}
