@@ -5176,17 +5176,42 @@ function accuracyTile(label, value, ci, line, prev, ciFmt = pct) {
     `<div class="tile-value">${value}</div>${ciText}${prevText}<p class="tile-line">${line}</p></div>`;
 }
 
+// The model card as a short readable summary. Big blocks (metrics, curves, the markdown card) are left out:
+// the numbers are already in the tiles and the test table above, and the full JSON is one link away.
 function modelCard(model, url) {
   if (!model) return '<p class="vet-muted">No ML model specification published yet.</p>';
-  const rows = Object.entries(model).filter(([k]) => !k.startsWith('_')).map(([k, v]) => {
-    let val;
-    if (Array.isArray(v)) val = v.map((x) => (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(', ');
-    else if (v && typeof v === 'object') val = Object.entries(v).map(([a, b]) => `${a}: ${typeof b === 'object' ? JSON.stringify(b) : b}`).join(' · ');
-    else val = String(v);
-    return `<div><dt>${fmt.escape(k.replace(/_/g, ' '))}</dt><dd>${fmt.escape(val)}</dd></div>`;
-  }).join('');
-  return `<dl class="prov-list model-card">${rows}</dl>` +
-    (url && !MOCK_V2 ? `<p>${extLink(url, 'ML model specification (JSON)')}</p>` : '');
+  const plain = (v) => (v === null || v === undefined ? '' : (typeof v === 'object' ? '' : String(v)));
+  const row = (label, value) => (value ? `<div><dt>${fmt.escape(label)}</dt><dd>${fmt.escape(value)}</dd></div>` : '');
+  const d = model.data && typeof model.data === 'object' ? model.data : {};
+  const tiers = model.tiers && typeof model.tiers === 'object' ? model.tiers : {};
+  const files = model.files && typeof model.files === 'object' ? model.files : {};
+  const pipe = model.pipeline && typeof model.pipeline === 'object' ? model.pipeline : {};
+  const tierText = Number.isFinite(tiers.candidate)
+    ? `candidate ≥ ${tiers.candidate}` + (Number.isFinite(tiers.review) ? `, review ≥ ${tiers.review} (sent to the vote queue), low below` : '')
+    : plain(tiers.meaning);
+  const rows = [
+    row('Version', plain(model.version)),
+    row('What it is', plain(model.model_family)),
+    row('Needs', plain(pipe.needs)),
+    row('Tested on', plain(model.split)),
+    row('Training data', plain(d.fields)),
+    row('Labels', plain(d.labels)),
+    row('Label check', plain(d.atlas_rule)),
+    row('Shortcut fix', plain(d.shortcut_fix)),
+    row('Tiers', tierText),
+    row('Score meaning', plain(model.calibration)),
+    row('Model file', plain(files.model)),
+    row('Report', plain(files.report)),
+  ].join('');
+  const goals = model.future_work && model.future_work.goals && typeof model.future_work.goals === 'object'
+    ? Object.entries(model.future_work.goals).filter(([, v]) => typeof v !== 'object' && !String(v).startsWith('{'))
+    : [];
+  const goalsHtml = goals.length
+    ? '<h4 class="model-card-sub">Future work (goals for the next model)</h4><ul class="model-goals">' +
+      goals.map(([k, v]) => `<li>${fmt.escape(k)} <span class="vet-muted">— now ${fmt.escape(String(v))}</span></li>`).join('') + '</ul>'
+    : '';
+  return `<dl class="prov-list model-card">${rows || row('Version', plain(model.version) || 'unknown')}</dl>${goalsHtml}` +
+    (url && !MOCK_V2 ? `<p>${extLink(url, 'Full model card (JSON)')}</p>` : '');
 }
 
 async function openAccuracy(opener) {
@@ -5357,6 +5382,45 @@ async function openAccuracy(opener) {
       }).join('') +
       '</tbody></table>' : '';
 
+  // Easy -> hard tests, both models (metrics.classifier.test_comparison from the model card).
+  const tc = Array.isArray(c.test_comparison) ? c.test_comparison : [];
+  const cell = (b, k, f) => (b && Number.isFinite(b[k]) ? f(b[k]) : '—');
+  const pctS = (v) => `${(100 * v).toFixed(v < 0.1 ? 1 : 0)}%`;
+  // Which of the two models is better on each measure (higher is better, except steady flagged)
+  const LOWER_BETTER = { steady_flag_rate: true };
+  const better = (t, mk, k) => {
+    const a = t[mk], o = t[mk === 'v19' ? 'v18' : 'v19'];
+    if (!a || !o || !Number.isFinite(a[k]) || !Number.isFinite(o[k]) || a[k] === o[k]) return false;
+    return LOWER_BETTER[k] ? a[k] < o[k] : a[k] > o[k];
+  };
+  const metricCell = (t, mk, k, f) => {
+    const b = t[mk];
+    const win = better(t, mk, k);
+    return `<td class="mono${win ? ' acc-better' : ''}">${cell(b, k, f)}${win ? '<span class="sr-only"> (better)</span>' : ''}</td>`;
+  };
+  const testsHtml = tc.length
+    ? '<h3>Easy and hard tests: v19 vs v18</h3>' +
+      '<p class="acc-note">Both models on the 245 locked sky fields that neither was trained on, split into three tests by how strong ' +
+      'the change\'s signal is (S/N): each test holds a third of the real changes, from strong (easy) to faint (hard). ' +
+      'Numbers are per change (one star between two visits); each model flags at its own website cut (v19 0.755, v18 0.5). ' +
+      'In every column the <span class="acc-better-key">better</span> of the two is highlighted; for "steady flagged" lower is better.</p>' +
+      '<div class="acc-compare-wrap"><table class="acc-compare"><caption class="sr-only">Precision, recall, PR-AUC and steady stars flagged for v18 and v19 on three tests</caption>' +
+      '<thead><tr><th scope="col">Test</th><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th>' +
+      '<th scope="col">PR-AUC</th><th scope="col">Steady flagged</th></tr></thead><tbody>' +
+      tc.map((t) => ['v18', 'v19'].map((mk, j) => {
+        const b = t[mk];
+        const head = j === 0
+          ? `<th scope="rowgroup" rowspan="2" class="acc-test"><span class="acc-level acc-level-${fmt.escape(t.level || '')}">${fmt.escape(t.level || '')}</span>` +
+            `<b>${fmt.escape(t.name)}</b><span class="acc-test-what">${fmt.escape(t.what || '')}</span>` +
+            `${t.note ? `<span class="acc-test-note">${fmt.escape(t.note)}</span>` : ''}</th>` : '';
+        return `<tr class="acc-row-${mk}">${head}<th scope="row"><span class="model-chip model-chip-${mk}">${mk}</span></th>` +
+          (b ? metricCell(t, mk, 'precision', pctS) + metricCell(t, mk, 'recall', pctS) +
+               metricCell(t, mk, 'pr_auc', num2) + metricCell(t, mk, 'steady_flag_rate', pctS)
+             : '<td colspan="4" class="vet-muted">not measurable on this test</td>') + '</tr>';
+      }).join('')).join('') +
+      '</tbody></table></div>'
+    : '';
+
   body.innerHTML =
     `<p class="acc-lead">How often SPHERExLens is right, measured on fake sources planted in real images, on empty sky, and on fields the model never trained on.</p>` +
     `<p class="vet-muted mono">pipeline ${fmt.escape(p.pipeline_version || '?')} · config ${fmt.escape(p.config_hash || '?')} · model ${fmt.escape(p.model_version || c.model_version || 'none')}` +
@@ -5364,6 +5428,7 @@ async function openAccuracy(opener) {
     `${m.generated_utc ? ` · pipeline numbers: measured ${fmt.escape(formatTimestamp(m.generated_utc))}` : ''}${c.split ? ` · split: ${fmt.escape(c.split)}` : ''}</p>` +
     (MOCK_V2 ? '<p class="needs-backend">Mock numbers (?mock=v2) — not a real measurement.</p>' : '') +
     `<h3>The ML model</h3><div class="acc-tiles">${tiles}</div>` +
+    testsHtml +
     (facts.length ? `<h3>The whole pipeline</h3><div class="acc-tiles acc-tiles-wide">${facts.join('')}</div>` : '') +
     '<div class="acc-charts">' +
       (pr.length ? `<figure class="chart acc-chart"><figcaption>Precision vs recall</figcaption><canvas id="acc-pr" role="img" aria-label="${fmt.escape(prText)}"></canvas><p class="chart-summary">${fmt.escape(prText)}</p></figure>` : '') +

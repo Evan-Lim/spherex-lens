@@ -3016,6 +3016,26 @@ dialog.modal::backdrop {
 .tile-value { font-size: 28px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--md-on-surface); }
 .tile-ci { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-muted); }
 .tile-prev { margin: 2px 0 0; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-muted); }
+.acc-compare-wrap { overflow-x: auto; margin-top: 8px; }
+.acc-compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+.acc-compare th, .acc-compare td { padding: 8px 10px; border-bottom: 1px solid var(--md-outline-variant); text-align: left; vertical-align: top; }
+.acc-compare thead th { font-size: 12px; font-weight: 600; color: var(--md-on-surface-muted); }
+.acc-compare td.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* v18 vs v19: v18 rows muted, v19 rows tinted with the accent; the better value of each pair in green */
+.acc-compare .acc-row-v18 td { color: var(--md-on-surface-muted); }
+.acc-compare .acc-row-v19 td, .acc-compare .acc-row-v19 th[scope="row"] { background: color-mix(in srgb, var(--md-primary) 9%, transparent); }
+.acc-compare .acc-row-v19 td { color: var(--md-on-surface); }
+.acc-compare td.acc-better { color: var(--md-success); font-weight: 700; }
+.acc-compare td.vet-muted { font-weight: 400; color: var(--md-on-surface-muted); }
+.acc-better-key { color: var(--md-success); font-weight: 700; }
+.model-chip { display: inline-block; min-width: 38px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center; letter-spacing: 0.02em; }
+.model-chip-v18 { border: 1px solid var(--md-outline-variant); color: var(--md-on-surface-muted); }
+.model-chip-v19 { background: var(--md-primary); color: var(--md-on-primary, #00213f); }
+.acc-test { min-width: 220px; max-width: 360px; font-weight: 400; }
+.acc-test b { display: block; color: var(--md-on-surface); }
+.acc-test-what, .acc-test-note { display: block; margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--md-on-surface-variant); }
+.acc-test-note { color: var(--md-on-surface-muted); }
+.acc-level { display: inline-block; margin-bottom: 4px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--md-on-surface-muted); }
 .tile-line { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--md-on-surface-variant); overflow-wrap: anywhere; }
 .acc-charts, .acc-tables, .heat-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 16px; align-items: start;
@@ -3049,6 +3069,8 @@ dialog.modal::backdrop {
 .accuracy-body .model-card { min-width: 0; }
 .accuracy-body .model-card > div { min-width: 0; }
 .accuracy-body .model-card dd { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.model-card-sub { margin: 16px 0 6px; font-size: 14px; font-weight: 600; color: var(--md-on-surface); }
+.model-goals { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6; color: var(--md-on-surface-variant); }
 .acc-tiles-wide { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
 .accuracy-body .heat-grid { grid-template-columns: 1fr; }
 .heat-table { width: 100%; max-width: 760px; }

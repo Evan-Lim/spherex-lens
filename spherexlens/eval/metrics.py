@@ -158,6 +158,8 @@ def classifier_block():
     if prev:
         block["compare"] = {k: prev[k] for k in ("model_version", "precision", "recall", "f1", "pr_auc", "ci95",
                                                  "steady_flag_rate", "confusion", "cut") if k in prev}
+    if met.get("test_comparison"):              # easy / medium / hard tests, both models (Accuracy page table)
+        block["test_comparison"] = met["test_comparison"]
     if met.get("heldout_by_kind"):
         block["heldout_by_kind"] = met["heldout_by_kind"]
         block["caveat"] = met.get("caveat")

@@ -587,7 +587,105 @@
    ],
    "unit": "one star between two visits (field, star, visit pair); score = its best detection",
    "model_version": "rb-v18-2026.11.25"
-  }
+  },
+  "test_comparison": [
+   {
+    "name": "Easy: strong signals",
+    "level": "easy",
+    "what": "S/N 128 or more: 84 real changes, 266 steady comparisons",
+    "v18": {
+     "precision": 0.608,
+     "recall": 0.9048,
+     "f1": 0.7273,
+     "pr_auc": 0.8134,
+     "steady_flag_rate": 0.1842,
+     "n_real": 84,
+     "n_steady": 266
+    },
+    "v19": {
+     "precision": 0.9111,
+     "recall": 0.9762,
+     "f1": 0.9425,
+     "pr_auc": 0.9934,
+     "steady_flag_rate": 0.0301,
+     "n_real": 84,
+     "n_steady": 266
+    },
+    "note": "steady stars with strong signals are bright stars, which leave the strongest leftovers, so 'steady flagged' is highest here"
+   },
+   {
+    "name": "Medium: moderate signals",
+    "level": "medium",
+    "what": "S/N 44 to 128: 83 real changes, 959 steady comparisons",
+    "v18": {
+     "precision": 0.3765,
+     "recall": 0.7349,
+     "f1": 0.498,
+     "pr_auc": 0.7,
+     "steady_flag_rate": 0.1053,
+     "n_real": 83,
+     "n_steady": 959
+    },
+    "v19": {
+     "precision": 0.8333,
+     "recall": 0.9036,
+     "f1": 0.8671,
+     "pr_auc": 0.9563,
+     "steady_flag_rate": 0.0156,
+     "n_real": 83,
+     "n_steady": 959
+    },
+    "note": ""
+   },
+   {
+    "name": "Hard: faint signals",
+    "level": "hard",
+    "what": "S/N below 44: 83 real changes, 5,858 steady comparisons",
+    "v18": {
+     "precision": 0.142,
+     "recall": 0.5663,
+     "f1": 0.2271,
+     "pr_auc": 0.2247,
+     "steady_flag_rate": 0.0485,
+     "n_real": 83,
+     "n_steady": 5858
+    },
+    "v19": {
+     "precision": 0.4286,
+     "recall": 0.5783,
+     "f1": 0.4923,
+     "pr_auc": 0.5718,
+     "steady_flag_rate": 0.0109,
+     "n_real": 83,
+     "n_steady": 5858
+    },
+    "note": ""
+   },
+   {
+    "name": "All together: the whole locked test",
+    "level": "all",
+    "what": "every signal strength: 250 real changes, 7,083 steady comparisons",
+    "v18": {
+     "precision": 0.2977,
+     "recall": 0.736,
+     "f1": 0.424,
+     "pr_auc": 0.5569,
+     "steady_flag_rate": 0.0613,
+     "n_real": 250,
+     "n_steady": 7083
+    },
+    "v19": {
+     "precision": 0.7021,
+     "recall": 0.82,
+     "f1": 0.7565,
+     "pr_auc": 0.8609,
+     "steady_flag_rate": 0.0123,
+     "n_real": 250,
+     "n_steady": 7083
+    },
+    "note": "the three tests above together"
+   }
+  ]
  },
  "tiers": {
   "candidate": 0.755,
@@ -602,20 +700,18 @@
   "training_code": "spherex-ml/v19/train21 (train22.py, export27.py, final15.py, timesplit22.py)"
  },
  "future_work": {
-  "note": "goals for the next model (v20), measured on the locked fields; current v19 value shown",
+  "note": "goals for the next model (v20), measured on the locked fields; the v19 value is shown",
   "goals": {
-   "changes on normal stars >= 60%": "17/35 (48.6%)",
-   "medium normal-star changes (S/N 10-50) >= 50%": "2/12",
-   "globular cluster fields (GC_*) >= 40%": "0/0 (0.0%)",
-   "RR Lyrae fields >= 75%": "10/20 (50.0%)",
-   "young-star fields >= 60%": "13/26 (50.0%)",
-   "uncatalogued changes, all >= 35%": "17/106 (16.0%)",
-   "uncatalogued, ATLAS-confirmed >= 50% (>= 50 stars)": "1/4 (25.0%)",
-   "blazar fields >= 70% (>= 10 stars)": "1/1 (100.0%)",
-   "calibration: every score band within +-10%": "worst band off by 82 pts",
-   "every group >= 30 stars": "{'1 changes on normal stars >= 60%': 35, '2 medium normal-star changes (S/N 10-50) >= 50%': 12, '3 globular cluster fields (GC_*) >= 40%': 0, '4 changes in star clusters, all GC fields >= 50%': 22, '5 RR Lyrae fields >= 75%': 20, '6 young-star fields >= 60%': 26, '7 uncatalogued changes, all >= 35%': 106, '8 uncatalogued, ATLAS-confirmed >= 50% (>= 50 stars)': 4, '9 blazar fields >= 70% (>= 10 stars)': 1}",
-   "catalogued changes found >= 90%": "122/160 (76.2%)",
-   "fakes per field <= 0.3": 0.364
+   "catalogued changes found >= 90% at the strict setting": "76%",
+   "changes on normal (unsaturated) stars >= 60%": "49%",
+   "medium-strength changes on normal stars (S/N 10-50) >= 50%": "2 of 12",
+   "RR Lyrae >= 75%": "50%",
+   "young stars >= 60%": "50%",
+   "uncatalogued changes >= 35%": "16%",
+   "at least 50 ATLAS-confirmed uncatalogued changes in the test": "4",
+   "at least 10-30 test stars for globular-cluster and blazar changes": "0 globular-cluster, 1 blazar",
+   "calibrated scores (each score band within +-10%)": "not yet",
+   "fake detections <= 0.3 per field on the test": "0.36"
   }
  }
 }

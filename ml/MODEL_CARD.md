@@ -35,6 +35,19 @@ Locked test: 245 fields (20% of every kind), chosen before any training and neve
 
 v19 95% intervals (bootstrap over fields): precision 0.63-0.76, recall 0.75-0.87, PR-AUC 0.80-0.90, steady flagged 1.0-1.5%. On real stars the top score band (0.9-1.0) is 87% real.
 
+### Easy, medium and hard tests (both models; precision / recall / PR-AUC / steady flagged, per change)
+
+The 245 locked fields (unseen by both models) split by the change's signal strength (S/N) into three tests with a third of the real changes each.
+
+| test | real / steady | v18 | v19 |
+|---|---|---|---|
+| easy: strong signals (S/N >= 128) | 84 / 266 | 61% / 90% / 0.81 / 18.4% | **91% / 98% / 0.99 / 3.0%** |
+| medium: S/N 44-128 | 83 / 959 | 38% / 73% / 0.70 / 10.5% | **83% / 90% / 0.96 / 1.6%** |
+| hard: faint signals (S/N < 44) | 83 / 5,858 | 14% / 57% / 0.22 / 4.9% | **43% / 58% / 0.57 / 1.1%** |
+| all together: the whole locked test | 250 / 7,083 | 30% / 74% / 0.56 / 6.1% | **70% / 82% / 0.86 / 1.2%** |
+
+Steady stars with strong signals are bright stars, which leave the strongest leftovers, so "steady flagged" is highest in the easy test. v18's own exam (97% / 92% / 0.99 on 623 rows) was built for v18 (its own inputs, stars it trained on), so it is not used to compare the two.
+
 ## Limitations
 - Tested on archived SPHEREx data only, not yet on live data or by independent reviewers.
 - Finds clear changes well; misses more of the subtle ones (changes on normal unsaturated stars, RR Lyrae, young stars) and finds few uncatalogued changes.
