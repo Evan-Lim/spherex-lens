@@ -2589,6 +2589,8 @@ function renderTable(dets) {
   setText('det-filter-count', filteredActive ? `${rows.length} of ${all.length}` : `${all.length} total`);
   const resetBtn = $('det-filter-reset');
   if (resetBtn) resetBtn.classList.toggle('hidden', !filteredActive);
+  const lowChip = document.querySelector('[data-det-filter="lowconf"]');
+  if (lowChip) lowChip.hidden = !all.some((d) => d.ml && d.ml.shown_as === 'low_confidence');
 
   if (!rows.length) {
     tbody.innerHTML = '<tr><td colspan="11" class="empty">No detections match the current filters</td></tr>';
@@ -2605,7 +2607,7 @@ function renderTable(dets) {
       : (Object.keys(d.matches || {}).length ? Object.keys(d.matches).join(', ') : '\u2014');
     const mu = d.proper_motion_arcsec_yr ? d.proper_motion_arcsec_yr.toFixed(1) : '\u2014';
     const ml = d.ml && Number.isFinite(d.ml.real_bogus)
-      ? `${Math.round(d.ml.real_bogus * 100)}%${d.ml.uncertain ? ` <span class="obj-note" title="${d.ml.tier === 'review' ? 'needs review: please vote' : 'the model is unsure'}">?</span>` : ''}`
+      ? `${Math.round(d.ml.real_bogus * 100)}%${d.ml.uncertain ? ` <span class="obj-note" title="${d.ml.tier === 'review' ? 'needs review: please vote' : 'the model is unsure'}">?</span>` : ''}${modelCheckMark(d.ml)}`
       : '\u2014';
     const ev = d.evidence && Number.isFinite(d.evidence.score)
       ? String(Math.round(d.evidence.score * 100)) : '\u2014';
@@ -4465,11 +4467,32 @@ function describeMap(data) {
     `${dets.length} detection${dets.length === 1 ? '' : 's'}${parts.length ? `: ${parts.join(', ')}` : ''}.`);
 }
 
+// The model's opinion next to the catalogue sorting (server: spherexlens/ml/serve.model_check).
+// "shadow" mode only adds this opinion; in "filter" mode a rejected candidate is also
+// listed under "Low confidence".
+const MODEL_CHECK_TEXT = {
+  agrees: ['✓', 'model agrees', 'The ML model also thinks this change is real.'],
+  disagrees: ['✗', 'model disagrees', 'The ML model thinks this is probably not a real change (an artefact or noise). It stays listed until the model has a proven live record.'],
+  may_be_real: ['!', 'model: may be real', 'Sorted as an artefact near a bright star or mask, but the ML model thinks it may be a real change. Worth a look.'],
+};
+
+const MODEL_PICK_TEXT = 'Weaker than the strongest detections listed by default, but the ML model scores it as a real change, so it is listed too.';
+
+function modelCheckMark(ml) {
+  const t = ml && MODEL_CHECK_TEXT[ml.check];
+  const pick = ml && ml.model_pick
+    ? ` <span class="obj-note model-check model-check-agrees" title="${fmt.escape(MODEL_PICK_TEXT)}">M<span class="sr-only"> found by the model</span></span>` : '';
+  return (t ? ` <span class="obj-note model-check model-check-${fmt.escape(ml.check)}" title="${fmt.escape(t[2])}">${t[0]}<span class="sr-only"> ${fmt.escape(t[1])}</span></span>` : '') + pick;
+}
+
 // Two small score chips under the verdict badge (expert) -- ML + evidence.
 function verdictScoreStrip(det) {
   const bits = [];
   if (det.ml && Number.isFinite(det.ml.real_bogus)) {
     bits.push(`<span class="score-chip" title="Experimental ML real/bogus score (${fmt.escape(det.ml.model_version || 'model')}): tested on archived SPHEREx data, not yet on live data or by independent reviewers">ML ${pct(det.ml.real_bogus)}${det.ml.uncertain ? (det.ml.tier === 'review' ? ' · needs review' : ' · unsure') : ''}</span>`);
+    const t = MODEL_CHECK_TEXT[det.ml.check];
+    if (t) bits.push(`<span class="score-chip model-check-${fmt.escape(det.ml.check)}" title="${fmt.escape(t[2])}">${fmt.escape(t[1])}${det.ml.shown_as === 'low_confidence' ? ' · low confidence' : ''}</span>`);
+    if (det.ml.model_pick) bits.push(`<span class="score-chip model-check-agrees" title="${fmt.escape(MODEL_PICK_TEXT)}">found by the model</span>`);
   }
   if (det.evidence && Number.isFinite(det.evidence.score)) {
     bits.push(`<span class="score-chip" title="Evidence score: all checks combined">Evidence ${Math.round(det.evidence.score * 100)}</span>`);
@@ -4698,7 +4721,7 @@ function mlBlock(det) {
       '<a href="#vet-vote" data-jump-vote>Vote below</a>.</div>' : '';
   return `<p class="big-score">${pct(ml.real_bogus)} <span>likely real</span></p>` +
     meter(ml.real_bogus, 'ML score, percent likely real') +
-    `<p class="vet-muted"><b>Experimental:</b> the ML score (model v18) was tested on archived SPHEREx data, not yet on live data or by independent reviewers, so treat it as a ranking hint only. It ranks detections so the best are looked at first; it does not decide.` +
+    `<p class="vet-muted"><b>Experimental:</b> the ML score (model v19) was tested on archived SPHEREx data, not yet on live data or by independent reviewers, so treat it as a ranking hint only. It ranks detections so the best are looked at first; it does not decide.` +
     `${ml.model_version ? ` <span class="expert-only">Model ${fmt.escape(ml.model_version)}.</span>` : ''}</p>` +
     (reasons ? `<ul class="ml-reasons" aria-label="Main reasons for the ML score">${reasons}</ul>` : '') + unsure;
 }
@@ -5052,7 +5075,8 @@ function v2Frame(id) {
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = T.bg; ctx.fillRect(0, 0, w, h);
-  const f = { ctx, w, h, left: 44, right: w - 12, top: 14, bottom: h - 34 };
+  // left margin leaves room for the rotated axis title (x ~ 12) clear of the tick labels
+  const f = { ctx, w, h, left: 62, right: w - 14, top: 14, bottom: h - 36 };
   f.X = scaler(0, 1, f.left, f.right);
   f.Y = scaler(0, 1, f.bottom, f.top);
   ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
@@ -5061,8 +5085,8 @@ function v2Frame(id) {
   [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
     ctx.beginPath(); ctx.moveTo(f.left, f.Y(t)); ctx.lineTo(f.right, f.Y(t)); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(f.X(t), f.top); ctx.lineTo(f.X(t), f.bottom); ctx.stroke();
-    ctx.textAlign = 'right'; ctx.fillText(t.toFixed(t % 1 ? 2 : 0), f.left - 5, f.Y(t) + 4);
-    ctx.textAlign = 'center'; ctx.fillText(t.toFixed(t % 1 ? 2 : 0), f.X(t), f.bottom + 14);
+    ctx.textAlign = 'right'; ctx.fillText(`${Math.round(t * 100)}%`, f.left - 6, f.Y(t) + 4);
+    ctx.textAlign = 'center'; ctx.fillText(`${Math.round(t * 100)}%`, f.X(t), f.bottom + 15);
   });
   return f;
 }
@@ -5074,7 +5098,7 @@ function axisTitles(f, x, y) {
   ctx.textAlign = 'center';
   ctx.fillText(x, (f.left + f.right) / 2, f.h - 4);
   ctx.save();
-  ctx.translate(11, (f.top + f.bottom) / 2);
+  ctx.translate(13, (f.top + f.bottom) / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.fillText(y, 0, 0);
   ctx.restore();
@@ -5121,22 +5145,24 @@ function heatColour(v) {
   return { bg: `rgb(${rgb.join(',')})`, fg: lum > 0.5 ? '#0b0e12' : '#ffffff' };
 }
 
+const HEAT_TITLES = { brightening: 'Brightening sources', fading: 'Fading sources', mover: 'Moving sources' };
+
 function recallHeatmaps(grid) {
   const cats = [...new Set(grid.map((g) => g.category || 'all'))];
   return cats.map((cat) => {
     const cells = grid.filter((g) => (g.category || 'all') === cat);
     const snrs = [...new Set(cells.map((g) => g.snr))].sort((a, b) => a - b);
     const mus = [...new Set(cells.map((g) => g.mu))].sort((a, b) => a - b);
-    const head = snrs.map((s) => `<th scope="col">${fmt.escape(s)}</th>`).join('');
-    const body = mus.map((mu) => `<tr><th scope="row">${fmt.escape(mu)}</th>` + snrs.map((s) => {
+    const head = snrs.map((s) => `<th scope="col">S/N ${fmt.escape(s)}</th>`).join('');
+    const body = mus.map((mu) => `<tr><th scope="row">${mu ? `${fmt.escape(mu)}″/yr` : 'not moving'}</th>` + snrs.map((s) => {
       const c = cells.find((g) => g.snr === s && g.mu === mu);
       if (!c || !Number.isFinite(c.recall)) return '<td class="heat-na">—</td>';
       const col = heatColour(c.recall);
       return `<td style="background:${col.bg};color:${col.fg}" title="${c.n ? `${c.n} planted` : ''}">${Math.round(c.recall * 100)}%</td>`;
     }).join('') + '</tr>').join('');
     return `<div class="heat-wrap"><table class="heat-table">` +
-      `<caption>${fmt.escape(cat)}: recall by signal strength (columns, SNR) and speed (rows, ″/yr)</caption>` +
-      `<thead><tr><th scope="col"><span class="sr-only">speed \\ SNR</span>μ \\ SNR</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+      `<caption>${fmt.escape(HEAT_TITLES[cat] || cat)}</caption>` +
+      `<thead><tr><th scope="col"><span class="sr-only">speed</span></th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }).join('');
 }
 
@@ -5148,7 +5174,7 @@ function accuracyTile(label, value, ci, line) {
 }
 
 function modelCard(model, url) {
-  if (!model) return '<p class="vet-muted">No model card published yet.</p>';
+  if (!model) return '<p class="vet-muted">No ML model specification published yet.</p>';
   const rows = Object.entries(model).filter(([k]) => !k.startsWith('_')).map(([k, v]) => {
     let val;
     if (Array.isArray(v)) val = v.map((x) => (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(', ');
@@ -5157,7 +5183,7 @@ function modelCard(model, url) {
     return `<div><dt>${fmt.escape(k.replace(/_/g, ' '))}</dt><dd>${fmt.escape(val)}</dd></div>`;
   }).join('');
   return `<dl class="prov-list model-card">${rows}</dl>` +
-    (url && !MOCK_V2 ? `<p>${extLink(url, 'Model card (JSON)')}</p>` : '');
+    (url && !MOCK_V2 ? `<p>${extLink(url, 'ML model specification (JSON)')}</p>` : '');
 }
 
 async function openAccuracy(opener) {
@@ -5175,7 +5201,7 @@ async function openAccuracy(opener) {
       '<p>They appear here once the evaluation has run: it plants fake sources in real SPHEREx images, ' +
       'runs the pipeline on empty sky to count false alarms, and scores the ML model on fields it never saw.</p>' +
       `<p class="vet-muted">Source: <code>/api/metrics</code> (${metricsRes.status ? `HTTP ${metricsRes.status}` : 'not reachable'}).</p>` +
-      (model ? `<h3>Model card</h3>${modelCard(model, modelRes.url)}` : '') + '</div>';
+      (model ? `<h3>ML model specification</h3>${modelCard(model, modelRes.url)}` : '') + '</div>';
     return;
   }
   const c = m.classifier || {};
@@ -5191,28 +5217,89 @@ async function openAccuracy(opener) {
     accuracyTile('Precision', pct(c.precision), ci.precision,
       Number.isFinite(c.precision) ? `Of everything we flag as real, ${pct(c.precision)} is real.` : 'Not measured yet.'),
     accuracyTile('Recall', pct(c.recall), ci.recall,
-      Number.isFinite(c.recall) ? `Of all the real ones, we catch ${pct(c.recall)}.` : 'Not measured yet.'),
+      Number.isFinite(c.recall)
+        ? `Of ${c.n_real ?? 'the'} real brightness changes of catalogued stars, we catch ${pct(c.recall)}.` +
+          (c.by_region && c.by_region.LMC && c.by_region.elsewhere
+            ? ` Most of these stars are in the Large Magellanic Cloud, where we catch ${c.by_region.LMC.stars_caught} of ` +
+              `${c.by_region.LMC.stars} stars; elsewhere in the sky only ${c.by_region.elsewhere.stars_caught} of ` +
+              `${c.by_region.elsewhere.stars}.`
+            : '')
+        : 'Not measured yet.'),
     accuracyTile('F1', num2(c.f1), ci.f1, 'One number that balances the two (1.00 is perfect).'),
     accuracyTile('PR-AUC', num2(c.pr_auc), ci.pr_auc, 'How well the ML score puts real ones ahead of bogus ones (1.00 is perfect).'),
   ].join('');
   const facts = [];
-  if (Number.isFinite(nt.false_alarms_per_field)) {
-    facts.push(accuracyTile('False alarms', num2(nt.false_alarms_per_field), null,
-      `On ${nt.n_fields ?? 'several'} patches of empty sky we raised ${num2(nt.false_alarms_per_field)} false alarms per field` +
-      (Number.isFinite(nt.false_alarms_per_deg2) ? ` (${num2(nt.false_alarms_per_deg2)} per square degree).` : '.')));
+  if (Number.isFinite(nt.candidate_false_alarms_per_field)) {
+    // The candidate-level number is what reaches the site; the raw count is every detection before
+    // the automatic checks (mostly leftovers around bright stars), so it is given as context only.
+    facts.push(accuracyTile('False alarms', num2(nt.candidate_false_alarms_per_field), null,
+      `Fake candidates per field: on ${nt.n_fields ?? 'several'} patches we compared two halves of the same visit` +
+      (nt.mode === 'website' ? ', each stacked across all detectors as the site does,' : '') +
+      ` so nothing could really change, and ${num2(nt.candidate_false_alarms_per_field)} fakes per field still came out as ` +
+      'new candidates or "steady star changed".' +
+      (Number.isFinite(nt.candidate_false_alarms_per_field_after_model)
+        ? ` The ML model agrees with only ${num2(nt.candidate_false_alarms_per_field_after_model)} of them per field, which is what would remain if its check were used to filter (it is shown next to each candidate for now).`
+        : '') +
+      (Number.isFinite(nt.false_alarms_per_field)
+        ? ` In total there were ${num2(nt.false_alarms_per_field)} fake detections per field; the automatic checks label the rest` +
+          (nt.false_alarms_per_field_by_category && Number.isFinite(nt.false_alarms_per_field_by_category.BRIGHT_STAR_ARTEFACT)
+            ? ` (${num2(nt.false_alarms_per_field_by_category.BRIGHT_STAR_ARTEFACT)} as bright-star glare, ` +
+              `${num2(nt.false_alarms_per_field_by_category.KNOWN_VARIABLE || 0)} as known variable stars, ` +
+              `${num2(nt.false_alarms_per_field_by_category.KNOWN_MOVER || 0)} as known moving stars)`
+            : '') + ', so they are not shown as new.'
+        : '')));
+  } else if (Number.isFinite(nt.false_alarms_per_field)) {
+    facts.push(accuracyTile('False alarms (raw)', num2(nt.false_alarms_per_field), null,
+      `On ${nt.n_fields ?? 'several'} patches of empty sky there were ${num2(nt.false_alarms_per_field)} raw detections per field ` +
+      'before the automatic checks (mostly leftovers around bright stars).'));
   }
-  if (Number.isFinite(inj.recall_overall)) {
+  if (Number.isFinite(inj.recall_findable)) {
+    const bc = inj.by_class || {};
+    const slow = bc.below_resolution || {};
+    // movers that are clearly visible (signal >= 10) at each planted speed, from the grid below
+    const moverAt = (mu) => {
+      const cells = (inj.grid || []).filter((g) => g.category === 'mover' && g.mu === mu && g.snr >= 10);
+      const n = cells.reduce((a, g) => a + (g.n || 0), 0);
+      const k = cells.reduce((a, g) => a + (g.n_recovered || 0), 0);
+      return n ? k / n : NaN;
+    };
+    const fast = moverAt(20), medium = moverAt(10);
+    facts.push(accuracyTile('Planted sources found', pct(inj.recall_findable), null,
+      `Of the fake sources we planted in real images that SPHEREx can physically see (above the detection cut, ` +
+      `and movers that move far enough between the visits), we found ${pct(inj.recall_findable)}.` +
+      (Number.isFinite(fast) ? ` Clearly visible moving objects: ${pct(fast)} found at 20″ per year` +
+        (Number.isFinite(medium) ? `, ${pct(medium)} at 10″ per year (they move only about half their own blur between visits).` : '.') : '') +
+      (Number.isFinite(slow.recall) ? ` Movers too slow for SPHEREx to separate: ${pct(slow.recall)} found.` : '') +
+      (Number.isFinite(inj.recall_overall) ? ` Everything planted, including those and sources planted under the cut on purpose: ${pct(inj.recall_overall)}.` : '')));
+  } else if (Number.isFinite(inj.recall_overall)) {
     facts.push(accuracyTile('Planted sources found', pct(inj.recall_overall), null,
       `Of the fake sources we planted in real images, we found ${pct(inj.recall_overall)}.`));
   }
-  if (Number.isFinite(ak.recall)) {
-    facts.push(accuracyTile('Known objects found', pct(ak.recall), null,
-      `Of ${ak.n ?? 'the'} known real objects in our answer key, we found ${pct(ak.recall)}.`));
+  const chg = (ak.vsx_by_change || {}).changed;
+  const stdy = (ak.vsx_by_change || {}).steady;
+  // A rate from a handful of stars would mislead: the "changed" tile needs >= 10 confirmed changes.
+  if (chg && chg.n >= 10 && Number.isFinite(ak.recall_changed)) {
+    const st = (ak.vsx_by_change || {}).steady;
+    facts.push(accuracyTile('Variables that changed, seen', pct(ak.recall_changed), null,
+      `Of ${chg.n} catalogued variable stars that really changed between the two visits ` +
+      '(checked with ATLAS light curves taken at the same dates), we detected ' +
+      `${chg.n_detected} (${pct(ak.recall_changed)}).` +
+      (st ? ` ${st.n} stayed steady, so there was nothing to detect.` : '') +
+      (Number.isFinite(ak.recall) ? ` Of all catalogued variables, changed or not: ${pct(ak.recall)}.` : '')));
+  } else if (Number.isFinite((ak.by_class || {}).vsx_variable ?? ak.recall)) {
+    const vr = (ak.by_class || {}).vsx_variable ?? ak.recall;
+    const vn = (ak.by_class_n || {}).vsx_variable ?? ak.n;
+    const checked = (chg ? chg.n : 0) + (stdy ? stdy.n : 0);
+    facts.push(accuracyTile('Known variables seen', `≥ ${pct(vr)}`, null,
+      `A lower bound, not a miss rate: of ${vn ?? 'the'} catalogued variable stars in these fields we detected ${pct(vr)}, ` +
+      'but a catalogued variable need not change between the two visits, so there may be nothing to detect.' +
+      (checked ? ` Light curves taken on the same dates (ATLAS) could check ${checked} of them: ${stdy ? stdy.n : 0} stayed steady and ` +
+        `${chg ? chg.n : 0} changed — too few changed stars yet for a reliable detection rate.` : '')));
   }
   if (Number.isFinite(th.sigma)) {
     facts.push(accuracyTile('Threshold', `${fmt.num(th.sigma, 1)}σ`, null,
       `We only flag changes stronger than ${fmt.num(th.sigma, 1)}σ` +
-      (th.method ? ` (chosen by ${fmt.escape(th.method)}).` : '.')));
+      (th.method ? `: ${fmt.escape(th.method)}.` : '.')));
   }
 
   const pr = c.pr_curve || [];
@@ -5222,7 +5309,8 @@ async function openAccuracy(opener) {
   const prMid = pr.length ? pr.reduce((best, x) => (Math.abs(x[0] - 0.9) < Math.abs(best[0] - 0.9) ? x : best), pr[0]) : null;
   const prText = prMid ? `Precision-recall curve: at ${pct(prMid[0])} recall the precision is ${pct(prMid[1])}. PR-AUC ${num2(c.pr_auc)}.` : '';
   const calText = calGap ? `Calibration: points close to the dashed diagonal mean the ML percentage can be taken at face value. ` +
-    `Largest gap: the model said ${pct(calGap[0])} and ${pct(calGap[1])} turned out real.` : '';
+    `Largest gap: the model said ${pct(calGap[0])} and ${pct(calGap[1])} turned out real` +
+    (Number.isFinite(calGap[2]) ? ` (only ${calGap[2]} stars in that group).` : '.') : '';
 
   const conf = c.confusion;
   let confHtml = '';
@@ -5234,25 +5322,32 @@ async function openAccuracy(opener) {
         `<td class="${i === j ? 'conf-ok' : 'conf-bad'}">${fmt.escape(v)}</td>`).join('')}</tr>`).join('') +
       '</tbody></table>';
   }
+  const AK_NAMES = { high_pm_star: 'fast-moving stars', vsx_variable: 'catalogued variable stars', asteroid: 'known asteroids' };
   const byClass = ak.by_class && Object.keys(ak.by_class).length
-    ? '<table class="kv-table"><caption class="vet-muted">Answer-key recall by kind of object</caption><tbody>' +
-      Object.entries(ak.by_class).map(([k, v]) => `<tr><th scope="row">${fmt.escape(k.replace(/_/g, ' '))}</th><td class="mono">${pct(v)}</td></tr>`).join('') +
+    ? '<table class="kv-table"><caption class="vet-muted">Real objects in these fields that we found</caption><tbody>' +
+      Object.entries(ak.by_class).map(([k, v]) => {
+        const n = (ak.by_class_n || {})[k];
+        const found = Number.isFinite(n) ? Math.round(v * n) : null;
+        return `<tr><th scope="row">${fmt.escape(AK_NAMES[k] || k.replace(/_/g, ' '))}</th>` +
+          `<td class="mono">${found !== null ? `${found} of ${n}` : pct(v)}</td></tr>`;
+      }).join('') +
       '</tbody></table>' : '';
 
   body.innerHTML =
     `<p class="acc-lead">How often SPHERExLens is right, measured on fake sources planted in real images, on empty sky, and on fields the model never trained on.</p>` +
-    `<p class="vet-muted mono">pipeline ${fmt.escape(p.pipeline_version || '?')} · config ${fmt.escape(p.config_hash || '?')} · model ${fmt.escape(p.model_version || 'none')}` +
-    `${m.generated_utc ? ` · measured ${fmt.escape(formatTimestamp(m.generated_utc))}` : ''}${c.split ? ` · split: ${fmt.escape(c.split)}` : ''}</p>` +
+    `<p class="vet-muted mono">pipeline ${fmt.escape(p.pipeline_version || '?')} · config ${fmt.escape(p.config_hash || '?')} · model ${fmt.escape(p.model_version || c.model_version || 'none')}` +
+    `${c.measured_utc ? ` · ML numbers: held-out test of ${fmt.escape(formatTimestamp(c.measured_utc))}` : ''}` +
+    `${m.generated_utc ? ` · pipeline numbers: measured ${fmt.escape(formatTimestamp(m.generated_utc))}` : ''}${c.split ? ` · split: ${fmt.escape(c.split)}` : ''}</p>` +
     (MOCK_V2 ? '<p class="needs-backend">Mock numbers (?mock=v2) — not a real measurement.</p>' : '') +
     `<h3>The ML model</h3><div class="acc-tiles">${tiles}</div>` +
-    (facts.length ? `<h3>The whole pipeline</h3><div class="acc-tiles">${facts.join('')}</div>` : '') +
+    (facts.length ? `<h3>The whole pipeline</h3><div class="acc-tiles acc-tiles-wide">${facts.join('')}</div>` : '') +
     '<div class="acc-charts">' +
       (pr.length ? `<figure class="chart acc-chart"><figcaption>Precision vs recall</figcaption><canvas id="acc-pr" role="img" aria-label="${fmt.escape(prText)}"></canvas><p class="chart-summary">${fmt.escape(prText)}</p></figure>` : '') +
       (cal.length ? `<figure class="chart acc-chart"><figcaption>Calibration: is “90%” really 90%?</figcaption><canvas id="acc-cal" role="img" aria-label="${fmt.escape(calText)}"></canvas><p class="chart-summary">${fmt.escape(calText)}</p></figure>` : '') +
     '</div>' +
     (confHtml || byClass ? `<div class="acc-tables">${confHtml}${byClass}</div>` : '') +
-    ((inj.grid || []).length ? `<h3>Where we find planted sources</h3><p class="vet-muted">Recall in each box: faint (left) to bright (right), slow (top) to fast (bottom). Darker boxes = fewer found.</p><div class="heat-grid">${recallHeatmaps(inj.grid)}</div>` : '') +
-    `<h3>Model card</h3>${modelCard(model, modelRes.url)}`;
+    ((inj.grid || []).length ? `<h3>Where we find planted sources</h3><p class="acc-note">Each box is the share of planted sources we found. Left to right: fainter to brighter (S/N = signal strength; the detection cut is 6). Top to bottom: slower to faster movement. Darker boxes = fewer found.</p><div class="heat-grid">${recallHeatmaps(inj.grid)}</div>` : '') +
+    `<h3>ML model specification</h3>${modelCard(model, modelRes.url)}`;
 
   state.accCurves = { pr, cal };
   if (pr.length) drawPrCurve('acc-pr', pr);
@@ -6238,6 +6333,7 @@ function switchWorkbenchTab(name) {
 
 // ----------------------------------------------------- Detection Filter & Sort
 function detectionClassBucket(d, fieldName, origIdx) {
+  if (d.ml && d.ml.shown_as === 'low_confidence') return 'lowconf';      // filter mode only
   const cat = categoryOf(d) || '';
   if (cat === 'CANDIDATE' || cat === 'KNOWN_STATIC_CHANGED') return 'candidate';
   if (cat === 'KNOWN_MOVER' || cat === 'KNOWN_ASTEROID' || cat === 'POSSIBLE_UNKNOWN_ASTEROID') return 'mover';

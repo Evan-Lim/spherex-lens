@@ -82,22 +82,28 @@ python -m spherexlens.ml.train --labels ml/data/labels.parquet
   precision, recall or PR-AUC (or loses a metric).
 
 <!-- METRICS:START -->
-**Measured on all 18 DR1 fields** (2 exposures per epoch and band, 6 sigma,
-`eval/metrics.json`, model `rb-2026.11.13-1`):
+**Measured on all 18 DR1 fields** (website mode: multi-detector co-adds,
+all / blue / red stacks, 6 sigma, `eval/metrics.json`, model `rb-v19-2026.11.30`,
+30 Nov 2026):
 
 | What | Result |
 |---|---|
-| Planted objects found (strict: right place, right kind) | **69.3 %** overall: brightening **96.7 %**, fading **95.3 %**, movers **56.0 %** (12,240 injections) |
-| Fake CANDIDATEs per field (null test, after triage) | **1.66** overall; 0 in 6 star fields, 0.5 in Barnard's Star / RW Aurigae; highest in nebulae and galaxies (Crab 5.3, Whirlpool 2.1) and Sirius (3.7, too bright for Gaia) |
+| Planted objects found that SPHEREx can physically see | **90.9 %**; everything planted, including below the cut on purpose: 38.7 % (12,960 injections) |
+| Fake candidates per field (split-visit null test) | **1.50** shown as new CANDIDATE (12.2 incl. "steady star changed"); the v19 model agrees with **0.00** of them per field |
 | Before the v2 fixes | **0.2 %** of planted objects found |
-| ML real/bogus, 4 fields never seen in training | brightening precision **0.90** / recall **0.82**; fading **0.72** / **0.63** |
-| Known variables (VSX) re-found | 7 of 101: a lower bound, a catalogued variable need not have changed between the two epochs |
+| Known variables (VSX) re-found | 14 of 90 (15.6 %): a lower bound, a catalogued variable need not have changed between the two epochs |
 
-The ML's headline held-out score (precision 0.96, PR-AUC 0.99) is
-**inflated by movers**: planted movers are dipoles and null-test artefacts
-almost never are. Quote the per-kind numbers (`ml/MODEL_CARD.md`).
+**ML model v19** (`rb-v19-2026.11.30`), on 245 locked sky fields it never
+trained on (`ml/MODEL_CARD.md`):
 
-What changed between 0.2 % and 69 %: the significance map is scaled by a
+| What | v18 | v19 |
+|---|---|---|
+| Catalogued changes found | 73 % | **76 %** (84 % at v18's false-flag level) |
+| Steady stars wrongly flagged | 7.8 % | **1.7 %** |
+| Fake detections per field (split-visit null test) | 4.87 | **0.36** |
+| Precision / recall / PR-AUC | 0.30 / 0.72 / 0.55 | **0.71 / 0.81 / 0.85** |
+
+What changed since 0.2 %: the significance map is scaled by a
 robust spread so one bright star cannot shrink every other detection; a
 "mover" now needs two halves of similar strength within a physically possible
 distance (fading stars were being glued to unrelated blobs up to 75" away);
@@ -112,10 +118,16 @@ and very bright infrared stars get masks that grow with their brightness.
   (`ASTEROID_TIME_BOX_S`); the cloud refresh waits for every answer.
 * **Fading sources** (`monopole_negative`), real PSF, ZODI subtraction,
   per-exposure quality score, edge/spike masks, KD-tree de-duplication.
-* **ML** (`spherexlens/ml/`): 22 features, gradient-boosted real/bogus model
-  with calibrated probabilities and per-candidate reasons. It **ranks**
-  candidates and never changes the KNOWN/CANDIDATE verdict. Public votes feed
-  back as labels (`python -m spherexlens.ml.active retrain`).
+* **ML** (`spherexlens/ml/`): real/bogus model **v19** (`ml/MODEL_CARD.md`):
+  three tree experts + a judge on 72 inputs per detection, trained on 1,296
+  real SPHEREx fields run through the website's own path (all / blue / red
+  stacks, so `DETECTION_STACKS = "all,blue,red"`), labels checked with ATLAS
+  light curves, no simulated or planted data. Each detection gets a tier
+  (candidate >= 0.755, review >= 0.5) and its top reasons. It **ranks**
+  candidates and never changes the KNOWN/CANDIDATE verdict. v18 and v1 stay
+  selectable (`SPHEREX_ML_MODEL=v18` / `v1`). Training code lives outside this
+  repo (`spherex-ml/v19/train21`); public votes feed back as labels
+  (`python -m spherexlens.ml.active retrain`).
 * **Evidence score** (`spherexlens/triage/evidence.py`): ML + signal + motion
   agreement with NEOWISE/Gaia + asteroid check + NEOSSat, each part shown.
 * **Deep fields** (`spherexlens/deep/`): light curves at the ecliptic poles,
@@ -543,7 +555,7 @@ See [Deployment](#deployment) for the full matrix of hosts.
 ### Tests
 
 ```bash
-python -m pytest -q tests test_cloud_snapshots.py test_pipeline_coverage.py
+python -m pytest -q tests
 node --test tests/test_service_worker.mjs tests/test_catalog_helpers.mjs
 ```
 

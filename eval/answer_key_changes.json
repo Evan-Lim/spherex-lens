@@ -1,0 +1,2960 @@
+{
+ "generated_utc": "2026-11-25T15:59:16Z",
+ "source": "ATLAS forced photometry (fallingstar-data.com/forcedphot)",
+ "rule": "changed |dm|>=0.10 mag at >=3 sigma; steady |dm|<0.05; else unknown",
+ "stars": [
+  {
+   "field": "Andromeda_M31",
+   "name": "S And",
+   "ra": 10.679579734802246,
+   "dec": 41.26805877685547,
+   "mjd_a": 60869.84352128572,
+   "mjd_b": 61035.895077999994,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Betelgeuse",
+   "name": "alf Ori",
+   "ra": 88.79292297363281,
+   "dec": 7.407060146331787,
+   "mjd_a": 60939.392664833336,
+   "mjd_b": 61107.477556750004,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Crab_M1",
+   "name": "CM Tau",
+   "ra": 83.63313293457031,
+   "dec": 22.014469146728516,
+   "mjd_a": 60934.91189014287,
+   "mjd_b": 61106.716928,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "c": {
+     "dm": -0.014,
+     "sig": 0.034,
+     "nA": 9,
+     "nB": 8
+    },
+    "o": {
+     "dm": 0.029,
+     "sig": 0.043,
+     "nA": 12,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1319 Ori",
+   "ra": 83.7586669921875,
+   "dec": -5.443389892578125,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.007,
+     "sig": 0.008,
+     "nA": 31,
+     "nB": 25
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 223a",
+   "ra": 83.76020812988281,
+   "dec": -5.346250057220459,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.008,
+     "sig": 0.008,
+     "nA": 31,
+     "nB": 25
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1482 Ori",
+   "ra": 83.76679229736328,
+   "dec": -5.443640232086182,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.019,
+     "sig": 0.008,
+     "nA": 31,
+     "nB": 26
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1322 Ori",
+   "ra": 83.76746368408203,
+   "dec": -5.4410600662231445,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.003,
+     "sig": 0.008,
+     "nA": 31,
+     "nB": 26
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1274 Ori",
+   "ra": 83.76808166503906,
+   "dec": -5.387249946594238,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.006,
+     "sig": 0.028,
+     "nA": 31,
+     "nB": 26
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1483 Ori",
+   "ra": 83.76863098144531,
+   "dec": -5.4345598220825195,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.007,
+     "sig": 0.008,
+     "nA": 29,
+     "nB": 23
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2140 Ori",
+   "ra": 83.76875305175781,
+   "dec": -5.3990302085876465,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "changed",
+   "why": "|dm| up to 0.11 mag",
+   "bands": {
+    "o": {
+     "dm": -0.112,
+     "sig": 0.029,
+     "nA": 30,
+     "nB": 25
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2143 Ori",
+   "ra": 83.76979064941406,
+   "dec": -5.44389009475708,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.051,
+     "sig": 0.016,
+     "nA": 32,
+     "nB": 26
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2151 Ori",
+   "ra": 83.77253723144531,
+   "dec": -5.454750061035156,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.012,
+     "sig": 0.016,
+     "nA": 29,
+     "nB": 20
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "LL Ori",
+   "ra": 83.7734603881836,
+   "dec": -5.422110080718994,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.3)"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1324 Ori",
+   "ra": 83.77371215820312,
+   "dec": -5.418360233306885,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.056,
+     "sig": 0.074,
+     "nA": 29,
+     "nB": 23
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1484 Ori",
+   "ra": 83.77378845214844,
+   "dec": -5.440639972686768,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.007,
+     "sig": 0.009,
+     "nA": 32,
+     "nB": 22
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V0480 Ori",
+   "ra": 83.77388000488281,
+   "dec": -5.40516996383667,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "changed",
+   "why": "|dm| up to 0.15 mag",
+   "bands": {
+    "o": {
+     "dm": -0.148,
+     "sig": 0.047,
+     "nA": 32,
+     "nB": 24
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 276",
+   "ra": 83.77388000488281,
+   "dec": -5.39831018447876,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.004,
+     "sig": 0.016,
+     "nA": 32,
+     "nB": 25
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 281",
+   "ra": 83.77442169189453,
+   "dec": -5.450469970703125,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.009,
+     "sig": 0.006,
+     "nA": 32,
+     "nB": 24
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1326 Ori",
+   "ra": 83.79054260253906,
+   "dec": -5.390810012817383,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.031,
+     "sig": 0.187,
+     "nA": 34,
+     "nB": 26
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1487 Ori",
+   "ra": 83.7935791015625,
+   "dec": -5.379330158233643,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "LR Ori",
+   "ra": 83.79379272460938,
+   "dec": -5.438439846038818,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "LQ Ori",
+   "ra": 83.79474639892578,
+   "dec": -5.395780086517334,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.4)"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2207 Ori",
+   "ra": 83.79557800292969,
+   "dec": -5.41349983215332,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.001,
+     "sig": 0.215,
+     "nA": 35,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2213 Ori",
+   "ra": 83.79666900634766,
+   "dec": -5.377170085906982,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "LU Ori",
+   "ra": 83.79792022705078,
+   "dec": -5.434030055999756,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.011,
+     "sig": 2.37,
+     "nA": 34,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2221 Ori",
+   "ra": 83.79988098144531,
+   "dec": -5.342529773712158,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.166,
+     "sig": 0.125,
+     "nA": 35,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "LV Ori",
+   "ra": 83.80233001708984,
+   "dec": -5.395559787750244,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2228 Ori",
+   "ra": 83.80342102050781,
+   "dec": -5.345439910888672,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.283,
+     "sig": 39.462,
+     "nA": 30,
+     "nB": 25
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16430",
+   "ra": 83.80491638183594,
+   "dec": -5.372529983520508,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2235 Ori",
+   "ra": 83.80500030517578,
+   "dec": -5.4153900146484375,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1398 Ori",
+   "ra": 83.80583190917969,
+   "dec": -5.39447021484375,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1494 Ori",
+   "ra": 83.8065414428711,
+   "dec": -5.407110214233398,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1496 Ori",
+   "ra": 83.807373046875,
+   "dec": -5.368639945983887,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2254 Ori",
+   "ra": 83.80879211425781,
+   "dec": -5.372970104217529,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2257 Ori",
+   "ra": 83.80924987792969,
+   "dec": -5.334529876708984,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1328 Ori",
+   "ra": 83.80933380126953,
+   "dec": -5.406829833984375,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16441",
+   "ra": 83.80957794189453,
+   "dec": -5.368060111999512,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2266 Ori",
+   "ra": 83.8115005493164,
+   "dec": -5.341390132904053,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.283,
+     "sig": 9.473,
+     "nA": 20,
+     "nB": 17
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1330 Ori",
+   "ra": 83.81195831298828,
+   "dec": -5.377580165863037,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16445",
+   "ra": 83.81208038330078,
+   "dec": -5.36667013168335,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1278 Ori",
+   "ra": 83.8133316040039,
+   "dec": -5.3733601570129395,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1331 Ori",
+   "ra": 83.81375122070312,
+   "dec": -5.371059894561768,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16451",
+   "ra": 83.81404113769531,
+   "dec": -5.373690128326416,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1501 Ori",
+   "ra": 83.81462097167969,
+   "dec": -5.420609951019287,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V0348 Ori",
+   "ra": 83.81495666503906,
+   "dec": -5.382390022277832,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1332 Ori",
+   "ra": 83.81546020507812,
+   "dec": -5.361110210418701,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 2291",
+   "ra": 83.81571197509766,
+   "dec": -5.386109828948975,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1016 Ori",
+   "ra": 83.81591796875,
+   "dec": -5.387310028076172,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16455",
+   "ra": 83.81625366210938,
+   "dec": -5.384170055389404,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "AC Ori",
+   "ra": 83.81671142578125,
+   "dec": -5.398029804229736,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "BM Ori",
+   "ra": 83.81720733642578,
+   "dec": -5.385220050811768,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2285 Ori",
+   "ra": 83.81749725341797,
+   "dec": -5.415609836578369,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2289 Ori",
+   "ra": 83.81912994384766,
+   "dec": -5.421609878540039,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2290 Ori",
+   "ra": 83.81920623779297,
+   "dec": -5.326610088348389,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1279 Ori",
+   "ra": 83.81970977783203,
+   "dec": -5.401189804077148,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2292 Ori",
+   "ra": 83.81970977783203,
+   "dec": -5.338890075683594,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1333 Ori",
+   "ra": 83.82070922851562,
+   "dec": -5.375860214233398,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "MR Ori",
+   "ra": 83.82074737548828,
+   "dec": -5.36260986328125,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "AE Ori",
+   "ra": 83.82154083251953,
+   "dec": -5.358860015869141,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2302 Ori",
+   "ra": 83.82179260253906,
+   "dec": -5.341030120849609,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "AD Ori",
+   "ra": 83.82212829589844,
+   "dec": -5.376609802246094,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1510 Ori",
+   "ra": 83.82295989990234,
+   "dec": -5.38247013092041,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "MT Ori",
+   "ra": 83.82479095458984,
+   "dec": -5.379310131072998,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "AF Ori",
+   "ra": 83.8277816772461,
+   "dec": -5.387209892272949,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "MV Ori",
+   "ra": 83.82778930664062,
+   "dec": -5.3426899909973145,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.6)"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2336 Ori",
+   "ra": 83.82791900634766,
+   "dec": -5.382440090179443,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 603",
+   "ra": 83.82858276367188,
+   "dec": -5.3614702224731445,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2343 Ori",
+   "ra": 83.8290023803711,
+   "dec": -5.352169990539551,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.141,
+     "sig": 18.041,
+     "nA": 21,
+     "nB": 21
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1337 Ori",
+   "ra": 83.82920837402344,
+   "dec": -5.397140026092529,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 613",
+   "ra": 83.83045959472656,
+   "dec": -5.335529804229736,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.005,
+     "sig": 0.015,
+     "nA": 37,
+     "nB": 27
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2356 Ori",
+   "ra": 83.83191680908203,
+   "dec": -5.407390117645264,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1516 Ori",
+   "ra": 83.83332824707031,
+   "dec": -5.427110195159912,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1517 Ori",
+   "ra": 83.83370971679688,
+   "dec": -5.359389781951904,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.487,
+     "sig": 2.051,
+     "nA": 20,
+     "nB": 18
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1338 Ori",
+   "ra": 83.8340835571289,
+   "dec": -5.44419002532959,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.023,
+     "sig": 0.379,
+     "nA": 37,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "TU Ori",
+   "ra": 83.8342514038086,
+   "dec": -5.3491902351379395,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 645",
+   "ra": 83.83499908447266,
+   "dec": -5.370500087738037,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1520 Ori",
+   "ra": 83.83503723144531,
+   "dec": -5.3916401863098145,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16501",
+   "ra": 83.83587646484375,
+   "dec": -5.4128899574279785,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16503",
+   "ra": 83.83657836914062,
+   "dec": -5.365330219268799,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2373 Ori",
+   "ra": 83.8375015258789,
+   "dec": -5.345310211181641,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.003,
+     "sig": 2.69,
+     "nA": 36,
+     "nB": 26
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1399 Ori",
+   "ra": 83.83753967285156,
+   "dec": -5.396940231323242,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V0377 Ori",
+   "ra": 83.8385009765625,
+   "dec": -5.415939807891846,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1523 Ori",
+   "ra": 83.83875274658203,
+   "dec": -5.445390224456787,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.028,
+     "sig": 0.165,
+     "nA": 35,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2376 Ori",
+   "ra": 83.83979034423828,
+   "dec": -5.3515801429748535,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.054,
+     "sig": 0.159,
+     "nA": 31,
+     "nB": 23
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V0495 Ori",
+   "ra": 83.84028625488281,
+   "dec": -5.424059867858887,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2380 Ori",
+   "ra": 83.84028625488281,
+   "dec": -5.363080024719238,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.058,
+     "sig": 0.403,
+     "nA": 15,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 5179",
+   "ra": 83.84195709228516,
+   "dec": -5.409110069274902,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 709",
+   "ra": 83.84246063232422,
+   "dec": -5.443749904632568,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.087,
+     "sig": 0.56,
+     "nA": 34,
+     "nB": 24
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V0562 Ori",
+   "ra": 83.84246063232422,
+   "dec": -5.406919956207275,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1231 Ori",
+   "ra": 83.8430404663086,
+   "dec": -5.403940200805664,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 713",
+   "ra": 83.84329223632812,
+   "dec": -5.419310092926025,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1527 Ori",
+   "ra": 83.84375,
+   "dec": -5.3955302238464355,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 741",
+   "ra": 83.84857940673828,
+   "dec": -5.415939807891846,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2415 Ori",
+   "ra": 83.85008239746094,
+   "dec": -5.387189865112305,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -2.558,
+     "sig": 90.75,
+     "nA": 29,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2421 Ori",
+   "ra": 83.85108184814453,
+   "dec": -5.421860218048096,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.182,
+     "sig": 9.948,
+     "nA": 17,
+     "nB": 21
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2423 Ori",
+   "ra": 83.85179138183594,
+   "dec": -5.411059856414795,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1400 Ori",
+   "ra": 83.85292053222656,
+   "dec": -5.4099202156066895,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 2325",
+   "ra": 83.85417175292969,
+   "dec": -5.396329879760742,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "NSV 16534",
+   "ra": 83.85442352294922,
+   "dec": -5.398250102996826,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 766a",
+   "ra": 83.85446166992188,
+   "dec": -5.382999897003174,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.037,
+     "sig": 3.711,
+     "nA": 26,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1285 Ori",
+   "ra": 83.85836791992188,
+   "dec": -5.429969787597656,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -2.572,
+     "sig": 21.637,
+     "nA": 12,
+     "nB": 18
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "AK Ori",
+   "ra": 83.85978698730469,
+   "dec": -5.427830219268799,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.6)"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2448 Ori",
+   "ra": 83.86003875732422,
+   "dec": -5.383969783782959,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1286 Ori",
+   "ra": 83.86432647705078,
+   "dec": -5.4411702156066895,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.039,
+     "sig": 1.512,
+     "nA": 37,
+     "nB": 27
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2471 Ori",
+   "ra": 83.8672103881836,
+   "dec": -5.385109901428223,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.009,
+     "sig": 0.013,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1288 Ori",
+   "ra": 83.86824798583984,
+   "dec": -5.417610168457031,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.007,
+     "sig": 0.012,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 838",
+   "ra": 83.87220764160156,
+   "dec": -5.429530143737793,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.014,
+     "sig": 0.018,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1290 Ori",
+   "ra": 83.87303924560547,
+   "dec": -5.415830135345459,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.0,
+     "sig": 0.01,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V2484 Ori",
+   "ra": 83.87438201904297,
+   "dec": -5.398749828338623,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.025,
+     "sig": 0.014,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1554 Ori",
+   "ra": 83.87596130371094,
+   "dec": -5.431059837341309,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.008,
+     "sig": 0.007,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1348 Ori",
+   "ra": 83.87679290771484,
+   "dec": -5.427390098571777,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.004,
+     "sig": 0.015,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "[H97b] 852",
+   "ra": 83.87696075439453,
+   "dec": -5.406390190124512,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.015,
+     "sig": 0.018,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1293 Ori",
+   "ra": 83.87779235839844,
+   "dec": -5.454669952392578,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.006,
+     "sig": 0.011,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Orion_M42",
+   "name": "V1565 Ori",
+   "ra": 83.88529205322266,
+   "dec": -5.436279773712158,
+   "mjd_a": 60930.105118,
+   "mjd_b": 61109.746310375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.012,
+     "sig": 0.009,
+     "nA": 38,
+     "nB": 28
+    }
+   }
+  },
+  {
+   "field": "Pleiades_M45",
+   "name": "EPIC 211071185",
+   "ra": 56.72676086425781,
+   "dec": 24.111860275268555,
+   "mjd_a": 60910.459474,
+   "mjd_b": 61084.252989428576,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.005,
+     "sig": 0.025,
+     "nA": 14,
+     "nB": 4
+    }
+   }
+  },
+  {
+   "field": "Pleiades_M45",
+   "name": "HAT 260-0009130",
+   "ra": 56.73667907714844,
+   "dec": 24.1495304107666,
+   "mjd_a": 60910.459474,
+   "mjd_b": 61084.252989428576,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.004,
+     "sig": 0.175,
+     "nA": 14,
+     "nB": 4
+    }
+   }
+  },
+  {
+   "field": "Pleiades_M45",
+   "name": "EPIC 211069813",
+   "ra": 56.74557876586914,
+   "dec": 24.08922004699707,
+   "mjd_a": 60910.459474,
+   "mjd_b": 61084.252989428576,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.161,
+     "sig": 0.544,
+     "nA": 14,
+     "nB": 4
+    }
+   }
+  },
+  {
+   "field": "Pleiades_M45",
+   "name": "NSV 1296",
+   "ra": 56.810630798339844,
+   "dec": 24.118030548095703,
+   "mjd_a": 60910.459474,
+   "mjd_b": 61084.252989428576,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.405,
+     "sig": 0.273,
+     "nA": 14,
+     "nB": 4
+    }
+   }
+  },
+  {
+   "field": "Proxima_Cen",
+   "name": "ASASSN-V J142926.15-624115.7",
+   "ra": 217.3590850830078,
+   "dec": -62.68764877319336,
+   "mjd_a": 60890.413536,
+   "mjd_b": 61089.48778688888,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.0)"
+    }
+   }
+  },
+  {
+   "field": "Quasar_3C273",
+   "name": "3C 273",
+   "ra": 187.27792358398438,
+   "dec": 2.0523900985717773,
+   "mjd_a": 60823.132498625,
+   "mjd_b": 61038.039067375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.041,
+     "sig": 0.04,
+     "nA": 20,
+     "nB": 16
+    }
+   }
+  },
+  {
+   "field": "RW_Aurigae",
+   "name": "RW Aur",
+   "ra": 76.95654296875,
+   "dec": 30.401439666748047,
+   "mjd_a": 60929.446184777786,
+   "mjd_b": 61101.409645571424,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.7)"
+    }
+   }
+  },
+  {
+   "field": "R_Draconis",
+   "name": "R Dra",
+   "ra": 248.16761779785156,
+   "dec": 66.75496673583984,
+   "mjd_a": 60846.920975571426,
+   "mjd_b": 61166.456122,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {}
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4843 Sgr",
+   "ra": 266.34417724609375,
+   "dec": -29.057249069213867,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.6)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4845 Sgr",
+   "ra": 266.344970703125,
+   "dec": -28.992389678955078,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4846 Sgr",
+   "ra": 266.34521484375,
+   "dec": -29.061689376831055,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.6)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4847 Sgr",
+   "ra": 266.3461608886719,
+   "dec": -28.94342041015625,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4855 Sgr",
+   "ra": 266.3594665527344,
+   "dec": -29.000640869140625,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.006,
+     "sig": 0.198,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4859 Sgr",
+   "ra": 266.3631286621094,
+   "dec": -28.988420486450195,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4861 Sgr",
+   "ra": 266.36474609375,
+   "dec": -28.993940353393555,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4862 Sgr",
+   "ra": 266.3652648925781,
+   "dec": -28.981470108032227,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.5)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4863 Sgr",
+   "ra": 266.365966796875,
+   "dec": -29.04286003112793,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.9)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4864 Sgr",
+   "ra": 266.365966796875,
+   "dec": -28.97007942199707,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 7.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4866 Sgr",
+   "ra": 266.36676025390625,
+   "dec": -29.004440307617188,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.3)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4870 Sgr",
+   "ra": 266.3684997558594,
+   "dec": -29.06661033630371,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.6)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4871 Sgr",
+   "ra": 266.3690490722656,
+   "dec": -28.99980926513672,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.1)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4872 Sgr",
+   "ra": 266.36944580078125,
+   "dec": -29.029420852661133,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 7.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4874 Sgr",
+   "ra": 266.3708801269531,
+   "dec": -29.070310592651367,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.3)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4878 Sgr",
+   "ra": 266.3765869140625,
+   "dec": -29.003860473632812,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.5)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4879 Sgr",
+   "ra": 266.3766174316406,
+   "dec": -28.96385955810547,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 7.8)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4880 Sgr",
+   "ra": 266.3772888183594,
+   "dec": -28.994220733642578,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4881 Sgr",
+   "ra": 266.37786865234375,
+   "dec": -28.946809768676758,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.8)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4882 Sgr",
+   "ra": 266.3779296875,
+   "dec": -28.966890335083008,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.4)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4883 Sgr",
+   "ra": 266.3785400390625,
+   "dec": -29.02791976928711,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.5)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4885 Sgr",
+   "ra": 266.3795471191406,
+   "dec": -29.008359909057617,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.018,
+     "sig": 0.063,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "[MFK2012] 19",
+   "ra": 266.38116455078125,
+   "dec": -28.998079299926758,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 1.003,
+     "sig": 0.391,
+     "nA": 13,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4887 Sgr",
+   "ra": 266.3830871582031,
+   "dec": -28.96316909790039,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.4)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4888 Sgr",
+   "ra": 266.38397216796875,
+   "dec": -29.035829544067383,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.5)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4890 Sgr",
+   "ra": 266.3843688964844,
+   "dec": -29.03483009338379,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4891 Sgr",
+   "ra": 266.38531494140625,
+   "dec": -29.033170700073242,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4893 Sgr",
+   "ra": 266.3876647949219,
+   "dec": -29.019359588623047,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.4)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4895 Sgr",
+   "ra": 266.3880310058594,
+   "dec": -28.989389419555664,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.049,
+     "sig": 0.024,
+     "nA": 15,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4504 Sgr",
+   "ra": 266.3884582519531,
+   "dec": -29.058109283447266,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.8)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4505 Sgr",
+   "ra": 266.38946533203125,
+   "dec": -29.03788948059082,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 6.3)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4898 Sgr",
+   "ra": 266.3905029296875,
+   "dec": -28.986610412597656,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4899 Sgr",
+   "ra": 266.3909912109375,
+   "dec": -29.043109893798828,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.4)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4900 Sgr",
+   "ra": 266.392578125,
+   "dec": -29.002670288085938,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4901 Sgr",
+   "ra": 266.3931579589844,
+   "dec": -29.03561019897461,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4904 Sgr",
+   "ra": 266.39483642578125,
+   "dec": -29.031780242919922,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4906 Sgr",
+   "ra": 266.3984680175781,
+   "dec": -29.05694007873535,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4907 Sgr",
+   "ra": 266.3990478515625,
+   "dec": -28.961139678955078,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.009,
+     "sig": 0.01,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4910 Sgr",
+   "ra": 266.405029296875,
+   "dec": -29.012670516967773,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.9)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4508 Sgr",
+   "ra": 266.407958984375,
+   "dec": -28.99066925048828,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.0,
+     "sig": 0.0,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4911 Sgr",
+   "ra": 266.4084167480469,
+   "dec": -29.017330169677734,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4913 Sgr",
+   "ra": 266.409423828125,
+   "dec": -28.95050048828125,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.4)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4509 Sgr",
+   "ra": 266.4096374511719,
+   "dec": -29.042640686035156,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.0,
+     "sig": 0.0,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4510 Sgr",
+   "ra": 266.4102478027344,
+   "dec": -29.034420013427734,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 7.8)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4918 Sgr",
+   "ra": 266.41162109375,
+   "dec": -28.94342041015625,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "GCIRS34W",
+   "ra": 266.41552734375,
+   "dec": -29.007360458374023,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4511 Sgr",
+   "ra": 266.4178161621094,
+   "dec": -29.00452995300293,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4920 Sgr",
+   "ra": 266.4185485839844,
+   "dec": -29.009580612182617,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.3)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4513 Sgr",
+   "ra": 266.4190368652344,
+   "dec": -29.015499114990234,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.0,
+     "sig": 0.0,
+     "nA": 15,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4512 Sgr",
+   "ra": 266.4195861816406,
+   "dec": -29.0067195892334,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.6)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4923 Sgr",
+   "ra": 266.4200744628906,
+   "dec": -29.00942039489746,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4514 Sgr",
+   "ra": 266.4224548339844,
+   "dec": -29.024110794067383,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4926 Sgr",
+   "ra": 266.4255676269531,
+   "dec": -28.9436092376709,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4515 Sgr",
+   "ra": 266.42645263671875,
+   "dec": -28.988279342651367,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4928 Sgr",
+   "ra": 266.42791748046875,
+   "dec": -28.999359130859375,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": 0.032,
+     "sig": 0.294,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4516 Sgr",
+   "ra": 266.4286804199219,
+   "dec": -28.983970642089844,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4930 Sgr",
+   "ra": 266.42926025390625,
+   "dec": -29.00330924987793,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.2)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4934 Sgr",
+   "ra": 266.4363708496094,
+   "dec": -28.970720291137695,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 7.8)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4936 Sgr",
+   "ra": 266.43798828125,
+   "dec": -28.961280822753906,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.1)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4938 Sgr",
+   "ra": 266.4455871582031,
+   "dec": -28.95005989074707,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.5)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4945 Sgr",
+   "ra": 266.45013427734375,
+   "dec": -29.050559997558594,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.6)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4947 Sgr",
+   "ra": 266.4524230957031,
+   "dec": -29.06583023071289,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.1)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4520 Sgr",
+   "ra": 266.45587158203125,
+   "dec": -28.980390548706055,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.9)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4948 Sgr",
+   "ra": 266.45758056640625,
+   "dec": -28.947559356689453,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 7.6)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4954 Sgr",
+   "ra": 266.4623718261719,
+   "dec": -29.030109405517578,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "reference flux inconsistent"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4521 Sgr",
+   "ra": 266.463623046875,
+   "dec": -28.968719482421875,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 10.3)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4955 Sgr",
+   "ra": 266.46405029296875,
+   "dec": -28.96742057800293,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "small or noisy change",
+   "bands": {
+    "o": {
+     "dm": -0.658,
+     "sig": 2.852,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4957 Sgr",
+   "ra": 266.46826171875,
+   "dec": -29.033889770507812,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.5)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4526 Sgr",
+   "ra": 266.47216796875,
+   "dec": -29.00942039489746,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.0,
+     "sig": 0.0,
+     "nA": 16,
+     "nB": 6
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4527 Sgr",
+   "ra": 266.4725341796875,
+   "dec": -28.970359802246094,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.7)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4960 Sgr",
+   "ra": 266.4740295410156,
+   "dec": -28.943029403686523,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.1)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4528 Sgr",
+   "ra": 266.4777526855469,
+   "dec": -28.99818992614746,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 8.8)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4964 Sgr",
+   "ra": 266.4820861816406,
+   "dec": -29.0244197845459,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.0)"
+    }
+   }
+  },
+  {
+   "field": "SgrA_star",
+   "name": "V4965 Sgr",
+   "ra": 266.482666015625,
+   "dec": -29.053499221801758,
+   "mjd_a": 60911.99652671429,
+   "mjd_b": 61121.893271375,
+   "label": "unknown",
+   "why": "no usable band near both visits",
+   "bands": {
+    "o": {
+     "note": "saturated in ATLAS (m 9.0)"
+    }
+   }
+  },
+  {
+   "field": "Whirlpool_M51",
+   "name": "SN 1994I",
+   "ra": 202.47503662109375,
+   "dec": 47.192138671875,
+   "mjd_a": 60809.19997183333,
+   "mjd_b": 61021.52628622222,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": -0.018,
+     "sig": 0.016,
+     "nA": 20,
+     "nB": 15
+    }
+   }
+  },
+  {
+   "field": "Whirlpool_M51",
+   "name": "SN 2011dh",
+   "ra": 202.5211639404297,
+   "dec": 47.16978073120117,
+   "mjd_a": 60809.19997183333,
+   "mjd_b": 61021.52628622222,
+   "label": "steady",
+   "why": "all bands |dm| < 0.05",
+   "bands": {
+    "o": {
+     "dm": 0.001,
+     "sig": 0.001,
+     "nA": 20,
+     "nB": 17
+    }
+   }
+  }
+ ]
+}

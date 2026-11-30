@@ -1,5 +1,6 @@
 """
-spherexlens.ml.v18 -- serving for the v18 real/bogus model (the default since Nov 2026).
+spherexlens.ml.v18 -- serving for the v18 real/bogus model (default 25-30 Nov 2026; v19 replaced it and
+reuses this module's predict / explain / tier, see v19.py).
 
 v18 comes from a data-centric study (see the SPHEREx-Lens ML report, v1-v18): the model recipe is the
 same family as the retired v16 (three tree "experts" plus a small "judge" averaged over 5 seeds), but it was
@@ -99,12 +100,15 @@ def predict(bundle, F):
     return p, Xj
 
 
-def tier(p):
+def tier(p, tiers=None):
+    """candidate / review / low.  ``tiers`` = a bundle's own {"candidate", "review"} cuts (v19), else config's."""
     if not np.isfinite(p):
         return None
-    if p >= config.ML_V18_CANDIDATE:
+    cand = float((tiers or {}).get("candidate", config.ML_V18_CANDIDATE))
+    rev = float((tiers or {}).get("review", config.ML_V18_REVIEW))
+    if p >= cand:
         return "candidate"
-    return "review" if p >= config.ML_V18_REVIEW else "low"
+    return "review" if p >= rev else "low"
 
 
 def explain(bundle, xj, p, n=3):

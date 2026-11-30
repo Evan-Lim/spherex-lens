@@ -135,7 +135,7 @@ def dipole_max_sep_px(dt_years, pix_scale_arcsec):
 
 def find_detections(S, pix_scale_arcsec, dt_years, sigma_thresh=5.0,
                     min_sep_px=0.5, max_sep_px=None, report_fading=True,
-                    max_amplitude_ratio=None):
+                    max_amplitude_ratio=None, partner_sigma=None):
     """
     Detect significant peaks and troughs in the ZOGY significance map.
 
@@ -150,6 +150,13 @@ def find_detections(S, pix_scale_arcsec, dt_years, sigma_thresh=5.0,
     trough without a peak is a ``monopole_negative`` (got fainter,
     ``sign: -1``, ``snr`` = |trough|).
 
+    partner_sigma (default config.DIPOLE_PARTNER_SIGMA, None = sigma_thresh =
+    off): a lobe above sigma_thresh may pair with an opposite lobe down to
+    partner_sigma (still within max_amplitude_ratio).  Without it, a mover
+    whose fainter lobe misses the cut is reported as a plain brightening or
+    fading (audit P9).  Such dipoles carry ``weak_lobe`` ("minus"/"plus"); when
+    the weak lobe is the positive one, ``snr`` is the strong (negative) lobe.
+
     max_sep_px None -> dipole_max_sep_px(dt_years) (physical motion limit);
     max_amplitude_ratio None -> config.DIPOLE_MAX_AMPLITUDE_RATIO.
     """
@@ -158,8 +165,11 @@ def find_detections(S, pix_scale_arcsec, dt_years, sigma_thresh=5.0,
         max_sep_px = dipole_max_sep_px(dt_years, pix_scale_arcsec)
     if max_amplitude_ratio is None:
         max_amplitude_ratio = float(getattr(config, "DIPOLE_MAX_AMPLITUDE_RATIO", 1e9))
-    peaks = (S == maximum_filter(S, size=5)) & (S > sigma_thresh)
-    troughs = (S == minimum_filter(S, size=5)) & (S < -sigma_thresh)
+    if partner_sigma is None:
+        partner_sigma = getattr(config, "DIPOLE_PARTNER_SIGMA", None)
+    partner = sigma_thresh if partner_sigma is None else min(float(partner_sigma), sigma_thresh)
+    peaks = (S == maximum_filter(S, size=5)) & (S > partner)
+    troughs = (S == minimum_filter(S, size=5)) & (S < -partner)
 
     py, px = np.where(peaks)
     pv = S[py, px]
@@ -167,12 +177,30 @@ def find_detections(S, pix_scale_arcsec, dt_years, sigma_thresh=5.0,
     py, px, pv = py[order], px[order], pv[order]
     ty, tx = np.where(troughs)
     tv = S[ty, tx]
+    strong_p, strong_t = pv > sigma_thresh, -tv > sigma_thresh
 
     detections = []
     used = np.zeros(len(ty), dtype=bool)
+    used_p = np.zeros(len(py), dtype=bool)
     tree = cKDTree(np.column_stack([tx, ty]).astype(float)) if len(ty) else None
 
+    def dipole(i, j, d, weak=None):
+        mu = pix_scale_arcsec * d / dt_years
+        flux_consistency = abs(pv[i] + tv[j]) / (pv[i] - tv[j] + 1e-9)
+        det = {"kind": "dipole",
+               "pos_plus": (int(py[i]), int(px[i])),
+               "pos_minus": (int(ty[j]), int(tx[j])),
+               "snr": float(pv[i] if weak != "plus" else -tv[j]),
+               "proper_motion_arcsec_yr": float(mu),
+               "flux_consistency": float(flux_consistency)}
+        if weak:
+            det["weak_lobe"] = weak
+        return det
+
     for i in range(len(py)):
+        if not strong_p[i]:
+            continue                                # weak peaks only serve as partners
+        used_p[i] = True
         best_j = None
         best_d = None
         if tree is not None:
@@ -190,16 +218,7 @@ def find_detections(S, pix_scale_arcsec, dt_years, sigma_thresh=5.0,
 
         if best_j is not None:
             used[best_j] = True
-            mu = pix_scale_arcsec * best_d / dt_years
-            flux_consistency = abs(pv[i] + tv[best_j]) / (pv[i] - tv[best_j] + 1e-9)
-            detections.append({
-                "kind": "dipole",
-                "pos_plus": (int(py[i]), int(px[i])),
-                "pos_minus": (int(ty[best_j]), int(tx[best_j])),
-                "snr": float(pv[i]),
-                "proper_motion_arcsec_yr": float(mu),
-                "flux_consistency": float(flux_consistency),
-            })
+            detections.append(dipole(i, best_j, best_d, None if strong_t[best_j] else "minus"))
         else:
             detections.append({
                 "kind": "monopole",
@@ -208,8 +227,34 @@ def find_detections(S, pix_scale_arcsec, dt_years, sigma_thresh=5.0,
                 "sign": +1,
             })
 
+    # strong troughs left over may pair with a weak peak (a mover that faded below
+    # the cut at its new position); only when partner_sigma is below the cut
+    weak_peaks = np.flatnonzero(~strong_p)
+    if len(weak_peaks):
+        ptree = cKDTree(np.column_stack([px[weak_peaks], py[weak_peaks]]).astype(float))
+        for j in np.argsort(tv, kind="stable"):     # strongest troughs first
+            if used[j] or not strong_t[j]:
+                continue
+            best_i = None
+            best_d = None
+            for k in sorted(ptree.query_ball_point([float(tx[j]), float(ty[j])], r=max_sep_px)):
+                i = weak_peaks[k]
+                if used_p[i]:
+                    continue
+                d = np.hypot(px[i] - tx[j], py[i] - ty[j])
+                hi, lo = max(pv[i], -tv[j]), min(pv[i], -tv[j])
+                if hi > max_amplitude_ratio * lo:
+                    continue
+                if min_sep_px < d < max_sep_px and (best_d is None or d < best_d):
+                    best_d = d
+                    best_i = i
+            if best_i is not None:
+                used[j] = True
+                used_p[best_i] = True
+                detections.append(dipole(best_i, j, best_d, "plus"))
+
     if report_fading:
-        for j in np.flatnonzero(~used):
+        for j in np.flatnonzero(~used & strong_t):
             detections.append({
                 "kind": "monopole_negative",
                 "pos": (int(ty[j]), int(tx[j])),

@@ -15,6 +15,28 @@ git diff main..exec-plan-v1 -- <path>                 # everything that changed 
 
 ---
 
+## ML model v19 (30 November 2026)
+
+The website's real/bogus model is now `rb-v19-2026.11.30` (`ml/MODEL_CARD.md`,
+report `docs/ml-report-v19.html`).
+
+| What | Where |
+|---|---|
+| Model + card, named by `LATEST.json` | `ml/models/real_bogus-rb-v19-2026.11.30.joblib` / `.json` |
+| Serving: 61 v18 + 11 v19 + 6 red/blue stack inputs, bundle tiers | `spherexlens/ml/v19.py`, `v19feat.py`, `serve.py` (`agree_cut`, `_load_v19`), `v18.tier(p, tiers)` |
+| Red/blue stacks searched by default (v19 needs them) | `config.DETECTION_STACKS = "all,blue,red"`, `spherexlens/stacks.py` |
+| Model choice: `latest` (v19) / `v19` / `v18` / `v1` | `config.ML_MODEL`, `config.ML_V19_FILE` |
+| Tests: exact parity with training, tiers, model page | `tests/test_ml_v19.py`, `tests/test_stacks.py`, `tests/test_ml_v18.py` |
+| Site text "model v19", offline cache `spx-shell-v22` | `site/`, `static/` (`app.js`, `index.html`, `sw.js`) |
+
+On 245 locked fields never used for training: catalogued changes found 76 %
+(v18 73 %), steady stars flagged 1.7 % (v18 7.8 %), fake detections per field
+0.36 (v18 4.87), precision / recall / PR-AUC 0.71 / 0.81 / 0.85
+(v18 0.30 / 0.72 / 0.55). Training data and code: `spherex-ml/v19/train21`
+(1,296 SPHEREx fields, real data only, ATLAS-checked labels).
+
+---
+
 ## Headline results
 
 Measured on all 18 SPHEREx DR1 fields (`eval/metrics.json`):

@@ -56,3 +56,11 @@ cloud/terraform/*.plan
 *.tfplan
 # local agent scratch worktrees
 .claude/worktrees/
+
+# ATLAS light curves cached by scripts/answer_key_changes.py (the labels in eval/answer_key_changes.json are committed)
+eval/atlas_lc/
+# extra evaluation fields (fast-moving stars) downloaded by scripts/ingest_eval_movers.py
+data_cache_eval/
+
+# design tool cache (impeccable skill)
+.impeccable/

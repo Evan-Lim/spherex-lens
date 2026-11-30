@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPHEREx-Lens ML v19</title>
+<style>
+:root{--bg:#fbfbf9;--fg:#1d1f21;--muted:#5d6166;--line:#dcdcd6;--good:#1f7a3a;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#e8e8e4;--muted:#a3a7ad;--line:#33363b;--good:#6fcf8a;--card:#1c1f23}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#e8e8e4;--muted:#a3a7ad;--line:#33363b;--good:#6fcf8a;--card:#1c1f23}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:0 16px}
+main{max-width:980px;margin:0 auto;padding:32px 0 64px}
+h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.2rem;margin:36px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+p.sub{color:var(--muted);margin:0 0 20px}
+.summary{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:6px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.best{color:var(--good);font-weight:600}
+code{font-size:.88em}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>SPHEREx-Lens ML model v19</h1>
+<p class="sub"><code>rb-v19-2026.11.30</code> · 30 Nov 2026 · real data only · tested once on 245 locked sky fields</p>
+
+<div class="summary">
+v19 replaces v18 as the website's real/bogus model. On 245 sky fields that neither model was trained or tuned on, it
+finds more of the real brightness changes of catalogued stars, flags about 4–5× fewer steady stars and gives about
+13× fewer fake detections per field, and it keeps working on observations taken after its training data.
+</div>
+
+<h2>v19 against v18 on the same locked fields</h2>
+<div class="wrap"><table>
+<tr><th>Measure</th><th>v18</th><th>v19</th></tr>
+<tr><td>Catalogued changes found (stars)</td><td class="n">116/160 (73%)</td><td class="n best">122/160 (76%)</td></tr>
+<tr><td>Same, with both at v18's number of false flags</td><td class="n">116/160 (73%)</td><td class="n best">135/160 (84%)</td></tr>
+<tr><td>Steady stars wrongly flagged</td><td class="n">404/5149 (7.8%)</td><td class="n best">86/5149 (1.7%)</td></tr>
+<tr><td>Fake detections per field (split-visit null test)</td><td class="n">4.87</td><td class="n best">0.36</td></tr>
+<tr><td>Precision / recall / PR-AUC (7,875 rows)</td><td class="n">0.30 / 0.72 / 0.55</td><td class="n best">0.71 / 0.81 / 0.85</td></tr>
+<tr><td>AUC</td><td class="n">0.863</td><td class="n best">0.910</td></tr>
+<tr><td>Later observations, trained on earlier ones only</td><td class="n">467/635</td><td class="n best">543/635 (0.9 points below training on all times)</td></tr>
+<tr><td>Changes in globular-cluster fields</td><td class="n">17/22</td><td class="n">17/22</td></tr>
+<tr><td>Changes on normal (unsaturated) stars</td><td class="n">18/35</td><td class="n">17/35</td></tr>
+</table></div>
+<p>v19 95% intervals (bootstrap over fields): precision 0.64–0.77, recall 0.74–0.87, PR-AUC 0.79–0.90. On real stars
+the top score band (0.9–1.0) is 88% real. ATLAS's "confirmed" rule is wrong on 0.9% of 300 steady check stars.</p>
+
+<h2>How v19 was built</h2>
+<ul>
+<li><b>10× more sky:</b> 1,296 SPHEREx DR1 + QR3 fields (long-period variables, RR Lyrae, eclipsing binaries, Cepheids,
+young stars, globular clusters, blazars, random sky) plus 42 earlier patches, each run through the website's own path
+with the all / blue / red stacks.</li>
+<li><b>Real data only:</b> no planted changes and no simulations. False alarms come from split-visit null tests on real images.</li>
+<li><b>Independent label check:</b> ATLAS forced photometry for every changed star; 112 changed and 9 steady labels it
+contradicts were dropped. The "confirmed" rule was set on 300 steady check stars only.</li>
+<li><b>Shortcut removed:</b> real changes are mostly bright saturated stars, so steady stars are re-weighted and
+"bright saturated star" alone no longer means "changed"; sky position, crowding and star colour are not inputs.</li>
+<li><b>Catalogue guard:</b> fields whose catalogues came back incomplete (internet or archive outages) are re-fetched
+instead of labelled.</li>
+<li><b>Locked test:</b> 20% of every kind of field chosen before any training; the cut (0.755) chosen on training data only.</li>
+<li><b>Exact serving:</b> the website reproduces the training scores to 0.0 difference (83,919 test rows and the full scoring path).</li>
+</ul>
+
+<h2>Using it on the website</h2>
+<ul>
+<li>Default model (<code>ml/models/LATEST.json</code>); <code>SPHEREX_ML_MODEL=v18</code> or <code>v1</code> still select the older ones.</li>
+<li>Needs <code>DETECTION_STACKS = "all,blue,red"</code> (now the default).</li>
+<li>Tiers: candidate ≥ 0.755, review 0.5–0.755 (vote queue), low below. The score ranks; it never changes the
+KNOWN/CANDIDATE verdict.</li>
+</ul>
+
+<h2>Future work (v20)</h2>
+<ul>
+<li>Find ≥ 90% of catalogued changes at the strict setting (v19: 76%).</li>
+<li>More subtle changes: normal stars ≥ 60% (v19: 49%), medium-strength ones ≥ 50% (v19: 2 of 12), RR Lyrae ≥ 75% (v19: 50%), young stars ≥ 60% (v19: 50%).</li>
+<li>Uncatalogued changes ≥ 35% (v19: 16%), with at least 50 ATLAS-confirmed ones on the test.</li>
+<li>Enough test stars in every group (≥ 30), including globular-cluster and blazar changes.</li>
+<li>Calibrated scores (each band within ±10%) and ≤ 0.3 fake detections per field on the test (v19: 0.36).</li>
+<li>Realistic planted changes that a model cannot tell from real ones (two attempts in this round were not close enough to use).</li>
+</ul>
+
+<h2>Where things are</h2>
+<ul>
+<li>Model and card: <code>ml/models/real_bogus-rb-v19-2026.11.30.joblib</code>, <code>.json</code>, <code>ml/MODEL_CARD.md</code>.</li>
+<li>Serving: <code>spherexlens/ml/v19.py</code>, <code>v19feat.py</code>, <code>v18.py</code>, <code>serve.py</code>, <code>spherexlens/stacks.py</code>; tests <code>tests/test_ml_v19.py</code>.</li>
+<li>Training and evaluation (outside this repo): <code>spherex-ml/v19/train21</code> — <code>train22.py</code>, <code>export27.py</code>, <code>final15.py</code>, <code>timesplit22.py</code>, <code>atlas22.py</code>, <code>atlas_verdict.py</code>.</li>
+<li>History v1–v18: <code>docs/ml-report-v1-v18.html</code>.</li>
+</ul>
+</main>
+</body>
+</html>

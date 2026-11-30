@@ -1,0 +1,1209 @@
+{
+ "pipeline": {
+  "pipeline_version": "2.0.0-dev",
+  "config_hash": "6ccb4bcc9af6",
+  "model_version": "rb-v18-2026.11.25"
+ },
+ "generated_utc": "2026-11-25T14:57:27Z",
+ "options": {
+  "quick": false,
+  "seed": 20261113,
+  "n_splits": 3,
+  "max_groups": null,
+  "max_per_half": null,
+  "max_per_band": null,
+  "n_trials": 20,
+  "snr_grid": [
+   3,
+   5,
+   7,
+   10,
+   15,
+   20
+  ],
+  "mu_grid": [
+   2,
+   5,
+   10,
+   20
+  ],
+  "n_boot": 1000
+ },
+ "detection_sigma_used": 6.0,
+ "s_normalisation": "pipeline",
+ "threshold": {
+  "sigma": 6.0,
+  "false_alarms_per_field": null,
+  "method": "config.DETECTION_SIGMA; the null test's raw peaks (mostly bright-star leftovers) are too many for an automatic choice, so the fake-candidate rate is the check",
+  "bh_fdr": {
+   "sigma_median": 2.991,
+   "sigma_range": [
+    2.529,
+    3.514
+   ],
+   "n_maps": 6,
+   "n_rejected_total": 12320,
+   "q": 0.05
+  }
+ },
+ "null_test": {
+  "n_fields": 6,
+  "n_realisations": 33,
+  "n_false": 343,
+  "area_deg2": 0.62026,
+  "false_alarms_per_field": 12.5212,
+  "false_alarms_per_deg2": 552.995,
+  "candidate_false_alarms_per_field": 8.2548,
+  "false_alarms_per_field_by_category": {
+   "BRIGHT_STAR_ARTEFACT": 3.938,
+   "CANDIDATE": 1.5424,
+   "KNOWN_MOVER": 0.3285,
+   "KNOWN_STATIC_CHANGED": 6.7124
+  },
+  "candidate_false_alarms_per_field_after_model": 0.3668,
+  "candidate_categories": [
+   "CANDIDATE",
+   "KNOWN_STATIC_CHANGED",
+   "POSSIBLE_UNKNOWN_ASTEROID"
+  ],
+  "mode": "website",
+  "per_field": {
+   "Eri40_C": {
+    "n_realisations": 6,
+    "n_false": 108,
+    "false_alarms_per_field": 21.0342,
+    "false_alarms_per_deg2": 935.909,
+    "n_false_candidates": 23
+   },
+   "Gaia_3098328": {
+    "n_realisations": 6,
+    "n_false": 46,
+    "false_alarms_per_field": 9.1377,
+    "false_alarms_per_deg2": 403.701,
+    "n_false_candidates": 40
+   },
+   "Gaia_7789476": {
+    "n_realisations": 6,
+    "n_false": 42,
+    "false_alarms_per_field": 8.5424,
+    "false_alarms_per_deg2": 379.525,
+    "n_false_candidates": 15
+   },
+   "Kapteyn": {
+    "n_realisations": 6,
+    "n_false": 102,
+    "false_alarms_per_field": 21.2678,
+    "false_alarms_per_deg2": 940.779,
+    "n_false_candidates": 102
+   },
+   "Teegarden": {
+    "n_realisations": 6,
+    "n_false": 27,
+    "false_alarms_per_field": 5.4004,
+    "false_alarms_per_deg2": 237.437,
+    "n_false_candidates": 27
+   },
+   "Wolf_359": {
+    "n_realisations": 3,
+    "n_false": 18,
+    "false_alarms_per_field": 6.9687,
+    "false_alarms_per_deg2": 309.722,
+    "n_false_candidates": 17
+   }
+  },
+  "skipped": [
+   {
+    "field": "Gaia_7789476",
+    "epoch": 3,
+    "band": "all",
+    "n_exposures": 6,
+    "reason": "< 1 bands with >= 2 exposures"
+   },
+   {
+    "field": "Wolf_359",
+    "epoch": 1,
+    "band": "all",
+    "n_exposures": 6,
+    "reason": "< 1 bands with >= 2 exposures"
+   }
+  ],
+  "definition": "detections in a ZOGY subtraction of two random halves of one epoch, each half co-added across all detector bands (the website's comparison); field = one 180x180 3\" subtraction; candidates = labels presented as new (CANDIDATE, KNOWN_STATIC_CHANGED, POSSIBLE_UNKNOWN_ASTEROID)",
+  "ci95": [
+   9.7729,
+   15.3984
+  ]
+ },
+ "injection": {
+  "recall_overall": 0.381,
+  "ci95": [
+   0.3666,
+   0.3956
+  ],
+  "n": 4320,
+  "recall_findable": 0.9085,
+  "by_class": {
+   "findable": {
+    "recall": 0.9085,
+    "n": 1640,
+    "n_recovered": 1490,
+    "ci95": [
+     0.8936,
+     0.9215
+    ]
+   },
+   "below_resolution": {
+    "recall": 0.0726,
+    "n": 1240,
+    "n_recovered": 90,
+    "ci95": [
+     0.0594,
+     0.0884
+    ]
+   },
+   "below_threshold": {
+    "recall": 0.0458,
+    "n": 1440,
+    "n_recovered": 66,
+    "ci95": [
+     0.0362,
+     0.0579
+    ]
+   }
+  },
+  "by_category": {
+   "brightening": {
+    "recall": 0.6972,
+    "n": 720,
+    "n_recovered": 502,
+    "ci95": [
+     0.6627,
+     0.7297
+    ]
+   },
+   "fading": {
+    "recall": 0.6417,
+    "n": 720,
+    "n_recovered": 462,
+    "ci95": [
+     0.606,
+     0.6759
+    ]
+   },
+   "mover": {
+    "recall": 0.2368,
+    "n": 2880,
+    "n_recovered": 682,
+    "ci95": [
+     0.2216,
+     0.2527
+    ]
+   }
+  },
+  "grid": [
+   {
+    "snr": 3,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.0333,
+    "n": 120,
+    "n_recovered": 4,
+    "ci95": [
+     0.013,
+     0.0826
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.3167,
+    "n": 120,
+    "n_recovered": 38,
+    "ci95": [
+     0.2402,
+     0.4045
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.9083,
+    "n": 120,
+    "n_recovered": 109,
+    "ci95": [
+     0.8433,
+     0.948
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.9583,
+    "n": 120,
+    "n_recovered": 115,
+    "ci95": [
+     0.9062,
+     0.9821
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.9833,
+    "n": 120,
+    "n_recovered": 118,
+    "ci95": [
+     0.9413,
+     0.9954
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 0,
+    "category": "brightening",
+    "recall": 0.9833,
+    "n": 120,
+    "n_recovered": 118,
+    "ci95": [
+     0.9413,
+     0.9954
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.1333,
+    "n": 120,
+    "n_recovered": 16,
+    "ci95": [
+     0.0838,
+     0.2056
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.7917,
+    "n": 120,
+    "n_recovered": 95,
+    "ci95": [
+     0.7105,
+     0.8547
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.95,
+    "n": 120,
+    "n_recovered": 114,
+    "ci95": [
+     0.8952,
+     0.9769
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.9833,
+    "n": 120,
+    "n_recovered": 118,
+    "ci95": [
+     0.9413,
+     0.9954
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 0,
+    "category": "fading",
+    "recall": 0.9917,
+    "n": 120,
+    "n_recovered": 119,
+    "ci95": [
+     0.9543,
+     0.9985
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 3,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 5,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.0667,
+    "n": 120,
+    "n_recovered": 8,
+    "ci95": [
+     0.0342,
+     0.1261
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.0667,
+    "n": 120,
+    "n_recovered": 8,
+    "ci95": [
+     0.0342,
+     0.1261
+    ]
+   },
+   {
+    "snr": 7,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.6667,
+    "n": 120,
+    "n_recovered": 80,
+    "ci95": [
+     0.5783,
+     0.7447
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.2583,
+    "n": 120,
+    "n_recovered": 31,
+    "ci95": [
+     0.1884,
+     0.3433
+    ]
+   },
+   {
+    "snr": 10,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.9167,
+    "n": 120,
+    "n_recovered": 110,
+    "ci95": [
+     0.8534,
+     0.9541
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.1333,
+    "n": 120,
+    "n_recovered": 16,
+    "ci95": [
+     0.0838,
+     0.2056
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.725,
+    "n": 120,
+    "n_recovered": 87,
+    "ci95": [
+     0.6391,
+     0.797
+    ]
+   },
+   {
+    "snr": 15,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.9333,
+    "n": 120,
+    "n_recovered": 112,
+    "ci95": [
+     0.8739,
+     0.9658
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 2,
+    "category": "mover",
+    "recall": 0.0,
+    "n": 120,
+    "n_recovered": 0,
+    "ci95": [
+     0.0,
+     0.031
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 5,
+    "category": "mover",
+    "recall": 0.1417,
+    "n": 120,
+    "n_recovered": 17,
+    "ci95": [
+     0.0904,
+     0.2152
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 10,
+    "category": "mover",
+    "recall": 0.8083,
+    "n": 120,
+    "n_recovered": 97,
+    "ci95": [
+     0.7288,
+     0.8688
+    ]
+   },
+   {
+    "snr": 20,
+    "mu": 20,
+    "category": "mover",
+    "recall": 0.9667,
+    "n": 120,
+    "n_recovered": 116,
+    "ci95": [
+     0.9174,
+     0.987
+    ]
+   }
+  ],
+  "n_fields": 6,
+  "psf_model": "epsf",
+  "snr_definition": "signal the planted source produces in the difference map S (calibrated per field)",
+  "classes": "findable = planted at or above the detection cut and, for movers, moving at least one PSF FWHM between the visits; below_resolution = movers SPHEREx cannot separate; below_threshold = planted under the cut",
+  "match": "kind-correct detection within 1.5 px"
+ },
+ "answer_key": {
+  "n": 6,
+  "n_detected": 3,
+  "recall": 0.5,
+  "by_class": {
+   "high_pm_star": 0.75,
+   "vsx_variable": 0.0
+  },
+  "by_class_n": {
+   "high_pm_star": 4,
+   "vsx_variable": 2
+  },
+  "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall",
+  "vsx_by_change": {
+   "unknown": {
+    "n": 2,
+    "n_detected": 0,
+    "recall": 0.0
+   }
+  },
+  "recall_changed": null,
+  "change_source": "ATLAS forced photometry (optical c/o) within 5 days of each SPHEREx visit; changed = |dm| >= 0.10 mag at >= 3 sigma",
+  "ci95": [
+   0.1667,
+   0.8333
+  ]
+ },
+ "pipeline_purity_estimate": {
+  "detections_per_field": 16.0,
+  "raw_false_alarms_per_field": 12.5212,
+  "candidate_false_alarms_per_field": 8.2548,
+  "purity": null,
+  "note": "raw purity is not meaningful (both counts include catalogued-star residuals); use null_test.candidate_false_alarms_per_field"
+ },
+ "classifier": {
+  "precision": 0.97,
+  "recall": 0.9217,
+  "f1": 0.9453,
+  "pr_auc": 0.99,
+  "ci95": {
+   "precision": [
+    0.9,
+    0.9937
+   ],
+   "recall": [
+    0.6988,
+    0.969
+   ],
+   "f1": [
+    0.8,
+    0.9766
+   ],
+   "pr_auc": [
+    0.9268,
+    0.9974
+   ],
+   "method": "field bootstrap, n=500"
+  },
+  "pr_curve": [
+   [
+    1.0,
+    0.451
+   ],
+   [
+    1.0,
+    0.4599
+   ],
+   [
+    0.9964,
+    0.4682
+   ],
+   [
+    0.9964,
+    0.4786
+   ],
+   [
+    0.9964,
+    0.4887
+   ],
+   [
+    0.9964,
+    0.5
+   ],
+   [
+    0.9964,
+    0.5119
+   ],
+   [
+    0.9964,
+    0.5243
+   ],
+   [
+    0.9964,
+    0.5364
+   ],
+   [
+    0.9964,
+    0.5501
+   ],
+   [
+    0.9964,
+    0.5645
+   ],
+   [
+    0.9964,
+    0.5785
+   ],
+   [
+    0.9964,
+    0.5945
+   ],
+   [
+    0.9964,
+    0.6114
+   ],
+   [
+    0.9964,
+    0.6292
+   ],
+   [
+    0.9964,
+    0.6467
+   ],
+   [
+    0.9929,
+    0.6643
+   ],
+   [
+    0.9929,
+    0.6855
+   ],
+   [
+    0.9893,
+    0.7038
+   ],
+   [
+    0.9893,
+    0.7277
+   ],
+   [
+    0.9893,
+    0.7534
+   ],
+   [
+    0.9893,
+    0.7809
+   ],
+   [
+    0.9893,
+    0.8081
+   ],
+   [
+    0.9858,
+    0.8369
+   ],
+   [
+    0.9858,
+    0.8711
+   ],
+   [
+    0.9786,
+    0.8987
+   ],
+   [
+    0.968,
+    0.9283
+   ],
+   [
+    0.9537,
+    0.9571
+   ],
+   [
+    0.9217,
+    0.97
+   ],
+   [
+    0.8932,
+    0.9843
+   ],
+   [
+    0.8505,
+    0.9876
+   ],
+   [
+    0.8114,
+    0.9956
+   ],
+   [
+    0.7722,
+    1.0
+   ],
+   [
+    0.726,
+    1.0
+   ],
+   [
+    0.6797,
+    1.0
+   ],
+   [
+    0.6335,
+    1.0
+   ],
+   [
+    0.5907,
+    1.0
+   ],
+   [
+    0.5445,
+    1.0
+   ],
+   [
+    0.4982,
+    1.0
+   ],
+   [
+    0.4555,
+    1.0
+   ],
+   [
+    0.4093,
+    1.0
+   ],
+   [
+    0.363,
+    1.0
+   ],
+   [
+    0.3167,
+    1.0
+   ],
+   [
+    0.274,
+    1.0
+   ],
+   [
+    0.2278,
+    1.0
+   ],
+   [
+    0.1815,
+    1.0
+   ],
+   [
+    0.1388,
+    1.0
+   ],
+   [
+    0.0925,
+    1.0
+   ],
+   [
+    0.0463,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  "calibration": [
+   [
+    0.0077,
+    0.0246,
+    325
+   ],
+   [
+    0.1447,
+    0.3,
+    10
+   ],
+   [
+    0.227,
+    0.2222,
+    9
+   ],
+   [
+    0.3362,
+    0.75,
+    8
+   ],
+   [
+    0.4629,
+    0.75,
+    4
+   ],
+   [
+    0.5167,
+    0.6667,
+    3
+   ],
+   [
+    0.6536,
+    0.6,
+    5
+   ],
+   [
+    0.7753,
+    0.6667,
+    3
+   ],
+   [
+    0.85,
+    0.9,
+    10
+   ],
+   [
+    0.9953,
+    0.9878,
+    246
+   ]
+  ],
+  "confusion": {
+   "labels": [
+    "real",
+    "bogus"
+   ],
+   "matrix": [
+    [
+     259,
+     22
+    ],
+    [
+     8,
+     334
+    ]
+   ]
+  },
+  "n": 623,
+  "n_real": 281,
+  "n_fields": 23,
+  "split": "nested leave-patches-out: GroupKFold(6) by sky patch, inner GroupKFold(3)",
+  "model_version": "rb-v18-2026.11.25"
+ },
+ "fields": [
+  {
+   "target": "Eri40_C",
+   "n_exposures": 17,
+   "epochs": [
+    1,
+    2
+   ],
+   "pair": [
+    1,
+    2
+   ],
+   "dt_years": 0.4909,
+   "n_exposures_pair": {
+    "1": 9,
+    "2": 8
+   },
+   "n_detections": 19,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 1,
+    "n_detected": 0,
+    "recall": 0.0,
+    "by_class": {
+     "vsx_variable": 0.0
+    },
+    "by_class_n": {
+     "vsx_variable": 1
+    },
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall",
+    "vsx_by_change": {
+     "unknown": {
+      "n": 1,
+      "n_detected": 0,
+      "recall": 0.0
+     }
+    },
+    "recall_changed": null,
+    "change_source": "ATLAS forced photometry (optical c/o) within 5 days of each SPHEREx visit; changed = |dm| >= 0.10 mag at >= 3 sigma"
+   },
+   "seconds": 8.1,
+   "injection_recall": 0.3486,
+   "injection_recall_findable": 0.8577,
+   "injection_n": 720
+  },
+  {
+   "target": "Gaia_3098328",
+   "n_exposures": 15,
+   "epochs": [
+    1,
+    2
+   ],
+   "pair": [
+    1,
+    2
+   ],
+   "dt_years": 0.472,
+   "n_exposures_pair": {
+    "1": 8,
+    "2": 7
+   },
+   "n_detections": 31,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 1,
+    "n_detected": 1,
+    "recall": 1.0,
+    "by_class": {
+     "high_pm_star": 1.0
+    },
+    "by_class_n": {
+     "high_pm_star": 1
+    },
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall"
+   },
+   "seconds": 8.0,
+   "injection_recall": 0.3625,
+   "injection_recall_findable": 0.9269,
+   "injection_n": 720
+  },
+  {
+   "target": "Gaia_7789476",
+   "n_exposures": 18,
+   "epochs": [
+    1,
+    2,
+    3
+   ],
+   "pair": [
+    1,
+    3
+   ],
+   "dt_years": 0.9717,
+   "n_exposures_pair": {
+    "1": 7,
+    "3": 6
+   },
+   "n_detections": 18,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 1,
+    "n_detected": 1,
+    "recall": 1.0,
+    "by_class": {
+     "high_pm_star": 1.0
+    },
+    "by_class_n": {
+     "high_pm_star": 1
+    },
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall"
+   },
+   "seconds": 5.1,
+   "injection_recall": 0.4458,
+   "injection_recall_findable": 0.8912,
+   "injection_n": 720
+  },
+  {
+   "target": "Kapteyn",
+   "n_exposures": 14,
+   "epochs": [
+    1,
+    2
+   ],
+   "pair": [
+    1,
+    2
+   ],
+   "dt_years": 0.49,
+   "n_exposures_pair": {
+    "1": 7,
+    "2": 7
+   },
+   "n_detections": 12,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 0,
+    "n_detected": 0,
+    "recall": null,
+    "by_class": {},
+    "by_class_n": {},
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall"
+   },
+   "seconds": 13.1,
+   "injection_recall": 0.3694,
+   "injection_recall_findable": 0.8962,
+   "injection_n": 720
+  },
+  {
+   "target": "Teegarden",
+   "n_exposures": 15,
+   "epochs": [
+    1,
+    2
+   ],
+   "pair": [
+    1,
+    2
+   ],
+   "dt_years": 0.4881,
+   "n_exposures_pair": {
+    "1": 8,
+    "2": 7
+   },
+   "n_detections": 14,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 1,
+    "n_detected": 1,
+    "recall": 1.0,
+    "by_class": {
+     "high_pm_star": 1.0
+    },
+    "by_class_n": {
+     "high_pm_star": 1
+    },
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall"
+   },
+   "seconds": 6.7,
+   "injection_recall": 0.3694,
+   "injection_recall_findable": 0.9269,
+   "injection_n": 720
+  },
+  {
+   "target": "Wolf_359",
+   "n_exposures": 14,
+   "epochs": [
+    1,
+    2
+   ],
+   "pair": [
+    1,
+    2
+   ],
+   "dt_years": 0.5306,
+   "n_exposures_pair": {
+    "1": 6,
+    "2": 8
+   },
+   "n_detections": 2,
+   "psf_model": "epsf",
+   "answer_key": {
+    "n": 2,
+    "n_detected": 0,
+    "recall": 0.0,
+    "by_class": {
+     "high_pm_star": 0.0,
+     "vsx_variable": 0.0
+    },
+    "by_class_n": {
+     "high_pm_star": 1,
+     "vsx_variable": 1
+    },
+    "note": "vsx recall is a lower bound (a catalogued variable need not have changed between the two epochs); asteroids excluded from recall",
+    "vsx_by_change": {
+     "unknown": {
+      "n": 1,
+      "n_detected": 0,
+      "recall": 0.0
+     }
+    },
+    "recall_changed": null,
+    "change_source": "ATLAS forced photometry (optical c/o) within 5 days of each SPHEREx visit; changed = |dm| >= 0.10 mag at >= 3 sigma",
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "seconds": 5.1,
+   "injection_recall": 0.3903,
+   "injection_recall_findable": 0.9577,
+   "injection_n": 720
+  }
+ ]
+}

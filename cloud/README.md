@@ -410,7 +410,7 @@ Then confirm:
 curl -sS -m 40 'https://spherex-lens-api-m6cqoypnxa-uc.a.run.app/api/snapshot-history?target=WISE_0855' | head -c 300
 ```
 
-and finally upload `site/` (or `site.zip`) to Netlify.
+and finally upload `site/` to Netlify.
 
 ## S8 signed Netlify proxy (stops forged visitor IPs)
 

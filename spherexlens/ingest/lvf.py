@@ -120,7 +120,9 @@ def matched_choice(pools, ra, dec, max_dlnlam):
     for pool, L in zip(pools, lam):
         keyed = [(abs(np.log(x) - best_ref) if x else np.inf, k) for k, x in enumerate(L)]
         order = [k for _, k in sorted(keyed)]
-        good = [pool[k] for k in order if keyed[k][0] <= max_dlnlam]
-        rest = [pool[k] for k in order if keyed[k][0] > max_dlnlam]
+        # each row carries its distance to the reference ("_dlnlam") so the downloader can
+        # keep the wavelength order and refuse extra exposures beyond max_dlnlam
+        good = [dict(pool[k], _dlnlam=float(keyed[k][0])) for k in order if keyed[k][0] <= max_dlnlam]
+        rest = [dict(pool[k], _dlnlam=float(keyed[k][0])) for k in order if keyed[k][0] > max_dlnlam]
         out.append(good + rest)
     return out, float(best_worst)

@@ -48,6 +48,7 @@ from snapshot_store import SnapshotStore
 import config
 from version import pipeline_stamp
 from spherexlens.enrich import run_enrichers
+from spherexlens import stacks as stack_tools
 from spherexlens.imaging import (dedup_detections, spike_hit, edge_hit,
                                  bright_stars_on_grid, psf_sigma_px)
 from catalog_tools import bright_mask_radius
@@ -2350,6 +2351,7 @@ def get_dashboard(request: Request = None,
 
     raw_detections = []
     pair_summary = []
+    smaps = {}                      # {(ea, eb): {stack: S}} for stack_s (spherexlens.stacks)
     pair_count = sum(1 for ea, eb in pair_list if ea != eb)
     completed_pairs = 0
     for ea, eb in pair_list:
@@ -2364,6 +2366,7 @@ def get_dashboard(request: Request = None,
             found = find_detections(s_img, pix_scale_arcsec=3.0,
                                     dt_years=baseline_years(ea, eb) or 0.5,
                                     sigma_thresh=config.DETECTION_SIGMA)
+            smaps[(ea, eb)] = {"all": s_img}
         except Exception:
             found = []
         pair_summary.append({
@@ -2389,6 +2392,43 @@ def get_dashboard(request: Request = None,
     # merge the same object found in several pairs, keeping the strongest
     # (KD-tree, config.MERGE_RADIUS_PX; records n_pairs_seen)
     detections = dedup_detections(raw_detections)
+
+    # Red (D4-D6) / blue (D1-D3) stacks (config.DETECTION_STACKS, audit P18): a
+    # change seen in part of the band only is diluted in the six-detector stack.
+    # Their detections join the list only where the all-detector stack found nothing.
+    extra_names = stack_tools.extra_stacks()
+    if extra_names:
+        _emit_progress("subtraction", "Searching the red and blue detector stacks")
+        extra_raw = []
+        for name in extra_names:
+            sub = stack_tools.subset(groups, name)
+            pairs_ok = [(ea, eb) for ea, eb in pair_list
+                        if ea != eb and stack_tools.usable(sub, ea, eb)]
+            if not pairs_ok:
+                continue
+            try:
+                st_s, nm_s, _, _, ex_s = coadd_matched(sub, wcs, npix=npix, return_psf=True)
+            except Exception:
+                continue
+            nz = {e: float(np.nanmedian(np.where(nm_s[e] < 1e3, nm_s[e], np.nan))) for e in st_s}
+            for ea, eb in pairs_ok:
+                try:
+                    _, s_sub = zogy(st_s[ea], st_s[eb], nz[ea], nz[eb],
+                                    psf1=ex_s["psfs"].get(ea), psf2=ex_s["psfs"].get(eb))
+                    found = find_detections(s_sub, pix_scale_arcsec=3.0,
+                                            dt_years=baseline_years(ea, eb) or 0.5,
+                                            sigma_thresh=config.DETECTION_SIGMA)
+                except Exception:
+                    continue
+                smaps.setdefault((ea, eb), {})[name] = s_sub
+                for d in found:
+                    d["pair"] = f"E{ea}→E{eb}"
+                    d["epochs"] = (ea, eb)
+                    d["stack"] = name
+                    extra_raw.append(d)
+        extra = stack_tools.merge(detections, dedup_detections(extra_raw), same_pair=False)
+        detections = sorted(detections + extra, key=lambda d: -d["snr"])
+    stack_tools.annotate(detections, smaps)
 
     # artefact masks: footprint edges and bright-star detector-axis crosses
     spike_angles = coadd_extra.get("axis_angles_deg") or []
@@ -2443,6 +2483,9 @@ def get_dashboard(request: Request = None,
         t["snr"] = d["snr"]
         if d.get("sign") is not None:
             t["sign"] = d["sign"]
+        t["stack"] = d.get("stack", "all")
+        if d.get("stack_s"):
+            t["stack_s"] = d["stack_s"]
         t["n_pairs_seen"] = d.get("n_pairs_seen", 1)
         t["pairs_seen"] = d.get("pairs_seen") or [d.get("pair")]
         t["pair"] = d.get("pair")
@@ -2614,6 +2657,25 @@ def get_dashboard(request: Request = None,
         "edge_map": edge_map,
     }
     run_enrichers(payload, enrich_ctx)
+    # List the strongest detections plus what the model picks from further down (audit P19);
+    # the stat cards and category counts follow the list a visitor actually sees.
+    from spherexlens.ml.serve import display_cap
+    shown = display_cap(payload["detections"])
+    if len(shown) != len(payload["detections"]):
+        keep = {k: stats[k] for k in ("n_expected_movers", "n_movers_detected", "astrometry") if k in stats}
+        stats = target_statistics(meta, shown, sigma1, sigma2, npix=npix, n_exposures=len(sources))
+        shown_cats = {}
+        for t in shown:
+            shown_cats[t["category"]] = shown_cats.get(t["category"], 0) + 1
+        stats.update(keep)
+        stats.update({"categories": shown_cats,
+                      "n_priority": sum(1 for t in shown if t["priority"] <= 2)})
+        payload["stats"] = stats
+        payload["detections"] = shown
+    if isinstance(payload.get("ml_status"), dict):
+        payload["ml_status"]["n_shown"] = len(payload["detections"])
+        payload["ml_status"]["n_model_picks"] = sum(1 for d in payload["detections"]
+                                                    if (d.get("ml") or {}).get("model_pick"))
     _emit_progress("complete", "Dashboard processing complete")
     return payload
 

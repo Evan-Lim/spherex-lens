@@ -34,6 +34,11 @@ PSF_SIGMA_PX_FALLBACK = 1.4         # Gaussian used only when a file has no PSF
 # 6.0: chosen on the null test (decision A, 2026-11-13, 7 DR1 fields, robust
 # S, physical dipole pairing, wider bright-star masks): fake CANDIDATEs per
 # field 0.86 at 5 sigma vs 0.48 at 6 sigma, injection recall 81% at both.
+# Re-measured 2026-11-25 with the honest tests (audit P10): 5 sigma finds 75% instead of
+# 66% of planted brightenings, and after the ML model's check the fake candidates per field
+# are the same (0.60 vs 0.57) -- but only if the model filters (ML_SORTING_MODE="filter").
+# In shadow mode visitors would see 15 instead of 11 unfiltered fakes per field, so keep 6.0
+# until filter mode is switched on, then set SPHEREX_DETECTION_SIGMA=5 with it.
 DETECTION_SIGMA = _env("DETECTION_SIGMA", 6.0)
 TARGET_FALSE_ALARMS_PER_FIELD = _env("TARGET_FALSE_ALARMS_PER_FIELD", 0.5)   # fake CANDIDATEs
 MERGE_RADIUS_PX = 2
@@ -43,6 +48,19 @@ MERGE_RADIUS_PX = 2
 DIPOLE_MAX_PM_ARCSEC_YR = _env("DIPOLE_MAX_PM_ARCSEC_YR", 25.0)
 DIPOLE_SEP_PAD_PX = 2.0
 DIPOLE_MAX_AMPLITUDE_RATIO = _env("DIPOLE_MAX_AMPLITUDE_RATIO", 2.0)
+# A lobe above the detection cut may pair with an opposite lobe down to this many sigma
+# (still within DIPOLE_MAX_AMPLITUDE_RATIO), so a mover whose fainter lobe misses the cut
+# is still a mover (audit P9).  0 = off (both lobes must pass the cut).  Measured on the 18
+# fields 2026-11-26, planted movers bright enough to see (S/N >= 7, 10-20"/yr): 56% -> 67%
+# found (fast faint ones 23% -> 64%); fake candidates unchanged (0.57 per field after the
+# model either way); brightening/fading -1 point.
+DIPOLE_PARTNER_SIGMA = (_env("DIPOLE_PARTNER_SIGMA", 3.0) or None)
+# Which co-adds are searched for changes (spherexlens/stacks.py, audit P18): "all" = the
+# six-detector stack only; "all,blue,red" also searches D1-D3 and D4-D6, which finds changes
+# seen in only part of the wavelength range (70 labelled real changes: 44 -> 56 found) but
+# about doubles the raw detections.  On since v19 (30 Nov 2026): v19 was trained on the red/blue
+# detections and three of its inputs are the stacks' S values, so it needs all three stacks.
+DETECTION_STACKS = _env("DETECTION_STACKS", "all,blue,red", cast=str)
 # How step3 scales the ZOGY significance map: "std" (original) or "robust"
 # (MAD).  See step3_zogy.s_noise_scale; flipped to "robust" together with a
 # null-test-calibrated threshold (execution plan, decision A, 2026-11-13).
@@ -50,7 +68,12 @@ ZOGY_S_NORMALISATION = os.environ.get("SPHEREX_ZOGY_S_NORMALISATION", "robust")
 # ZOGY astrometric-noise term (Zackay et al. 2016, sec. 3.3), pixels per axis
 # on the 3" grid.  0 = off (original).  Calibrated on the null test.
 ZOGY_ASTROMETRIC_SIGMA_PX = _env("ZOGY_ASTROMETRIC_SIGMA_PX", 0.0)
-MAX_TRIAGED_DETECTIONS = int(_env("MAX_TRIAGED_DETECTIONS", 10, int))
+# Triage + score the strongest MAX_TRIAGED_DETECTIONS; the dashboard lists the strongest
+# MAX_SHOWN_DETECTIONS plus, in shadow mode, any further one the model scores as real
+# (spherexlens/ml/serve.display_cap).  Listing only the 10 strongest by S/N hid every real
+# change ranked lower, behind bright-star leftovers (audit P19, 2026-11-25).
+MAX_TRIAGED_DETECTIONS = int(_env("MAX_TRIAGED_DETECTIONS", 50, int))
+MAX_SHOWN_DETECTIONS = int(_env("MAX_SHOWN_DETECTIONS", 10, int))
 
 # ---- solar-system objects --------------------------------------------------
 ASTEROID_MATCH_FLOOR_ARCSEC = 9.0   # ~1.5 native pixels
@@ -83,20 +106,36 @@ GAIA_RUWE_MAX = 1.4
 # ---- ML --------------------------------------------------------------------
 ML_MODEL_DIR = os.environ.get("SPHEREX_ML_MODEL_DIR", "ml/models")
 # Which real/bogus model scores detections.
-#   "latest" (default) -- the model named in ml/models/LATEST.json: rb-v18-2026.11.25, the co-add model from
-#                         the Nov 2026 data-centric study (spherexlens/ml/v18.py), trained on wavelength-matched
-#                         multi-detector epoch stacks, as the website builds them.
-#   "v18"              -- the same v18 file, named explicitly.
+#   "latest" (default) -- the model named in ml/models/LATEST.json: rb-v19-2026.11.30 (spherexlens/ml/v19.py),
+#                         trained on 1,296 SPHEREx fields through the website's own path (all / blue / red
+#                         stacks), real data only, labels checked with ATLAS; see ml/MODEL_CARD.md.
+#   "v19"              -- the same v19 file, named explicitly.
+#   "v18"              -- the previous model rb-v18-2026.11.25 (kept for comparison).
 #   "v1"               -- the original model rb-2026.11.13-1 (kept for comparison).
 # The model page (/api/model) and the metrics "classifier" block read the card that LATEST.json names, so
 # they always describe the default model.  Every model only ranks: the KNOWN/CANDIDATE verdict never changes.
 ML_MODEL = os.environ.get("SPHEREX_ML_MODEL", "latest").strip().lower()
+ML_V19_FILE = "real_bogus-rb-v19-2026.11.30.joblib"
 ML_V18_FILE = "real_bogus-rb-v18-2026.11.25.joblib"
 ML_V1_FILE = "real_bogus-rb-2026.11.13-1.joblib"
-# v18 tiers: score >= CANDIDATE -> shown as a candidate; REVIEW <= score < CANDIDATE -> "needs review"
-# (vote queue).  From leave-patches-out tests: 0.5 flags ~2% of steady real stars, 0.2 ~5%.
+# Tiers: score >= CANDIDATE -> shown as a candidate; REVIEW <= score < CANDIDATE -> "needs review" (vote queue).
+# A bundle's own "tiers" win (v19: candidate 0.755, chosen on training data for <= 0.3 fake detections per
+# field; review 0.5).  These are the v18 values, used for bundles without tiers: 0.5 flags ~2% of steady
+# real stars, 0.2 ~5%.
 ML_V18_CANDIDATE = _env("ML_V18_CANDIDATE", 0.5)
 ML_V18_REVIEW = _env("ML_V18_REVIEW", 0.2)
+# How the model's score is used next to the catalogue sorting (audit P2/P12):
+#   "shadow"  (default) nothing a visitor sees moves; candidates get "model agrees" /
+#             "model disagrees", and bright-star / mask artefacts the model scores
+#             >= ML_ARTEFACT_REVIEW_CUT get "model: may be real";
+#   "filter"  as shadow, and candidates the model rejects (< ML_AGREE_CUT) are shown
+#             under "low confidence" instead of with the candidates;
+#   "off"     no model check.
+# Switch to "filter" only after the shadow record is clean (see the v19 report).
+# ML_AGREE_CUT: "model agrees" threshold for bundles without tiers; a bundle's candidate tier wins.
+ML_SORTING_MODE = os.environ.get("SPHEREX_ML_SORTING_MODE", "shadow").strip().lower()
+ML_AGREE_CUT = _env("ML_AGREE_CUT", 0.5)
+ML_ARTEFACT_REVIEW_CUT = _env("ML_ARTEFACT_REVIEW_CUT", 0.8)
 ML_RANDOM_SEED = 20261113
 SPHEREX_COLLECTION = os.environ.get("SPHEREX_COLLECTION", "spherex_dr1")   # IRSA retired QR2
 
@@ -137,6 +176,14 @@ EXPOSURE_QUALITY_MIN = _env("EXPOSURE_QUALITY_MIN", 0.3)
 EQ_FLAG_OK, EQ_FLAG_BAD = 0.15, 0.60
 EQ_NOISE_OK, EQ_NOISE_BAD = 1.5, 3.0
 EQ_NOISE_ABS_REF = 2.5
+# What an exposure's noise is compared with (spherexlens/imaging.score_exposures):
+#   "band"  -- the median of the SAME detector's exposures in this co-add (they see the same
+#              stars, so crowding cancels; only a genuinely bad exposure stands out)
+#   "epoch" -- the old rule: the epoch median of all detectors, or EQ_NOISE_ABS_REF, whichever
+#              is worse.  Neighbour-pixel differences do not remove stars, so in crowded fields
+#              the "noise" is 14-20x the VARIANCE prediction and whole detectors were dropped
+#              (2026-11-26: Proxima Cen kept D5-D6 only, SgrA* one detector, Bulge_East D5-D6).
+EQ_NOISE_REFERENCE = _env("EQ_NOISE_REFERENCE", "band", cast=str)
 EQ_PSF_OK, EQ_PSF_BAD = 1.3, 2.0
 EQ_ASTRO_UNSOLVED = 0.2
 EQ_DQA_FAIL = 0.5
@@ -182,6 +229,17 @@ ASTEROID_TIME_BOX_S = _env("ASTEROID_TIME_BOX_S", 25.0)
 # ---- eval (Phase 4: spherexlens/eval) -------------------------------------
 EVAL_DIR = os.environ.get("SPHEREX_EVAL_DIR", "eval")
 EVAL_NULL_SPLITS = int(_env("EVAL_NULL_SPLITS", 3, int))      # random halves per epoch/band
+# "website": each epoch's exposures are split per detector band into two halves and each
+# half is co-added ACROSS all bands -- the same multi-detector co-add the website compares.
+# "band": the original test (two halves of ONE band, typically 1 exposure vs 1), which is
+# noisier than anything the website does (audit P3, 2026-11-25).
+EVAL_NULL_MODE = os.environ.get("SPHEREX_EVAL_NULL_MODE", "website")
+# Usable sky for the evaluation: pixels where at most this fraction of the detector bands
+# was lost to mask matching (the website compares a pixel on whatever bands remain).
+EVAL_MAX_EXCLUDED_FRAC = _env("EVAL_MAX_EXCLUDED_FRAC", 0.5)
+# Also score the empty-sky test's fake candidates with the website's model, so the Accuracy
+# page can show the fake rate before and after the model check (filter mode).
+EVAL_NULL_MODEL_CHECK = os.environ.get("SPHEREX_EVAL_NULL_MODEL_CHECK", "1") not in ("0", "false", "")
 EVAL_NULL_PEAK_FLOOR = 3.0          # null |S| extrema recorded down to this
 EVAL_MATCH_TOLERANCE_PX = 1.5       # strict injection: detection within this
 EVAL_INJECT_SNR_GRID = (3, 5, 7, 10, 15, 20)   # PSF-matched single-epoch SNR
@@ -191,7 +249,10 @@ EVAL_INJECT_PER_IMAGE = 6           # sources injected into one image pair
 EVAL_INJECT_MIN_SEP_PX = 35         # > step3 max_sep_px so injections never pair
 EVAL_EDGE_MARGIN_PX = 12            # injections / answer key stay this far from edges
 EVAL_BOOTSTRAP = int(_env("EVAL_BOOTSTRAP", 1000, int))
-ANSWER_KEY_MIN_DISPLACEMENT_ARCSEC = 5.0   # ~0.8 native SPHEREx pixel (6.2")
+# A mover's two lobes cancel when it moves less than its PSF, but nearby high-PM stars are
+# bright in the infrared (S/N in the hundreds), so a 2" shift still leaves a strong dipole.
+# 5" (the old value) left no real mover in any field (audit P7, 2026-11-25).
+ANSWER_KEY_MIN_DISPLACEMENT_ARCSEC = 2.0
 ANSWER_KEY_GAIA_GMAG_MAX = 16.0     # bright enough for a SPHEREx dipole
 ANSWER_KEY_VSX_AMPLITUDE_MIN = 0.5  # mag
 ANSWER_KEY_VSX_MAG_MAX = 14.0       # brightest catalogued magnitude
@@ -201,10 +262,14 @@ BH_FDR_Q = 0.05
 # (S / S.std(), which bright-star residuals inflate), "robust" = additionally
 # rescale so the MAD of S is 1 (what a noise-limited S map would have).
 EVAL_S_NORMALISATION = os.environ.get("SPHEREX_EVAL_S_NORMALISATION", "pipeline")   # pipeline = step3 (now robust)
-# Injection SNR definition: "empirical" = matched-filter SNR against the noise
-# measured on each co-add (honest on real data: the formal VARIANCE misses
-# resampling correlation and ~1.4x extra scatter); "psf" = against VARIANCE.
-EVAL_SNR_MODE = os.environ.get("SPHEREX_EVAL_SNR_MODE", "empirical")
+# Injection SNR definition: "smap" = the signal the planted source produces in the
+# difference map S itself (calibrated per field with test sources), so "S/N 5" is
+# equally hard in every field.  "empirical" (matched-filter SNR against the image's own
+# scatter) made planted sources 10-70x brighter than labelled in busy fields, because
+# galaxy and star structure counted as noise; "psf" (against VARIANCE) made them ~5x
+# fainter.  Measured on the 18 fields 2026-11-25: nominal S/N 10 reads 9.1-11.2 in S
+# with "smap", 2.4-670 with "empirical".
+EVAL_SNR_MODE = os.environ.get("SPHEREX_EVAL_SNR_MODE", "smap")
 
 # ---- ml (Phase 5: spherexlens/ml) -----------------------------------------
 ML_DATA_DIR = os.environ.get("SPHEREX_ML_DATA_DIR", "ml/data")

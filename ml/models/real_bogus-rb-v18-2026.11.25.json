@@ -612,7 +612,23 @@
     "method": "field bootstrap, n=500"
    },
    "n_fields": 23,
-   "note": "real-sky test: Track 4 realexam8 (SPHEREx DR1+QR3), 281 changed vs 342 not-changed catalogued stars, nested leave-patches-out (each patch scored by models that never saw it)"
+   "note": "real-sky test: Track 4 realexam8 (SPHEREx DR1+QR3), 281 changed vs 342 not-changed catalogued stars, nested leave-patches-out (each patch scored by models that never saw it)",
+   "by_region": {
+    "LMC": {
+     "stars_caught": 48,
+     "stars": 50,
+     "rows_caught": 236,
+     "rows": 243
+    },
+    "elsewhere": {
+     "stars_caught": 14,
+     "stars": 27,
+     "rows_caught": 23,
+     "rows": 38,
+     "patches": "Galactic bulge (Baade's Window, Bulge E/N/S/Plaut), SMC, M22, Orion, SgrA*"
+    },
+    "note": "Same held-out scores as precision/recall above, split by sky region (2026-11-26). 86% of the real changes are LMC red giants; elsewhere the model catches about half."
+   }
   }
  },
  "tiers": {

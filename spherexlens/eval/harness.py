@@ -305,14 +305,18 @@ def scalar_noise(noise_map):
     return v
 
 
-def valid_mask(noise_maps, excluded=None, margin=0):
-    """Pixels with data in every map, no mask-matching losses, off the edges."""
+def valid_mask(noise_maps, excluded=None, margin=0, max_excluded=0):
+    """Pixels with data in every map, at most ``max_excluded`` bands lost to mask matching,
+    off the edges.  The website still compares a pixel on its remaining bands (only "every
+    band lost" is a mask artefact); requiring zero losses left no usable sky at all once
+    each detector slot holds a single wavelength-matched exposure (Andromeda: 0%), so the
+    evaluation passes max_excluded = config.EVAL_MAX_EXCLUDED_FRAC x bands."""
     ok = None
     for nm in noise_maps:
         m = np.isfinite(nm) & (nm < NOISE_CEILING)
         ok = m if ok is None else (ok & m)
     if excluded is not None:
-        ok = ok & (np.asarray(excluded) == 0)
+        ok = ok & (np.asarray(excluded) <= max_excluded)
     if margin:
         ok = ok.copy()
         ok[:margin] = ok[-margin:] = False
@@ -399,6 +403,45 @@ def dt_years(field, ea, eb):
     return 0.5
 
 
+def stack_detections(field, groups, ea, eb, primary, S_all=None, sigma=None, names=None):
+    """The website's red/blue stack search (spherexlens.stacks) for one pair.
+
+    groups -- the pair's exposures {ea: [...], eb: [...]} (dicts with "band").
+    primary -- the all-detector detections of this pair (they get stack "all").
+    Returns (extra detections not already in primary, {stack: S map}); both
+    empty when no extra stack is switched on (config.DETECTION_STACKS).
+    """
+    from spherexlens import stacks as stack_tools
+    names = stack_tools.extra_stacks() if names is None else names
+    smaps = {"all": S_all} if S_all is not None else {}
+    extra = []
+    for name in names:
+        sub = stack_tools.subset(groups, name)
+        if not stack_tools.usable(sub, ea, eb):
+            continue
+        try:
+            st, nm, _, _, ex = coadd(field, sub)
+            psf = psf_from_extras(ex, [ea, eb], [x["path"] for x in sub[ea] + sub[eb]], field["pixscale"])
+            s1, s2 = scalar_noise(nm[ea]), scalar_noise(nm[eb])
+            if not (np.isfinite(s1) and np.isfinite(s2)):
+                continue
+            _, S = subtract(st[ea], st[eb], s1, s2, psf)
+            found = detect(S, dt_years(field, ea, eb), sigma, field["pixscale"])
+        except Exception:
+            continue
+        smaps[name] = S
+        for d in found:
+            d["epochs"] = (ea, eb)
+            d["pair"] = f"E{ea}→E{eb}"
+            d["stack"] = name
+            extra.append(d)
+    if not names:
+        for d in primary:
+            d.setdefault("stack", "all")
+        return [], smaps
+    return stack_tools.merge(primary, extra), smaps
+
+
 def run_pair(field, ea, eb, sigma=None, max_per_band=None, rng=None, psf=None):
     """Co-add epochs ea/eb (shared bands, matched masks), ZOGY, detect."""
     groups = pair_exposures(field, ea, eb, max_per_band=max_per_band, rng=rng)
@@ -417,8 +460,13 @@ def run_pair(field, ea, eb, sigma=None, max_per_band=None, rng=None, psf=None):
     for d in dets:
         d["epochs"] = (ea, eb)
         d["pair"] = f"E{ea}→E{eb}"
+    extra, smaps = stack_detections(field, groups, ea, eb, dets, S_all=S, sigma=sigma)
+    dets = sorted(dets + extra, key=lambda d: -d["snr"])
+    from spherexlens import stacks as stack_tools
+    stack_tools.annotate(dets, {(ea, eb): smaps})
     ctx = make_ctx(field, stacks, noise_maps, excluded, n_bands, ea, eb, D, S, dets, psf,
                    extras=extras)
+    ctx["smaps"] = smaps
     ctx["dt_years"] = dt
     ctx["n_exposures"] = {ea: len(groups[ea]), eb: len(groups[eb])}
     return ctx

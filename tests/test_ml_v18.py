@@ -1,4 +1,4 @@
-"""v18 real/bogus model (the default): NumPy-only serving, exact parity with training, tiers."""
+"""v18 real/bogus model (the previous default, still selectable): NumPy-only serving, exact parity with training, tiers."""
 import os
 import unittest
 from unittest import mock
@@ -30,18 +30,13 @@ class TestV18(unittest.TestCase):
         cls.b = _bundle()
         cls.fx = np.load(FIX)
 
-    def test_default_model_is_v18(self):
-        """The default ("latest") follows LATEST.json, which must name v18."""
-        import json
-        latest = json.load(open(os.path.join(paths.model_dir(), "LATEST.json")))
-        self.assertEqual(latest["version"], "rb-v18-2026.11.25")
-        self.assertEqual(latest["model"], config.ML_V18_FILE)
-        self.assertTrue(os.path.exists(os.path.join(paths.model_dir(), latest["json"])))
-        for mode in ("latest", "v18"):
-            with mock.patch.object(config, "ML_MODEL", mode):
-                b = serve.load_model(force=True)
-            self.assertEqual(b["kind"], "v18", mode)
-            self.assertEqual(b["version"], "rb-v18-2026.11.25", mode)
+    def test_v18_still_selectable(self):
+        """v18 is no longer the default (v19 is, see test_ml_v19.py) but stays selectable by name."""
+        with mock.patch.object(config, "ML_MODEL", "v18"):
+            b = serve.load_model(force=True)
+        self.assertEqual(b["kind"], "v18")
+        self.assertEqual(b["version"], "rb-v18-2026.11.25")
+        self.assertTrue(os.path.exists(os.path.join(paths.model_dir(), "real_bogus-rb-v18-2026.11.25.json")))
 
     def test_v1_still_selectable(self):
         with mock.patch.object(config, "ML_MODEL", "v1"):
@@ -49,18 +44,6 @@ class TestV18(unittest.TestCase):
         self.assertIsNotNone(b)
         self.assertNotEqual(b.get("kind"), "v18")
         self.assertEqual(b["version"], "rb-2026.11.13-1")
-
-    def test_model_page_and_metrics_describe_v18(self):
-        """/api/model and the metrics 'classifier' block read the card LATEST.json names."""
-        from spherexlens.eval import metrics
-        from spherexlens.routes import metrics as routes
-        card = routes.get_model()
-        self.assertEqual(card["version"], "rb-v18-2026.11.25")
-        self.assertIn("rb-v18-2026.11.25", card.get("model_card_markdown", ""))
-        block = metrics.classifier_block()
-        self.assertEqual(block["model_version"], "rb-v18-2026.11.25")
-        for k in ("precision", "recall", "pr_auc", "ci95", "confusion"):
-            self.assertIn(k, block)
 
     def test_bundle_is_numpy_only(self):
         self.assertTrue(_only_numpy(self.b), "the website must not need LightGBM to serve v18")

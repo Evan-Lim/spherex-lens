@@ -115,6 +115,39 @@ def pick_positions(valid, n, rng, min_sep, avoid=(), max_tries=2000):
     return chosen
 
 
+def smap_response(img1, img2, s1, s2, psf, stamp2, noise2, valid, seed, min_sep, avoid=(),
+                  zogy_fn=None, normalisation=None, n=10):
+    """Difference-map signal per unit injected flux, measured on THIS pair of co-adds.
+
+    Test sources of known flux are added to img2 at blank positions; the median rise of
+    S at them divided by that flux is the field's response k.  S is linear in the
+    injected flux, so flux = snr / k makes a planted source read "snr" in S itself, the
+    map the 6-sigma cut is applied to.  This makes S/N mean the same in every field,
+    which neither the formal noise ("psf") nor the image's own scatter ("empirical",
+    inflated by galaxy and star structure) achieves.  Returns k, or None.
+    """
+    rng = np.random.default_rng(seed)
+    norm2 = float(np.sqrt((stamp2 ** 2).sum()))
+    f0 = 100.0 * float(harness.scalar_noise(noise2)) / norm2      # bright enough to read cleanly
+    pos = pick_positions(valid, n, rng, min_sep, avoid)
+    if not pos or not np.isfinite(f0) or f0 <= 0:
+        return None
+    b = img2.copy()
+    for x, y in pos:
+        add_stamp(b, stamp2, x, y, f0)
+    _, S0 = harness.subtract(img1, img2, s1, s2, psf, zogy_fn=zogy_fn, normalisation=normalisation)
+    _, S1 = harness.subtract(img1, b, s1, s2, psf, zogy_fn=zogy_fn, normalisation=normalisation)
+    dS = S1 - S0
+    resp = []
+    for x, y in pos:
+        yi, xi = int(round(y)), int(round(x))
+        w = dS[max(yi - 1, 0):yi + 2, max(xi - 1, 0):xi + 2]
+        if np.isfinite(w).any():
+            resp.append(float(np.nanmax(w)))
+    k = float(np.median(resp)) / f0 if resp else None
+    return k if k and np.isfinite(k) and k > 0 else None
+
+
 def match_detection(detections, x, y, kind, tol=None):
     """
     The strongest detection of `kind` whose main lobe is within tol px of (x, y).
@@ -227,6 +260,21 @@ def run_strict_injection(img1, img2, noise1, noise2, psf=None, snr_grid=None,
         inj_n1 = matched_filter_noise(img1, stamp1, valid) / k
         inj_n2 = matched_filter_noise(img2, stamp2, valid) / k
         inj_mode = "psf"
+    smap_k = None
+    if snr_mode == "smap":
+        # flux = snr / k, written through flux_for_snr's "psf" formula
+        # (flux = snr * sigma / sqrt(sum P^2)) with sigma = sqrt(sum P^2) / k.
+        smap_k = smap_response(img1, img2, s1, s2, psf, stamp2, n2, valid,
+                               (config.ML_RANDOM_SEED if seed is None else seed) + 1,
+                               min_sep, avoid, zogy_fn, normalisation)
+        if smap_k is None:
+            snr_mode = "empirical"                  # no blank sky to calibrate on
+            k = float(np.sqrt((stamp ** 2).sum()))
+            inj_n1 = matched_filter_noise(img1, stamp1, valid) / k
+            inj_n2 = matched_filter_noise(img2, stamp2, valid) / k
+        else:
+            inj_n1 = inj_n2 = float(np.sqrt((stamp ** 2).sum())) / smap_k
+        inj_mode = "psf"
 
     cells = []
     for cat in categories:
@@ -267,29 +315,73 @@ def run_strict_injection(img1, img2, noise1, noise2, psf=None, snr_grid=None,
         if progress:
             progress({"completed": ci + 1, "total": len(cells), "snr": float(snr),
                       "mu": float(mu), "category": cat, "recovered": rec, "trials": n})
-    out = summarise(grid, psf, snr_mode, dt_years, sigma_thresh)
+    out = summarise(grid, psf, snr_mode, dt_years, sigma_thresh, pixscale)
     out["s_normalisation"] = normalisation or config.EVAL_S_NORMALISATION
+    if smap_k is not None:
+        out["smap_response"] = smap_k
     return out
 
 
-def summarise(grid, psf=None, snr_mode="psf", dt_years=None, sigma_thresh=None):
-    def agg(cells):
-        k = sum(c["n_recovered"] for c in cells)
-        n = sum(c["n"] for c in cells)
-        return {"recall": round(k / n, 4) if n else None, "n": n,
-                "n_recovered": k, "ci95": wilson(k, n)}
-    by_cat = {c: agg([g for g in grid if g["category"] == c])
+SNR_DEFINITIONS = {
+    "smap": "signal the planted source produces in the difference map S (calibrated per field)",
+    "psf": "PSF-matched single-epoch SNR of the injected flux change",
+    "empirical": "matched-filter SNR against the measured image noise",
+    "peak": "peak pixel / pixel noise",
+}
+
+
+def dipole_lobe_fraction(shift_px, fwhm_px):
+    """Peak of a mover's dipole in S relative to a static source of the same flux.
+
+    In the matched-filter map a point source is the PSF autocorrelation C (a Gaussian
+    of sigma*sqrt(2) for a Gaussian PSF); a mover is C(x) - C(x - d).  When d is small
+    the two lobes cancel and the peak falls roughly as d (0.61 d / sigma_C).
+    """
+    s = max(float(fwhm_px) / 2.3548, 1e-6) * math.sqrt(2.0)
+    u = float(shift_px) / s
+    t = np.linspace(-6.0, 6.0 + u, 2001)
+    return float(np.max(np.exp(-t ** 2 / 2) - np.exp(-(t - u) ** 2 / 2)))
+
+
+def cell_class(cell, dt_years, pixscale, fwhm_px, sigma_thresh):
+    """'below_threshold': planted weaker than the detection cut;
+    'below_resolution': a mover bright enough to see when static, but moving so little
+    between the visits that its two lobes cancel below the cut (snr x lobe fraction <
+    sigma) -- no detector can separate it at this brightness;  else 'findable'."""
+    if sigma_thresh and cell["snr"] < sigma_thresh:
+        return "below_threshold"
+    if cell["category"] == "mover" and dt_years and pixscale and fwhm_px and sigma_thresh:
+        shift = cell["mu"] * dt_years / pixscale
+        if cell["snr"] * dipole_lobe_fraction(shift, fwhm_px) < sigma_thresh:
+            return "below_resolution"
+    return "findable"
+
+
+def _agg(cells):
+    k = sum(c["n_recovered"] for c in cells)
+    n = sum(c["n"] for c in cells)
+    return {"recall": round(k / n, 4) if n else None, "n": n,
+            "n_recovered": k, "ci95": wilson(k, n)}
+
+
+def summarise(grid, psf=None, snr_mode="psf", dt_years=None, sigma_thresh=None, pixscale=None):
+    fwhm = float((psf or {}).get("fwhm_px", 2.3548 * config.PSF_SIGMA_PX_FALLBACK))
+    sig = sigma_thresh or config.DETECTION_SIGMA
+    for g in grid:
+        if "class" not in g:
+            g["class"] = cell_class(g, dt_years, pixscale or config.PIXSCALE_ARCSEC, fwhm, sig)
+    by_cat = {c: _agg([g for g in grid if g["category"] == c])
               for c in sorted({g["category"] for g in grid})}
-    overall = agg(grid)
+    by_class = {c: _agg([g for g in grid if g["class"] == c])
+                for c in ("findable", "below_resolution", "below_threshold")}
+    overall = _agg(grid)
     return {
         "recall_overall": overall["recall"], "overall": overall,
+        "recall_findable": by_class["findable"]["recall"], "by_class": by_class,
         "by_category": by_cat, "grid": grid,
         "psf_model": (psf or {}).get("model", "gaussian"),
-        "psf_fwhm_px": round(float((psf or {}).get("fwhm_px", 2.3548 * config.PSF_SIGMA_PX_FALLBACK)), 3),
-        "snr_definition": ("PSF-matched single-epoch SNR of the injected flux change"
-                           if snr_mode == "psf" else
-                           "matched-filter SNR against the measured image noise"
-                           if snr_mode == "empirical" else "peak pixel / pixel noise"),
+        "psf_fwhm_px": round(fwhm, 3),
+        "snr_definition": SNR_DEFINITIONS.get(snr_mode, snr_mode),
         "match": f"kind-correct detection within {config.EVAL_MATCH_TOLERANCE_PX} px",
         "dt_years": dt_years, "sigma_thresh": sigma_thresh,
     }
@@ -316,6 +408,21 @@ def merge(results):
         grid.append(c)
     grid.sort(key=lambda c: (c["category"], c["snr"], c["mu"]))
     out = summarise(grid)
+    # findable / below-resolution depends on each field's own visit gap and PSF, so the
+    # pooled split adds up the per-field splits instead of re-classifying the pooled grid
+    pooled = {}
+    for r in results:
+        for cls, a in ((r or {}).get("by_class") or {}).items():
+            p = pooled.setdefault(cls, [0, 0])
+            p[0] += a.get("n_recovered") or 0
+            p[1] += a.get("n") or 0
+    if pooled:
+        out["by_class"] = {c: {"recall": round(k / n, 4) if n else None, "n": n,
+                               "n_recovered": k, "ci95": wilson(k, n)}
+                           for c, (k, n) in pooled.items()}
+        out["recall_findable"] = out["by_class"].get("findable", {}).get("recall")
+    for g in out["grid"]:
+        g.pop("class", None)                       # meaningless once fields are pooled
     out["psf_model"] = "+".join(sorted(m for m in psf_models if m)) or "gaussian"
     out["psf_fwhm_px"] = None
     out["n_fields"] = sum(1 for r in results if r)

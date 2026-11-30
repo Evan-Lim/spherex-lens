@@ -10,7 +10,7 @@
 //    the refresh trigger and status, the snapshot index -- goes to the network
 //    untouched and is never stored.
 
-const SHELL_CACHE = 'spx-shell-v20';
+const SHELL_CACHE = 'spx-shell-v22';
 const DATA_CACHE = 'spx-data-v1';
 const META_URL = '/__spx/meta';
 const SHELL_TIMEOUT_MS = 4000;
@@ -175,7 +175,11 @@ async function handleData(event, kind, target) {
 async function handleShell(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await withTimeout(fetch(request), SHELL_TIMEOUT_MS);
+    // Revalidate with the server every time (a cheap 304 when unchanged): the server sends
+    // no Cache-Control, so a plain fetch could take a heuristically "fresh" but outdated
+    // style.css or app.js from the browser's HTTP cache after a deploy.
+    const fresh = request.mode === 'navigate' ? request : new Request(request, { cache: 'no-cache' });
+    const response = await withTimeout(fetch(fresh), SHELL_TIMEOUT_MS);
     if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {

@@ -2993,3 +2993,61 @@ dialog.modal::backdrop {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Model check next to the catalogue sorting (shadow / filter mode, spherexlens/ml/serve.model_check) */
+.model-check { font-weight: 600; }
+.model-check-agrees { color: var(--md-success); }
+.model-check-disagrees { color: var(--md-error); }
+.model-check-may_be_real { color: var(--amber); }
+
+/* ---- Accuracy page (static/app.js openAccuracy): tiles, charts, tables, heat maps ---- */
+.accuracy-body { overflow-x: hidden; }
+.accuracy-body h3 { margin: 24px 0 10px; font-size: 15px; font-weight: 600; color: var(--md-on-surface); }
+.acc-lead { margin: 0 0 6px; max-width: 72ch; font-size: 14px; line-height: 1.5; color: var(--md-on-surface); }
+.accuracy-body p.mono { font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.acc-note { margin: 0 0 12px; max-width: 80ch; font-size: 13px; line-height: 1.5; color: var(--md-on-surface-variant); }
+.acc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.acc-tile {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  padding: 14px 16px; border: 1px solid var(--md-outline-variant); border-radius: var(--radius-md);
+  background: var(--md-surface-container);
+}
+.tile-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--md-on-surface-muted); }
+.tile-value { font-size: 28px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--md-on-surface); }
+.tile-ci { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--md-on-surface-muted); }
+.tile-line { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--md-on-surface-variant); overflow-wrap: anywhere; }
+.acc-charts, .acc-tables, .heat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 16px; align-items: start;
+}
+.acc-chart, .acc-tables > table, .heat-wrap {
+  min-width: 0; margin: 0; padding: 14px 16px; border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-md); background: var(--md-surface-container);
+}
+.acc-chart figcaption { margin-bottom: 8px; font-size: 13.5px; font-weight: 600; color: var(--md-on-surface); }
+.acc-chart canvas { display: block; width: 100%; max-width: 100%; height: auto; }
+.accuracy-body .chart-summary { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--md-on-surface-variant); overflow-wrap: anywhere; }
+.acc-tables > table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.acc-tables caption, .heat-table caption {
+  caption-side: top; padding: 0 0 10px; text-align: left; font-size: 13.5px; font-weight: 600; color: var(--md-on-surface);
+}
+.acc-tables th, .acc-tables td { padding: 9px 12px; border-bottom: 1px solid var(--md-outline-variant); }
+.acc-tables tr:last-child th, .acc-tables tr:last-child td { border-bottom: 0; }
+.acc-tables th { font-weight: 500; text-align: left; color: var(--md-on-surface-muted); }
+.acc-tables thead th { text-align: right; }
+.acc-tables td { text-align: right; color: var(--md-on-surface); font-family: var(--font-mono); }
+.acc-tables .kv-table th { width: auto; white-space: normal; }
+.conf-table td.conf-ok { color: var(--md-success); font-weight: 600; }
+.conf-table td.conf-bad { color: var(--md-error); font-weight: 600; }
+.heat-wrap { overflow-x: auto; }
+.heat-table { border-collapse: separate; border-spacing: 4px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.heat-table th { padding: 4px 6px; font-weight: 500; white-space: nowrap; color: var(--md-on-surface-muted); }
+.heat-table thead th { text-align: center; }
+.heat-table th[scope="row"] { text-align: right; padding-right: 10px; }
+.heat-table td { min-width: 3.4em; padding: 8px 6px; border-radius: var(--radius-xs); text-align: center; font-weight: 600; }
+.heat-table td.heat-na { color: var(--md-on-surface-muted); background: var(--md-surface-high); }
+.accuracy-body .model-card { min-width: 0; }
+.accuracy-body .model-card > div { min-width: 0; }
+.accuracy-body .model-card dd { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.acc-tiles-wide { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+.accuracy-body .heat-grid { grid-template-columns: 1fr; }
+.heat-table { width: 100%; max-width: 760px; }

@@ -532,14 +532,25 @@ def download_spherex_cutouts(ra, dec, radius_deg=None, collection=config.SPHEREX
 
     paths = []
     epochs = []
+    lim = config.MATCH_WAVELENGTH_MAX_DLNLAM
     for epoch, candidates in slots:
-        ordered = sorted(
-            candidates,
-            key=lambda r: _separation_deg(ra, dec,
-                                          float(r.get("s_ra", ra)),
-                                          float(r.get("s_dec", dec))))
+        def centre(r):
+            return _separation_deg(ra, dec, float(r.get("s_ra", ra)), float(r.get("s_dec", dec)))
+        if any("_dlnlam" in r for r in candidates):
+            # Wavelength-matched slot (spherexlens.ingest.lvf): exposures within the limit
+            # first (closest to the footprint centre among them), then the rest by
+            # wavelength.  Re-sorting everything by centre distance used to undo the
+            # matching, so most fields compared different wavelengths (audit P4).
+            good = sorted([r for r in candidates if r.get("_dlnlam", np.inf) <= lim], key=centre)
+            rest = sorted([r for r in candidates if r.get("_dlnlam", np.inf) > lim],
+                          key=lambda r: r.get("_dlnlam", np.inf))
+            ordered = good + rest
+        else:
+            ordered = sorted(candidates, key=centre)
         kept = 0
         for row in ordered:
+            if kept and row.get("_dlnlam", 0.0) > lim:
+                break                # extra exposures must match; only a slot's first may not
             fname = download_cutout(row, ra, dec, size_deg=size_deg,
                                     overwrite=overwrite)
             if not fname:
@@ -547,8 +558,11 @@ def download_spherex_cutouts(ra, dec, radius_deg=None, collection=config.SPHEREX
             ok, reason = validate_cutout(fname, ra, dec)
             band = row.get("energy_bandpassname", "?")
             if ok:
+                dl = row.get("_dlnlam")
+                note = ("" if dl is None else
+                        f", d ln lambda {dl:.4f}" + (" OVER LIMIT (best available)" if dl > lim else ""))
                 print(f"    accepted epoch {epoch} {band} "
-                      f"({os.path.basename(fname)})")
+                      f"({os.path.basename(fname)}{note})")
                 paths.append(fname)
                 epochs.append(epoch)
                 kept += 1
@@ -898,6 +912,20 @@ def download_catalogs(ra, dec, radius_arcmin=15, strict=False):
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+def _cached_catalogs(name):
+    """(catalogues, snapshot id) already in the cache for `name`, or empty lists and None."""
+    empty = {"gaia": [], "wise": [], "vsx": []}
+    try:
+        with open(os.path.join(CACHE, f"{name}_meta.json")) as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        return empty, None
+    cats = old.get("catalogs")
+    if isinstance(cats, dict) and any(cats.values()):
+        return cats, old.get("catalog_snapshot_id")
+    return empty, None
+
+
 def ingest_target(name, collection=config.SPHEREX_COLLECTION, radius_deg=None,
                   size_deg=0.2, bands=DEFAULT_BANDS, epoch_mode="all",
                   overwrite=False, skip_catalogs=False, rows=None,
@@ -925,10 +953,14 @@ def ingest_target(name, collection=config.SPHEREX_COLLECTION, radius_deg=None,
         rows=rows,
         keep_per_slot=keep_per_slot,
     )
+    kept_snapshot = None
     if catalogs is not None:
         cats = catalogs
     elif skip_catalogs:
-        cats = {"gaia": [], "wise": [], "vsx": []}
+        # Skipping the catalogue download must not erase catalogues already in the
+        # cache: a re-ingest of images with --skip-catalogs once replaced every
+        # field's Gaia/WISE/VSX lists with empty ones.
+        cats, kept_snapshot = _cached_catalogs(name)
     else:
         cats = download_catalogs(
             meta["ra"], meta["dec"], strict=strict_catalogs)
@@ -953,7 +985,9 @@ def ingest_target(name, collection=config.SPHEREX_COLLECTION, radius_deg=None,
         "sia2_rows": n_rows,
         "n_epochs": n_epochs,
     }
-    if os.environ.get("SPHEREX_CATALOG_PARQUET", "true").lower() != "false":
+    if kept_snapshot:
+        record["catalog_snapshot_id"] = kept_snapshot     # same catalogues, same snapshot
+    elif os.environ.get("SPHEREX_CATALOG_PARQUET", "true").lower() != "false":
         try:        # versioned Parquet copy (additive: JSON stays the source)
             from spherexlens.ingest.store import snapshot_meta
             snapshot_meta(record, {"gaia": {"release": "DR3"}})

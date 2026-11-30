@@ -343,6 +343,9 @@ def score_exposures(entries, quality_min=None):
         vals = [v for v in vals if v is not None and np.isfinite(v)]
         return float(np.median(vals)) if vals else None
 
+    by_band_noise = {b: med([g["metrics"].get("noise_ratio") for g in grp])
+                     for b, grp in by_band.items()}
+    band_ref = str(getattr(config, "EQ_NOISE_REFERENCE", "epoch")).lower() == "band"
     for ep, group in by_epoch.items():
         noise_med = med([g["metrics"].get("noise_ratio") for g in group])
         for e in group:
@@ -353,7 +356,12 @@ def score_exposures(entries, quality_min=None):
             reasons.append(f"flagged {100 * ff:.0f}%")
             nr = m.get("noise_ratio")
             rel = None
-            if nr is not None:
+            bmed = by_band_noise.get(e.get("band"))
+            if nr is not None and band_ref and bmed:
+                # same detector, same sky: star crowding cancels (config.EQ_NOISE_REFERENCE)
+                rel = nr / bmed
+                reasons.append(f"noise {nr:.2f}x expected ({rel:.2f}x same-detector median)")
+            elif nr is not None:
                 rel = max(nr / noise_med if noise_med else 1.0,
                           nr / config.EQ_NOISE_ABS_REF)
                 reasons.append(f"noise {nr:.2f}x expected ({nr / noise_med:.2f}x epoch median)"

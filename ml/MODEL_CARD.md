@@ -1,42 +1,61 @@
-# Model card: SPHEREx-Lens real/bogus model `rb-v18-2026.11.25` (default)
+# Model card: SPHEREx-Lens real/bogus model `rb-v19-2026.11.30` (default)
 
-Generated 2026-11-25 by pipeline 2.0.0-dev (config 56d16c0f08c5). Full history v1-v18: `docs/ml-report-v1-v18.html`.
+Generated 2026-11-30. Report: `docs/ml-report-v19.html`; history v1-v18: `docs/ml-report-v1-v18.html`.
 
 ## Intended use
-Ranks detections in the difference of two epoch co-adds by how likely they are real astrophysical changes (moving objects, variable stars) rather than artefacts. It is a *ranking aid*: it never changes the rule-based KNOWN/CANDIDATE verdict, and a low score is not grounds to discard a detection without looking.
+Ranks detections in the difference of two epoch co-adds by how likely they are real astrophysical changes (variable stars, movers) rather than artefacts. It is a *ranking aid*: it never changes the rule-based KNOWN/CANDIDATE verdict, and a low score is not grounds to discard a detection without looking.
 
-Each scored detection gets a **tier**: `candidate` (score >= 0.5), `review` (0.2-0.5, sent to the vote queue) or `low`.
+Each scored detection gets a **tier**: `candidate` (score >= 0.755, the cut chosen on training data for at most 0.3 fake detections per field), `review` (0.5-0.755, sent to the vote queue) or `low`.
 
 ## Model
-Three LightGBM "experts" (all examples / movers / brightness changes) and a small "judge" averaged over 5 seeds, which sees the experts' opinions plus 61 numbers per detection: 16 production features, 7 stamp numbers, 6 residual shapes, 7 brightness-vs-shift numbers, 10 field-context numbers, 9 colour numbers and 6 missing-value flags. The trees are exported to plain NumPy arrays, so the website needs no LightGBM. Serving code: `spherexlens/ml/v18.py` + `spherexlens/ml/imagefeat.py`; it reproduces the training features and scores exactly (tests/test_ml_v18.py).
+Same family as v18: three LightGBM "experts" (all examples / movers / brightness changes) and a small "judge" averaged over 5 seeds, exported to plain NumPy arrays (the website needs no LightGBM). Inputs: v18's 61 numbers, 11 v19 numbers (wavelength mismatch at the detection, local noise, mover shape, bright-star halo) and 6 red/blue stack numbers (S in the all / blue D1-D3 / red D4-D6 stacks, which stack found it, red-blue contrast); 72 of the 78 are used (sky position, crowding and star colour are left out because they act as shortcuts). Serving code: `spherexlens/ml/v19.py` + `v18.py` + `imagefeat.py` + `spherexlens/stacks.py`; it reproduces the training scores exactly (`tests/test_ml_v19.py`; max difference 0.0 on 83,919 locked-test rows and through the website's own scoring path).
 
-## Data
-- **Real sky:** SPHEREx DR1 + QR3 (surveys 1-4), 42 sky patches, compared at matched wavelength in multi-detector epoch co-adds (as the website builds them). 281 real brightness changes of 77 catalogued stars (VSX / Gaia / ASAS-SN / OGLE; change >= 10% at >= 3 sigma), 342 real non-changing stars (steady Gaia stars and catalogued variables that did not change). Each star is weighted equally (1/sqrt(rows per star)).
-- **Simulated:** 84,354 rows: injected sources, null tests, star variability, star movers, asteroid-like movers and fake movers.
+**Needs `DETECTION_STACKS = "all,blue,red"`** (the default since v19).
 
-## Validation (every number from sky the model never trained on)
-Split: nested leave-patches-out (GroupKFold(6) by patch, inner GroupKFold(3)).
+## Data (real sky only)
+- **1,296 SPHEREx DR1 + QR3 fields + 42 earlier patches**, each run through the website's own path (wavelength-matched multi-detector co-adds, all / blue / red stacks). Fields chosen for long-period variables, RR Lyrae, eclipsing binaries, Cepheids, young stars, globular clusters, blazars and random sky.
+- **Labels:** catalogued variables (VSX, Gaia DR3, ASAS-SN, OGLE) that changed by >= 10% at >= 3 sigma = changed; steady Gaia stars and quiet catalogued variables = not changed; 34,148 real training rows.
+- **Independent check with ATLAS** forced photometry: 112 "changed" labels ATLAS contradicts and 9 "steady" labels it confirms as changed were dropped. ATLAS's "confirmed" rule (|z| >= 4, change >= 20%) was set on 300 steady check stars, where it is wrong 0.9% of the time.
+- **False alarms:** 84,211 detections from split-visit null tests on real images (one visit split in two halves; anything found is an artefact).
+- **No planted changes and no simulations.** Steady stars are re-weighted so that "bright saturated star" alone does not mean "changed".
 
-| test | result |
-|---|---|
-| real changing stars, ranking (AUC) | 0.989 |
-| real changing stars caught at 0.5 | 259/281 = 92.2% |
-| real non-changing stars flagged at 0.5 | 8/342 = 2.3% |
-| precision / recall / PR-AUC at 0.5 | 0.970 / 0.922 / 0.990 (patch-bootstrap 95%: 0.90-0.99 / 0.70-0.97 / 0.93-1.00) |
-| real-sky asteroid exam (co-add), caught at 0.5 | 61/65, with 0/76 steady stars flagged |
-| simulated asteroids caught / simulated glitches passed | 92.2% / 3.3% |
-| same-brightness check (AUC within brightness bins) | 0.91-0.995 |
+## Validation
+Locked test: 245 fields (20% of every kind), chosen before any training and never used for training, tuning or choosing the cut.
+
+| on the locked test | v18 | **v19** |
+|---|---|---|
+| catalogued changes found (stars) | 116/160 (73%) | **122/160 (76%)** |
+| same, at v18's false-flag level | 116/160 (73%) | **135/160 (84%)** |
+| steady stars flagged | 404/5149 (7.8%) | **86/5149 (1.7%)** |
+| fake detections per field (split-visit null test) | 4.87 | **0.36** |
+| AUC | 0.863 | **0.910** |
+| precision / recall / PR-AUC (7,875 rows) | 0.30 / 0.72 / 0.55 | **0.71 / 0.81 / 0.85** |
+| later data, trained on earlier data only (time split) | 467/635 | **543/635** (0.9 points below training on all times) |
+
+v19 95% intervals (bootstrap over fields): precision 0.64-0.77, recall 0.74-0.87, PR-AUC 0.79-0.90. On real stars the top score band (0.9-1.0) is 88% real.
 
 ## Limitations
-- Tested on archived SPHEREx data only: **not yet on live data and not by independent reviewers**.
-- Variable-star positives are narrow: 86% are in the Large Magellanic Cloud, mostly red giants; only 6 pulsating and 11 eclipsing examples; only 12 non-changing stars as faint as G 15.5-17.
-- Catalogued-but-quiet variables score slightly higher than ordinary steady stars (AUC 0.62, ideal 0.5): the model still partly recognises "variable-type star".
-- v18's separate single-exposure asteroid model (trained on 1,254 real asteroids) is **not** served: the website compares multi-detector co-adds, not single exposures.
-- Retrain when the detection pipeline or co-add method changes.
+- Tested on archived SPHEREx data only, not yet on live data or by independent reviewers.
+- Finds clear changes well; misses more of the subtle ones (changes on normal unsaturated stars, RR Lyrae, young stars) and finds few uncatalogued changes.
+- Some kinds have few test stars (RR Lyrae 20, young stars 26, normal stars 35; no globular-cluster or blazar changes in the locked test).
+- Scores rank; they are not calibrated probabilities once artefacts are included.
+- Retrain when the detection pipeline, co-add method or stack setting changes.
 
-Artefacts: `ml/models/real_bogus-rb-v18-2026.11.25.joblib` + `.json` (named by `ml/models/LATEST.json`).
+## Future work (goals for v20)
+Measured on the locked fields:
+- catalogued changes found >= 90% at the strict setting (v19: 76%);
+- changes on normal stars >= 60% (v19: 49%); medium-strength ones (S/N 10-50) >= 50% (v19: 2/12);
+- RR Lyrae >= 75% (v19: 50%), young stars >= 60% (v19: 50%);
+- uncatalogued changes >= 35% (v19: 16%), with at least 50 ATLAS-confirmed ones in the test;
+- globular-cluster and blazar changes measurable (>= 10-30 test stars per group);
+- calibrated scores (every score band within +-10%); fake detections <= 0.3 per field on the test (v19: 0.36).
+
+Artefacts: `ml/models/real_bogus-rb-v19-2026.11.30.joblib` + `.json` (named by `ml/models/LATEST.json`). Training code: `spherex-ml/v19/train21` (`train22.py`, `export27.py`).
 
 ---
+
+## Previous model: `rb-v18-2026.11.25` (v18)
+Still available with `SPHEREX_ML_MODEL=v18`; its own card is `ml/models/real_bogus-rb-v18-2026.11.25.json`. 61 inputs, trained on 281 real changes of 77 catalogued stars (86% in the LMC) and 342 steady stars from 42 patches plus 84,354 simulated rows. Its leave-patches-out numbers (AUC 0.989, 259/281 caught) were measured on its own small exam; on v19's 245 locked fields it finds 73% of catalogued changes and flags 7.8% of steady stars.
 
 ## Previous model: `rb-2026.11.13-1` (v1)
 Still available with `SPHEREX_ML_MODEL=v1`; its own card is `ml/models/real_bogus-rb-2026.11.13-1.json`.

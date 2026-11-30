@@ -71,7 +71,8 @@ def evaluate_field(field, opts, sink=None, sigma=None):
     dets = ctx["detections"]
     nm = ctx["noise_maps"]
     valid = harness.valid_mask([nm[ea], nm[eb]], ctx["excluded"],
-                               margin=config.EVAL_EDGE_MARGIN_PX)
+                               margin=config.EVAL_EDGE_MARGIN_PX,
+                               max_excluded=int(config.EVAL_MAX_EXCLUDED_FRAC * (ctx.get("n_bands") or 0)))
     if ctx.get("edge_map") is not None:        # footprint edges (step2 extras)
         from scipy.ndimage import binary_dilation
         edge = np.asarray(ctx["edge_map"]) > 0
@@ -100,7 +101,9 @@ def evaluate_field(field, opts, sink=None, sigma=None):
 
     key = answer_key.build_answer_key(field["catalogs"], field["epoch_mjd"].get(ea),
                                       field["epoch_mjd"].get(eb), field["wcs"],
-                                      field["npix"], valid)
+                                      field["npix"], valid,
+                                      target=(field.get("meta") or {}).get("meta"),
+                                      field=name)
     asteroids = [d for d in dets if (d.get("asteroid") or {}).get("status") == "match"]
     out["answer_key"] = answer_key.score(key, dets, asteroids)
     out["answer_key_items"] = [{k: v for k, v in o.items() if k != "_match"} for o in key]
@@ -144,10 +147,11 @@ def classifier_block():
     if not m:
         return None
     keep = ("precision", "recall", "f1", "pr_auc", "ci95", "pr_curve", "calibration",
-            "confusion", "n", "n_real", "n_fields")
+            "confusion", "n", "n_real", "n_fields", "by_region")
     block = {k: m[k] for k in keep if k in m}
     block["split"] = card.get("split", "GroupKFold by field + held-out fields")
     block["model_version"] = card.get("version")
+    block["measured_utc"] = card.get("generated_utc")      # the model's held-out test, not this eval run
     met = card.get("metrics", {})
     if met.get("heldout_by_kind"):
         block["heldout_by_kind"] = met["heldout_by_kind"]
@@ -179,20 +183,29 @@ def build_metrics(field_results, opts, threshold_choice=None, bh=None):
         if bh:
             m["threshold"]["bh_fdr"] = bh
     else:
-        m["threshold"] = {"sigma": None, "false_alarms_per_field": None,
-                          "method": "not enough null-test data", "bh_fdr": bh}
+        # No sigma on the grid keeps RAW null peaks (mostly bright-star leftovers) under the
+        # target, so record the threshold actually in use rather than none at all.
+        m["threshold"] = {"sigma": config.DETECTION_SIGMA, "false_alarms_per_field": None,
+                          "method": "the pipeline setting, checked with the fake-candidate rate; "
+                                    "empty sky has too many raw blobs near stars for an automatic choice",
+                          "bh_fdr": bh}
     m["null_test"] = null_block
     if inj:
         m["injection"] = {"recall_overall": inj["recall_overall"],
                           "ci95": inj["overall"]["ci95"], "n": inj["overall"]["n"],
+                          "recall_findable": inj.get("recall_findable"),
+                          "by_class": inj.get("by_class"),
                           "by_category": inj["by_category"],
                           "grid": [{k: g[k] for k in ("snr", "mu", "category", "recall", "n",
                                                       "n_recovered", "ci95")}
                                    for g in inj["grid"]],
                           "n_fields": inj.get("n_fields"),
                           "psf_model": inj.get("psf_model"),
-                          "snr_definition": ("matched-filter SNR of the injected flux change against the "
-                                             "noise measured on each co-add (config.EVAL_SNR_MODE)"),
+                          "snr_definition": injection.SNR_DEFINITIONS.get(config.EVAL_SNR_MODE,
+                                                                          config.EVAL_SNR_MODE),
+                          "classes": "findable = planted at or above the detection cut and, for movers, "
+                                     "moving at least one PSF FWHM between the visits; below_resolution = "
+                                     "movers SPHEREx cannot separate; below_threshold = planted under the cut",
                           "match": f"kind-correct detection within "
                                    f"{config.EVAL_MATCH_TOLERANCE_PX} px"}
     else:
@@ -217,12 +230,14 @@ def build_metrics(field_results, opts, threshold_choice=None, bh=None):
     clf = classifier_block()
     if clf:
         m["classifier"] = clf
+        m["pipeline"]["model_version"] = clf.get("model_version")   # shown in the accuracy header
     m["fields"] = [{k: v for k, v in r.items()
                     if k not in ("null", "injection", "bh_maps", "answer_key_items")}
                    for r in field_results]
     for r, fr in zip(field_results, m["fields"]):
         if r.get("injection"):
             fr["injection_recall"] = r["injection"]["recall_overall"]
+            fr["injection_recall_findable"] = r["injection"].get("recall_findable")
             fr["injection_n"] = r["injection"]["overall"]["n"]
     return m
 
