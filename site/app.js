@@ -1501,7 +1501,13 @@ function renderMapHint(text) {
   if (!el) return;
   const raw = String(text ?? '');
   el.dataset.text = raw;
-  const clean = (b) => (b ? b.textContent.replace(/\s+/g, ' ').trim() : '');
+  const clean = (b) => {
+    if (!b) return '';
+    // Layer buttons carry an expert and a plain label; use the one on screen.
+    const mode = document.body.dataset.uimode === 'expert' ? 'expert' : 'public';
+    const lbl = b.querySelector(`.lbl-${mode}`);
+    return (lbl || b).textContent.replace(/\s+/g, ' ').trim();
+  };
   const viewBtn = document.querySelector('#view-switch .seg.active');
   const isField = !viewBtn || viewBtn.dataset.view === 'field';
   const tagText = isField
@@ -2330,6 +2336,7 @@ function selectDetection(index) {
     state.focus = { ra: det.ra, dec: det.dec, label: det.kind || 'detection' };
   }
   renderVerdict(det || null);
+  syncDetStripSelection();
   document.querySelectorAll('#detections-body tr').forEach((tr) => {
     const rowIdx = parseInt(tr.dataset.index, 10);
     tr.classList.toggle('selected', rowIdx === index);
@@ -2459,13 +2466,24 @@ const REASON_TAGS = [
   [/unmasked|bands dropped/i, 'MASK', 'vf-mute'],
 ];
 
+// Public mode shows a plain word instead of the expert tag.
+const PLAIN_FLAG_TAG = {
+  'STATIC ANOMALY': 'Changed', UNMATCHED: 'No match', 'VSX VARIABLE': 'Known variable',
+  'GAIA VARIABLE': 'Known variable', 'PROPER MOTION': 'Moves', 'NEOWISE VAR': 'Varied before',
+  'NEOWISE STABLE': 'Steady before', SATURATED: 'Too bright', 'MOVER SAT.': 'Too bright',
+  'WISE IGNORED': 'Match skipped', ASTROMETRY: 'Position', 'CHANCE ALIGN': 'Chance overlap',
+  'BRIGHT STAR': 'Bright star', MASK: 'Masked pixels', NOTE: 'Note',
+};
+
 function formatVerdictFlag(reason) {
   const rule = REASON_TAGS.find(([re]) => re.test(reason));
   const [, tag, cls] = rule || [null, 'NOTE', 'vf-mute'];
+  const plainTag = PLAIN_FLAG_TAG[tag] || tag;
   const cleaned = String(reason)
     .replace(/\s*--\s*/g, ' \u2014 ')
     .replace(/^catalogued as non-variable, non-moving/i, 'non-variable, non-moving entry');
-  return `<div class="verdict-flag"><span class="vf-tag ${cls}">${tag}</span>` +
+  return `<div class="verdict-flag"><span class="vf-tag ${cls}"><span class="lbl-expert">${tag}</span>` +
+    `<span class="lbl-public">${fmt.escape(plainTag)}</span></span>` +
     `<span class="vf-text">${fmt.escape(cleaned)}</span></div>`;
 }
 
@@ -2483,6 +2501,7 @@ function renderVerdict(det) {
     '<button type="button" class="btn btn-secondary vet-open" data-vet-open>Open vetting card</button></div>';
   html += `<p class="plain-verdict public-only">${fmt.escape(plainVerdict(det))}</p>`;
   html += verdictScoreStrip(det);
+  html += renderInspectorWatchBlock(det);
   let rows = '';
   const line = (label, detail, num = '') => {
     rows += `<tr><th><span class="v-pill">${label}</span></th>` +
@@ -2557,9 +2576,13 @@ function renderVerdict(det) {
   }
   line('Position', 'ICRS (RA, Dec)', `${fmt.num(det.ra, 5)}, ${fmt.num(det.dec, 5)}`);
   line('Detection', `${fmt.escape(kindLabel(det.kind))} \u00b7 conf ${fmt.escape(det.confidence || '--')}`, `${fmt.num(det.snr, 1)}\u03c3`);
-  html += `<table class="kv-table verdict-table"><tbody>${rows}</tbody></table>`;
-  html += renderInspectorWatchBlock(det);
+  const measOpen = document.body.dataset.uimode === 'expert' || state.measurementsOpen;
+  html += `<details class="measure-details"${measOpen ? ' open' : ''}>` +
+    '<summary>Measurements</summary>' +
+    `<table class="kv-table verdict-table"><tbody>${rows}</tbody></table></details>`;
   box.innerHTML = html;
+  const meas = box.querySelector('.measure-details');
+  if (meas) meas.addEventListener('toggle', () => { state.measurementsOpen = meas.open; });
   const openBtn = box.querySelector('[data-vet-open]');
   if (openBtn) {
     openBtn.addEventListener('click', () => {
@@ -2615,15 +2638,15 @@ function renderTable(dets) {
     const selectedCls = origIdx === state.selected ? ' class="selected"' : '';
     return `<tr data-index="${origIdx}"${selectedCls}>
       <td class="col-star"><button type="button" class="star-btn${starred ? ' starred' : ''}" data-watch-idx="${origIdx}" aria-pressed="${starred}" title="${starred ? 'Remove from Watchlist' : 'Pin to Watchlist (W)'}">${starred ? '\u2605' : '\u2606'}</button></td>
-      <td>${fmt.num(d.ra, 4)}</td>
-      <td>${fmt.num(d.dec, 4)}</td>
-      <td>${fmt.num(d.snr, 1)}</td>
-      <td>${kBadge}</td>
       <td>${vBadge}</td>
+      <td class="num">${fmt.num(d.snr, 1)}</td>
+      <td>${kBadge}</td>
       <td>${fmt.escape(match)}</td>
       <td>${mu}</td>
       <td class="expert-only">${ml}</td>
       <td class="expert-only">${ev}</td>
+      <td class="num">${fmt.num(d.ra, 4)}</td>
+      <td class="num">${fmt.num(d.dec, 4)}</td>
       <td><button type="button" class="row-btn" data-vet="${origIdx}"
         aria-label="Vet detection ${origIdx + 1}: ${fmt.escape(kindLabel(d.kind))} at ${fmt.num(d.snr, 1)} sigma">Vet</button></td>
     </tr>`;
@@ -3290,6 +3313,7 @@ async function runPipeline(preloadedData = null, preloadedElapsed = null,
       state.data = null;
       state.offscreen = {};
       draw();
+      updateMapEmpty();
       hide('map-loader');
       return false;
     }
@@ -3333,6 +3357,8 @@ async function runPipeline(preloadedData = null, preloadedElapsed = null,
     safe('cards', () => renderCards(data));
     safe('stats', () => renderStats(data));
     safe('detections', () => renderTable(data.detections));
+    safe('detection-strip', () => renderDetStrip(data));
+    updateMapEmpty();
     safe('pairs', () => renderPairs(data));
     safe('catalogue', () => renderObjects(data));
     safe('charts', () => renderCharts(data));
@@ -3467,6 +3493,7 @@ async function runPipeline(preloadedData = null, preloadedElapsed = null,
     state.data = null;
     state.offscreen = {};
     draw();
+    updateMapEmpty();
     return false;
   } finally {
     progress.stop();
@@ -4260,6 +4287,15 @@ function applyMode(mode) {
     b.setAttribute('aria-pressed', String(on));
   });
   lsSet(MODE_KEY, m);
+  const cat = $('tog-cat');
+  if (cat && !state.catalogToggleTouched) {
+    cat.checked = m === 'expert';
+    state.overlays.catalog = cat.checked;
+    if (state.data) draw();
+  }
+  if (state.data && state.selected >= 0) renderVerdict(state.data.detections[state.selected] || null);
+  const hint = $('map-hint');
+  if (hint && hint.dataset.text !== undefined) renderMapHint(hint.dataset.text);
   if (m === 'expert') {
     const win = $('win-classify');
     if (win) closeToolWindow(win);
@@ -6240,7 +6276,11 @@ function attachUiEvents() {
   }
 
   $('tog-grid').addEventListener('change', (e) => { state.overlays.grid = e.target.checked; draw(); });
-  $('tog-cat').addEventListener('change', (e) => { state.overlays.catalog = e.target.checked; draw(); });
+  $('tog-cat').addEventListener('change', (e) => {
+    state.catalogToggleTouched = true;
+    state.overlays.catalog = e.target.checked;
+    draw();
+  });
   $('tog-det').addEventListener('change', (e) => { state.overlays.detections = e.target.checked; draw(); });
 
   $('zoom-in').addEventListener('click', () => {
@@ -6263,7 +6303,151 @@ function attachUiEvents() {
   });
 }
 
+// ------------------------------------------- detection strip + empty state
+
+// Needs-a-look categories come first in the strip, then by significance.
+const STRIP_RANK = {
+  CANDIDATE: 0, POSSIBLE_UNKNOWN_ASTEROID: 1, KNOWN_STATIC_CHANGED: 2,
+  KNOWN_VARIABLE: 3, KNOWN_MOVER: 4, KNOWN_ASTEROID: 5,
+  BRIGHT_STAR_ARTEFACT: 6, MASK_ARTEFACT: 7,
+};
+const STRIP_LABEL = {
+  CANDIDATE: 'Unmatched', POSSIBLE_UNKNOWN_ASTEROID: 'New asteroid?',
+  KNOWN_STATIC_CHANGED: 'Changed star', KNOWN_VARIABLE: 'Variable star',
+  KNOWN_MOVER: 'Moving star', KNOWN_ASTEROID: 'Known asteroid',
+  BRIGHT_STAR_ARTEFACT: 'Glare', MASK_ARTEFACT: 'Artefact',
+};
+const NEEDS_LOOK = new Set(['CANDIDATE', 'POSSIBLE_UNKNOWN_ASTEROID', 'KNOWN_STATIC_CHANGED']);
+
+function paintDetStamp(canvas, det) {
+  const src = state.offscreen && (state.offscreen.zogy_snr || state.offscreen.image);
+  const pos = det && det.position;
+  const ctx = canvas.getContext('2d');
+  if (!src || !Array.isArray(pos) || !ctx) return;
+  const npix = src.width;
+  const half = 11;
+  // position is [y, x] in pixels; image row 0 is drawn at the bottom
+  const sx = Math.round(pos[1]) - half;
+  const sy = (npix - 1 - Math.round(pos[0])) - half;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(src, sx, sy, half * 2 + 1, half * 2 + 1, 0, 0, canvas.width, canvas.height);
+}
+
+function renderDetStrip(data) {
+  const wrap = $('det-strip');
+  const list = $('det-strip-list');
+  if (!wrap || !list) return;
+  const dets = (data && data.detections) || [];
+  if (!dets.length) { wrap.hidden = true; list.innerHTML = ''; return; }
+  const order = dets.map((d, i) => ({ d, i })).sort((a, b) => {
+    const ra = STRIP_RANK[categoryOf(a.d)] ?? 8, rb = STRIP_RANK[categoryOf(b.d)] ?? 8;
+    return ra - rb || (b.d.snr || 0) - (a.d.snr || 0);
+  });
+  const nLook = order.filter(({ d }) => NEEDS_LOOK.has(categoryOf(d))).length;
+  setText('det-strip-caption', `${dets.length} detection${dets.length === 1 ? '' : 's'}` +
+    (nLook ? ` \u00b7 ${nLook} need${nLook === 1 ? 's' : ''} a look, shown first` : ''));
+  list.innerHTML = order.map(({ d, i }) => {
+    const cat = categoryOf(d) || 'OTHER';
+    const label = STRIP_LABEL[cat] || (d.verdict === 'CANDIDATE' ? 'Unmatched' : 'Known');
+    const name = d.asteroid && d.asteroid.status === 'match' && d.asteroid.match
+      ? d.asteroid.match.designation : label;
+    return `<li><button type="button" class="det-chip" data-strip-idx="${i}" data-cat="${fmt.escape(cat)}"` +
+      ` aria-label="${fmt.escape(label)}, ${fmt.num(d.snr, 1)} sigma">` +
+      '<canvas class="det-chip-stamp" width="66" height="66" aria-hidden="true"></canvas>' +
+      `<span class="det-chip-label">${fmt.escape(name)}</span>` +
+      `<span class="det-chip-snr mono">${fmt.num(d.snr, 1)}\u03c3</span></button></li>`;
+  }).join('');
+  list.querySelectorAll('[data-strip-idx]').forEach((btn) => {
+    const idx = parseInt(btn.dataset.stripIdx, 10);
+    paintDetStamp(btn.querySelector('canvas'), dets[idx]);
+    btn.addEventListener('click', () => {
+      selectDetection(idx);
+      panToDetection(idx, 2.2);
+    });
+  });
+  wrap.hidden = false;
+  syncDetStripSelection();
+}
+
+function syncDetStripSelection() {
+  document.querySelectorAll('#det-strip-list [data-strip-idx]').forEach((btn) => {
+    const on = parseInt(btn.dataset.stripIdx, 10) === state.selected;
+    btn.classList.toggle('selected', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function updateMapEmpty() {
+  const box = $('map-empty');
+  if (!box) return;
+  const empty = !state.data;
+  box.hidden = !empty;
+  if (!empty) return;
+  const sel = $('target-select');
+  const opts = sel ? [...sel.options].filter((o) => o.value) : [];
+  const holder = $('map-empty-fields');
+  if (!holder) return;
+  holder.innerHTML = opts.slice(0, 6).map((o) =>
+    `<button type="button" class="map-empty-field" data-empty-target="${fmt.escape(o.value)}">${fmt.escape(o.textContent.trim())}</button>`
+  ).join('');
+  holder.querySelectorAll('[data-empty-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sel.value = btn.dataset.emptyTarget;
+      $('btn-run')?.click();
+    });
+  });
+}
+
+function initUiChrome() {
+  const coordsBtn = $('btn-coords');
+  const coords = $('tb-coords');
+  if (coordsBtn && coords) {
+    coordsBtn.addEventListener('click', () => {
+      const open = !coords.classList.contains('open');
+      coords.classList.toggle('open', open);
+      coordsBtn.setAttribute('aria-expanded', String(open));
+      if (open) $('field-ra')?.focus();
+    });
+  }
+  const toolsBtn = $('btn-display-tools');
+  const mapCol = toolsBtn ? toolsBtn.closest('.map-col') : null;
+  if (toolsBtn && mapCol) {
+    toolsBtn.addEventListener('click', () => {
+      const open = !mapCol.classList.contains('tools-open');
+      mapCol.classList.toggle('tools-open', open);
+      toolsBtn.setAttribute('aria-expanded', String(open));
+    });
+  }
+  const moreBtn = $('btn-rail-more');
+  const rail = moreBtn ? moreBtn.closest('.m3-rail') : null;
+  if (moreBtn && rail) {
+    const setMore = (open) => {
+      rail.classList.toggle('more-open', open);
+      moreBtn.setAttribute('aria-expanded', String(open));
+    };
+    moreBtn.addEventListener('click', () => setMore(!rail.classList.contains('more-open')));
+    rail.querySelectorAll('.rail-more-sheet .rail-item').forEach((b) =>
+      b.addEventListener('click', () => setMore(false)));
+  }
+  $('btn-guide-m')?.addEventListener('click', () => $('btn-guide')?.click());
+  const menu = $('more-menu');
+  if (menu) {
+    menu.querySelectorAll('.more-menu-item').forEach((b) =>
+      b.addEventListener('click', () => { menu.open = false; }));
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+  }
+  $('det-strip-all')?.addEventListener('click', () => {
+    $('wbtab-detections')?.click();
+    $('wbpanel-detections')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  });
+}
+
 async function init() {
+  initUiChrome();
   initM3Workbench();
   attachV2Ui();
   attachUiEvents();
@@ -6303,6 +6487,7 @@ async function init() {
     return;
   }
   await runPipeline();
+  updateMapEmpty();
   await refreshStatusLoaded;
 }
 
@@ -6911,6 +7096,15 @@ function renderPublicBriefing(data) {
     parts.push('This sky patch stayed calm above the detection threshold between visits.');
   }
   summaryEl.textContent = parts.join(' ');
+  const headEl = $('briefing-headline');
+  if (headEl) {
+    const nLook = nCand + nStaticChanged + nNewAst;
+    headEl.textContent = !dets.length
+      ? 'Nothing changed enough to flag here'
+      : nLook
+        ? `${nLook} change${nLook === 1 ? '' : 's'} here need${nLook === 1 ? 's' : ''} a human look`
+        : `All ${dets.length} change${dets.length === 1 ? ' is' : 's are'} explained by known objects`;
+  }
 
   const jumps = [];
   if (bestCandIdx >= 0) jumps.push({ idx: bestCandIdx, label: `Unmatched candidate (${dets[bestCandIdx].snr.toFixed(1)}\u03c3)`, color: '#ebb866' });

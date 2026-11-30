@@ -64,7 +64,7 @@
   {
    "target": "Barnards_Star",
    "common": "Barnard's Star",
-   "detection_id": "Barnards_Star:E1\u00e2\u2020\u2019E2:93,84",
+   "detection_id": "Barnards_Star:E1\u2192E2:93,84",
    "ra": 269.45044955727235,
    "dec": 4.7715378206832,
    "kind": "dipole",
@@ -79,7 +79,7 @@
   {
    "target": "Barnards_Star",
    "common": "Barnard's Star",
-   "detection_id": "Barnards_Star:E1\u00e2\u2020\u2019E2:95,92",
+   "detection_id": "Barnards_Star:E1\u2192E2:95,92",
    "ra": 269.4437596995466,
    "dec": 4.773204495433014,
    "kind": "dipole",

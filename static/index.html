@@ -32,11 +32,27 @@
       </div>
 
       <nav class="rail-nav">
+        <span class="rail-group" aria-hidden="true">Explore</span>
         <button type="button" class="rail-item active" id="rail-workbench" data-rail="workbench" aria-current="page" title="Discovery Workbench">
           <span class="rail-pill" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2"/></svg>
           </span>
           <span class="rail-label">Sky</span>
+        </button>
+
+        <button type="button" class="rail-item" id="btn-deep" aria-haspopup="dialog" aria-controls="deep" title="SPHEREx Deep-field light curves">
+          <span class="rail-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>
+          </span>
+          <span class="rail-label">Deep</span>
+        </button>
+
+        <span class="rail-group" aria-hidden="true">Help out</span>
+        <button type="button" class="rail-item" id="btn-win-classify" data-win="win-classify" aria-expanded="false" aria-controls="win-classify" title="Citizen science vetting queue">
+          <span class="rail-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="rail-label">Vet</span>
         </button>
 
         <button type="button" class="rail-item" id="btn-watchlist" data-rail="watchlist" aria-haspopup="dialog" aria-controls="watchlist-drawer" title="Pinned Candidate Watchlist">
@@ -47,13 +63,7 @@
           <span class="rail-label">Watch</span>
         </button>
 
-        <button type="button" class="rail-item" id="btn-win-classify" data-win="win-classify" aria-expanded="false" aria-controls="win-classify" title="Citizen science vetting queue">
-          <span class="rail-pill" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </span>
-          <span class="rail-label">Classify</span>
-        </button>
-
+        <span class="rail-group" aria-hidden="true">Trust</span>
         <button type="button" class="rail-item" id="btn-accuracy" aria-haspopup="dialog" aria-controls="accuracy" title="Pipeline accuracy and calibration">
           <span class="rail-pill" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg>
@@ -61,24 +71,8 @@
           <span class="rail-label">Accuracy</span>
         </button>
 
-        <button type="button" class="rail-item" id="btn-deep" aria-haspopup="dialog" aria-controls="deep" title="SPHEREx Deep-field light curves">
-          <span class="rail-pill" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>
-          </span>
-          <span class="rail-label">Deep</span>
-        </button>
-
-        <span class="rail-divider" aria-hidden="true"></span>
-
-        <button type="button" class="rail-item" id="btn-win-history" data-win="win-history" aria-expanded="false" aria-controls="win-history" title="Saved Research History">
-          <span class="rail-pill" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-            <span id="history-badge" class="rail-badge"></span>
-          </span>
-          <span class="rail-label">History</span>
-        </button>
-
-        <button type="button" class="rail-item" id="btn-win-stats" data-win="win-stats" aria-expanded="false" aria-controls="win-stats" title="Pipeline Statistics">
+        <div class="rail-more-sheet" id="rail-more-sheet">
+        <button type="button" class="rail-item rail-secondary" id="btn-win-stats" data-win="win-stats" aria-expanded="false" aria-controls="win-stats" title="Pipeline Statistics">
           <span class="rail-pill" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>
             <span id="tc-stats-sum" class="rail-badge hidden"></span>
@@ -86,12 +80,35 @@
           <span class="rail-label">Stats</span>
         </button>
 
-        <button type="button" class="rail-item" id="btn-win-recovery" data-win="win-recovery" aria-expanded="false" aria-controls="win-recovery" title="Synthetic Injection-Recovery">
+        <button type="button" class="rail-item rail-secondary" id="btn-win-recovery" data-win="win-recovery" aria-expanded="false" aria-controls="win-recovery" title="Synthetic Injection-Recovery">
           <span class="rail-pill" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
             <span id="tc-recovery-sum" class="rail-badge hidden"></span>
           </span>
           <span class="rail-label">Recovery</span>
+        </button>
+
+        <button type="button" class="rail-item rail-secondary" id="btn-win-history" data-win="win-history" aria-expanded="false" aria-controls="win-history" title="Saved Research History">
+          <span class="rail-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span id="history-badge" class="rail-badge"></span>
+          </span>
+          <span class="rail-label">History</span>
+        </button>
+
+        <button type="button" class="rail-item rail-secondary rail-mobile-only" id="btn-guide-m" aria-haspopup="dialog" aria-controls="guide" title="Pipeline Guide &amp; Glossary">
+          <span class="rail-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span class="rail-label">Guide</span>
+        </button>
+        </div>
+
+        <button type="button" class="rail-item rail-more" id="btn-rail-more" aria-expanded="false" aria-controls="rail-more-sheet" title="More tools">
+          <span class="rail-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>
+          </span>
+          <span class="rail-label">More</span>
         </button>
       </nav>
 
@@ -149,9 +166,16 @@
             <svg class="ico-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
 
-          <button id="btn-demo" class="btn btn-ghost" type="button" aria-pressed="false">Demo</button>
-          <button id="btn-reset" class="btn btn-ghost" type="button">Reset</button>
           <button id="btn-export" class="btn btn-ghost" type="button" title="Copy share link to clipboard">Share</button>
+          <details class="more-menu" id="more-menu">
+            <summary class="btn btn-icon-only" aria-label="More actions" title="More actions">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </summary>
+            <div class="more-menu-list">
+              <button id="btn-demo" class="more-menu-item" type="button" aria-pressed="false">Demo</button>
+              <button id="btn-reset" class="more-menu-item" type="button">Reset view</button>
+            </div>
+          </details>
         </div>
       </header>
       <p id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -170,11 +194,12 @@
           <button id="btn-run" class="btn btn-primary" type="button">
             <span class="btn-icon" aria-hidden="true">&#9654;</span> Run
           </button>
+          <button id="btn-coords" class="btn btn-ghost btn-coords" type="button" aria-expanded="false" aria-controls="tb-coords">Coordinates&hellip;</button>
         </div>
 
         <span class="tb-sep" aria-hidden="true"></span>
 
-        <div class="tb-group tb-coords">
+        <div class="tb-group tb-coords" id="tb-coords">
           <span class="tb-label">Custom Sky</span>
           <input id="field-ra" class="control-input tb-coord" type="number" step="0.001"
                  placeholder="RA&deg;" aria-label="Right ascension in degrees">
@@ -220,6 +245,16 @@
       <!-- ===================== main scientific workspace ===================== -->
       <main class="workspace" id="main" tabindex="-1">
 
+        <!-- public mode plain-language discovery briefing (dynamically populated) -->
+        <section id="public-briefing" class="public-briefing public-only hidden" aria-label="Plain-language field briefing">
+          <div class="briefing-copy">
+            <span class="briefing-kicker">What changed in this patch of sky?</span>
+            <h2 id="briefing-headline" class="briefing-headline"></h2>
+            <p id="briefing-summary" class="briefing-summary">Loading field findings&hellip;</p>
+          </div>
+          <div class="briefing-actions" id="briefing-jumps" aria-label="Guided discovery jumps"></div>
+        </section>
+
         <!-- compact M3 tonal KPI & archive coverage ribbon -->
         <section class="ribbon-row" aria-label="Field telemetry and archive coverage">
           <div class="cards">
@@ -259,14 +294,6 @@
           </section>
         </section>
 
-        <!-- public mode plain-language discovery briefing (dynamically populated) -->
-        <section id="public-briefing" class="public-briefing public-only hidden" aria-label="Plain-language field briefing">
-          <div class="briefing-copy">
-            <span class="briefing-kicker">What changed in this patch of sky?</span>
-            <p id="briefing-summary" class="briefing-summary">Loading field findings&hellip;</p>
-          </div>
-          <div class="briefing-actions" id="briefing-jumps" aria-label="Guided discovery jumps"></div>
-        </section>
 
         <!-- persistent upper split: sky viewer + triage verdict -->
         <section class="map-layout">
@@ -287,10 +314,11 @@
                   <button class="seg" data-view="sky" type="button">All&#8209;sky</button>
                 </div>
                 <div class="segmented" id="layer-switch">
-                  <button class="seg" data-layer="image" type="button" title="All exposures stacked into one image." aria-describedby="tip-coadd">Co-add</button>
-                  <button class="seg" data-layer="zogy_image" type="button" title="ZOGY difference between epochs: what changed." aria-describedby="tip-diff">Diff&nbsp;D</button>
-                  <button class="seg active" data-layer="zogy_snr" type="button" title="The difference in units of noise (&sigma;). Bright = significant change." aria-describedby="tip-sig">Sig&nbsp;S</button>
+                  <button class="seg" data-layer="image" type="button" title="All exposures stacked into one image." aria-describedby="tip-coadd"><span class="lbl-expert">Co-add</span><span class="lbl-public">Sky</span></button>
+                  <button class="seg" data-layer="zogy_image" type="button" title="ZOGY difference between epochs: what changed." aria-describedby="tip-diff"><span class="lbl-expert">Diff&nbsp;D</span><span class="lbl-public">What changed</span></button>
+                  <button class="seg active" data-layer="zogy_snr" type="button" title="The difference in units of noise (&sigma;). Bright = significant change." aria-describedby="tip-sig"><span class="lbl-expert">Sig&nbsp;S</span><span class="lbl-public">How sure</span></button>
                 </div>
+                <button type="button" id="btn-display-tools" class="tool-chip display-tools-btn" aria-expanded="false" aria-controls="map-subbar">Display tools</button>
                 <div class="snapshot-group" id="snapshot-controls" role="group"
                      aria-label="Published snapshot history">
                   <span class="snapshot-caption">Snap</span>
@@ -307,7 +335,7 @@
               </div>
             </div>
 
-            <div class="map-subbar">
+            <div class="map-subbar" id="map-subbar">
               <div class="toggles">
                 <label class="toggle"><input type="checkbox" id="tog-grid" checked><span>Grid</span></label>
                 <label class="toggle"><input type="checkbox" id="tog-cat" checked><span>Catalogs</span></label>
@@ -337,13 +365,6 @@
                 </select>
               </div>
 
-              <div class="zoom-group">
-                <button id="btn-mosaic" type="button" title="Rebuild the all-sky tiles" aria-label="Rebuild the all-sky tiles">&#8635;</button>
-                <button id="zoom-out" type="button" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
-                <span id="zoom-label" aria-label="Zoom level">1.0&times;</span>
-                <button id="zoom-in" type="button" title="Zoom in (+)" aria-label="Zoom in">+</button>
-                <button id="zoom-fit" type="button" title="Fit to field (0)" aria-label="Fit the map to the field">Fit</button>
-              </div>
             </div>
 
             <!-- Collapsible Blink/Wipe Comparison Controls Bar -->
@@ -394,6 +415,21 @@
               <div class="map-readout mono" id="map-readout" aria-hidden="true">RA --&middot;--- &nbsp; Dec --&middot;--- &nbsp; --</div>
               <div class="map-scalebar" aria-hidden="true"><span id="scalebar-line"></span><span id="scalebar-text">--</span></div>
               <div class="map-tip mono hidden" id="map-tip" aria-hidden="true"></div>
+              <div class="zoom-group map-zoom" role="group" aria-label="Zoom">
+                <button id="btn-mosaic" type="button" title="Rebuild the all-sky tiles" aria-label="Rebuild the all-sky tiles">&#8635;</button>
+                  <button id="zoom-out" type="button" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
+                  <span id="zoom-label" aria-label="Zoom level">1.0&times;</span>
+                  <button id="zoom-in" type="button" title="Zoom in (+)" aria-label="Zoom in">+</button>
+                  <button id="zoom-fit" type="button" title="Fit to field (0)" aria-label="Fit the map to the field">Fit</button>
+                </div>
+              <div id="map-empty" class="map-empty" hidden>
+                <div class="map-empty-box">
+                  <h3 class="map-empty-title">Pick a patch of sky to compare</h3>
+                  <p class="map-empty-text">SPHEREx photographs the whole sky every six months. Choose a field and SPHERExLens shows what changed between visits.</p>
+                  <div class="map-empty-fields" id="map-empty-fields"></div>
+                  <p class="map-empty-alt">Or use <strong>Coordinates&hellip;</strong> above to fetch any field from IRSA.</p>
+                </div>
+              </div>
               <div id="map-loader" class="loader hidden" role="status"><div class="spinner" aria-hidden="true"></div><span class="sr-only">Loading the field&hellip;</span></div>
             </div>
 
@@ -419,6 +455,14 @@
               <span class="legend-item"><i class="sw sw-fainter" aria-hidden="true"></i> Fainter</span>
               <span class="legend-item"><i class="sw sw-asteroid" aria-hidden="true"></i> Asteroid</span>
               <span class="legend-item"><i class="sw sw-newast" aria-hidden="true"></i> New asteroid?</span>
+            </div>
+
+            <div class="det-strip" id="det-strip" hidden>
+              <div class="det-strip-head">
+                <span id="det-strip-caption">Detections</span>
+                <button type="button" class="det-strip-all" id="det-strip-all">Open full table</button>
+              </div>
+              <ol class="det-strip-list" id="det-strip-list" aria-labelledby="det-strip-caption"></ol>
             </div>
           </div>
 
@@ -518,15 +562,15 @@
                     <thead>
                       <tr>
                         <th scope="col" class="col-star" aria-label="Watchlist">&#9734;</th>
-                        <th scope="col" class="sortable" data-sort="ra">RA</th>
-                        <th scope="col">Dec</th>
+                        <th scope="col">Verdict</th>
                         <th scope="col" class="sortable" data-sort="snr" title="Signal-to-noise ratio (&sigma;)." aria-describedby="tip-snr">SNR</th>
                         <th scope="col">Kind</th>
-                        <th scope="col">Verdict</th>
                         <th scope="col">Match</th>
                         <th scope="col" class="th-unit sortable" data-sort="mu">&mu; (&Prime;/yr)</th>
                         <th scope="col" class="expert-only sortable" data-sort="ml" title="Experimental machine-learning score (model v19): how likely a detection is a real change. It ranks detections; it does not decide.">ML</th>
                         <th scope="col" class="expert-only sortable" data-sort="evid" title="Evidence score: all checks combined, 0 to 100">Evid.</th>
+                        <th scope="col" class="sortable" data-sort="ra">RA</th>
+                        <th scope="col">Dec</th>
                         <th scope="col"><span class="sr-only">Vetting card</span></th>
                       </tr>
                     </thead>
