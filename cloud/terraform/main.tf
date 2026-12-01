@@ -293,7 +293,10 @@ resource "google_cloud_run_v2_service" "live_api" {
     timeout                          = "900s"
 
     scaling {
-      min_instance_count = 0
+      # One always-warm instance (~$5/month: 2GiB memory billed 24/7, CPU only
+      # during requests thanks to cpu_idle) so the first visitor after an idle
+      # period does not wait through the cold start (Python + snapshot warm-up).
+      min_instance_count = 1
       # One IRSA field per instance; the fresh all-sky view fetches up to
       # 6 fields at once (LIVE_SKY_PARALLEL in site/app.js).
       max_instance_count = 6

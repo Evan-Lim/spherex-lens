@@ -2420,6 +2420,10 @@ function renderTargetMeta(data) {
 
 function renderCards(data) {
   const s = data.stats || {};
+  for (const id of ['card-total', 'card-unknown', 'card-snr', 'card-baseline']) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('skeleton');
+  }
   setText('card-total', fmt.int(s.n_detections));
   setText('card-unknown', fmt.int(s.n_candidate));
   setText('card-snr', s.max_snr ? s.max_snr.toFixed(1) : '--');
@@ -2595,6 +2599,7 @@ function renderVerdict(det) {
 
 function renderTable(dets) {
   const tbody = $('detections-body');
+  if (tbody) tbody.classList.remove('skeleton');
   const all = Array.isArray(dets) ? dets : [];
   setText('tab-count-det', String(all.length));
   if (!all.length) {
@@ -3242,7 +3247,22 @@ async function runPipeline(preloadedData = null, preloadedElapsed = null,
         ? 'loading the latest published cloud snapshot\u2026'
         : 'loading field data\u2026')));
   setText('footer-status', `pipeline: ${target}`);
-  setText('card-total', '\u2026');
+  setText('card-total', ' ');
+  const detBody = document.getElementById('detections-body');
+  if (detBody) {
+    detBody.classList.add('skeleton');
+    detBody.innerHTML =
+      '<tr class="skel-row"><td></td><td colspan="10"><span class="skel-note">loading detections…</span></td></tr>' +
+      Array.from({ length: 3 }, () =>
+        '<tr class="skel-row"><td><span class="skel-bar"></span></td>' +
+        Array.from({ length: 4 }, () => '<td><span class="skel-bar"></span></td>').join('') +
+        '<td colspan="6"></td></tr>').join('');
+  }
+  // Skeleton: flat bars at the value's real size, removed when values land.
+  for (const id of ['card-total', 'card-unknown', 'card-snr', 'card-baseline']) {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('skeleton'); el.textContent = ' '; }
+  }
 
   try {
     let data = preloadedData;
@@ -5682,11 +5702,36 @@ async function openDeep(opener) {
 
 // ------------------------------------------------------------------ wiring
 
+// One-time Expert-mode hint: shown until dismissed or until Expert is used,
+// then never again on this browser.
+const MODE_HINT_KEY = 'spx-mode-hint-dismissed';
+
+function hideModeHint(remember) {
+  const hint = document.getElementById('mode-hint');
+  if (hint) hint.hidden = true;
+  if (remember) lsSet(MODE_HINT_KEY, '1');
+}
+
+function setupModeHint() {
+  if (lsGet(MODE_HINT_KEY) || lsGet(MODE_KEY) === 'expert') return;
+  const hint = document.getElementById('mode-hint');
+  if (!hint) return;
+  hint.hidden = false;
+  document.getElementById('mode-hint-dismiss')
+    ?.addEventListener('click', () => hideModeHint(true));
+  // Switching to Expert IS the hint's message: count it as read.
+}
+
 function attachV2Ui() {
   applyMode(lsGet(MODE_KEY, 'public'));
   document.querySelectorAll('#mode-switch .seg').forEach((btn) => {
-    btn.addEventListener('click', () => applyMode(btn.dataset.mode));
+    btn.addEventListener('click', () => {
+      applyMode(btn.dataset.mode);
+      if (btn.dataset.mode === 'expert') hideModeHint(true);
+    });
   });
+  setupModeHint();
+  attachSheets();
   attachSheets();
   $('btn-accuracy')?.addEventListener('click', (e) => openAccuracy(e.currentTarget));
   $('btn-credits')?.addEventListener('click', (e) => openCredits(e.currentTarget));

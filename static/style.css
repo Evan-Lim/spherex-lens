@@ -21,7 +21,7 @@
   --md-on-surface-variant: #9aa7bd;
   --md-on-surface-muted: #8a98b0;   /* 5.9:1 on dark cards (was #707e96, 4.2:1) */
   --md-outline: rgba(176, 196, 226, 0.24);
-  --md-outline-variant: rgba(176, 196, 226, 0.12);
+  --md-outline-variant: rgba(176, 196, 226, 0.06);
 
   /* M3 Color Roles */
   --md-primary: #8ec5ff;
@@ -67,7 +67,7 @@
   --radius-pill: 9999px;
 
   /* Typography */
-  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Public Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Chart & Legacy Compatibility Tokens (consumed by app.js chartTheme()) */
@@ -287,8 +287,6 @@ body[data-uimode="expert"] .public-only {
 .rail-brand {
   width: 38px;
   height: 38px;
-  border-radius: var(--radius-md);
-  background: var(--md-surface-container);
   display: grid;
   place-items: center;
   margin-bottom: 4px;
@@ -369,7 +367,7 @@ body[data-uimode="expert"] .public-only {
 .rail-label {
   font-size: 10px;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   line-height: 1.2;
 }
 .rail-item.active .rail-label,
@@ -417,7 +415,7 @@ body[data-uimode="expert"] .public-only {
   justify-content: space-between;
   gap: 10px;
   min-height: 48px;
-  padding: 6px 14px;
+  padding: 6px 16px;
   background: color-mix(in srgb, var(--md-surface) 88%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--md-outline-variant);
@@ -675,7 +673,7 @@ kbd {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 8px;
-  padding: 5px 14px;
+  padding: 5px 16px;
   background: var(--md-surface-low);
   border-bottom: 1px solid var(--md-outline-variant);
 }
@@ -982,10 +980,8 @@ kbd {
   flex-wrap: wrap;
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg,
-    color-mix(in srgb, var(--md-primary-container) 55%, var(--md-surface-container)),
-    var(--md-surface-container));
-  border: 1px solid color-mix(in srgb, var(--md-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--md-primary-container) 40%, var(--md-surface-container));
+  border: 1px solid color-mix(in srgb, var(--md-primary) 14%, transparent);
 }
 .briefing-copy {
   flex: 1 1 360px;
@@ -1020,7 +1016,7 @@ kbd {
   height: 26px;
   padding: 0 10px;
   border-radius: var(--radius-pill);
-  border: 1px solid color-mix(in srgb, var(--md-primary) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-primary) 18%, transparent);
   background: var(--md-surface-lowest);
   color: var(--md-on-surface);
   font-size: 11.5px;
@@ -1463,7 +1459,7 @@ kbd {
 .sw-gaia { background: #4d94ff; }
 .sw-vsx { background: #d29922; }
 .sw-wise { background: #3fb950; }
-.sw-target { background: #8b5cf6; }
+.sw-target { background: var(--md-primary); }
 .sw-dipole { background: #22c55e; }
 .sw-monopole { background: #f59e0b; border-radius: 2px; }
 .sw-fainter { background: #38bdf8; border-radius: 2px; }
@@ -2076,7 +2072,7 @@ th.sortable.sort-desc::after { content: " \2193"; color: var(--md-primary); }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 10px 18px;
   border-top: 1px solid var(--md-outline-variant);
   background: var(--md-surface-low);
   font-size: 11.5px;
@@ -3183,14 +3179,70 @@ body[data-uimode="public"] .map-col:not(.tools-open) #btn-mosaic { display: none
 .public-briefing { padding: 14px 18px; }
 .public-briefing .briefing-kicker { font-size: 11px; }
 
-/* Rail groups */
+/* One-time hint beside the Public/Expert switch: quiet, dismissible, never
+   shown again once dismissed or once Expert is chosen. */
+.mode-hint[hidden] { display: none; }
+.mode-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--md-primary) 12%, transparent);
+  color: var(--md-on-surface-variant);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.mode-hint-dismiss {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--md-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mode-hint-dismiss:hover { text-decoration: underline; }
+
+/* Loading skeleton: flat grey bars at the real size of the value they stand
+   in for. No shimmer; layout never shifts when data lands. */
+.card-value.skeleton {
+  display: inline-block;
+  min-width: 64px;
+  height: 1em;
+  border-radius: var(--radius-xs);
+  background: var(--md-surface-high);
+  color: transparent;
+  vertical-align: baseline;
+}
+.detections-table tbody.skeleton td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.detections-table tbody.skeleton td .skel-bar {
+  display: block;
+  height: 11px;
+  width: 70%;
+  border-radius: var(--radius-xs);
+  background: var(--md-surface-high);
+}
+.detections-table tbody.skeleton tr.skel-row td { padding: 7px 8px; }
+.skel-note { color: var(--md-on-surface-muted); font-size: 11px; }
+
+/* Rail groups: section headers as a colored box, with real breathing room
+   between sections so each block reads as its own group. */
 .rail-group {
-  width: 100%;
+  width: calc(100% - 4px);
+  margin-top: 30px;
+  padding: 3px 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--md-primary) 16%, transparent);
   text-align: center;
-  font-size: 9.5px;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--md-on-surface-muted);
-  margin-top: 6px;
+  text-transform: uppercase;
+  color: var(--md-primary);
 }
 .rail-group:first-child { margin-top: 0; }
 .rail-more-sheet { display: contents; }
@@ -3352,7 +3404,7 @@ body[data-uimode="public"] .map-col:not(.tools-open) .map-subbar { display: none
 
 /* Phone header: one row of essentials, field picker on the next */
 @media (max-width: 840px) {
-  .chrome { flex-wrap: nowrap; padding: 6px 12px; }
+  .chrome { flex-wrap: nowrap; padding: 6px 16px; }
   .chrome-left, .chrome-right { flex-wrap: nowrap; gap: 6px; }
   .chrome-left { min-width: 0; }
   #btn-cloud-status,

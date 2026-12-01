@@ -64,3 +64,6 @@ data_cache_eval/
 
 # design tool cache (impeccable skill)
 .impeccable/
+
+# design-skill working files (screenshots, reports)
+.taste-skill/
