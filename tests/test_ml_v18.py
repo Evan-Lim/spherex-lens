@@ -55,7 +55,11 @@ class TestV18(unittest.TestCase):
         fx = self.fx; st = fx["stamps"]
         F = v18.block(fx["X"], imagefeat.derived(st), imagefeat.physics(st), imagefeat.physics2(st), fx["CF"], fx["COL"])
         np.testing.assert_array_equal(np.isnan(F), np.isnan(fx["F"]))
-        self.assertEqual(float(np.nanmax(np.abs(F - fx["F"]))), 0.0)
+        # lstsq (LAPACK) builds differ across platforms by ~1 ULP: at the largest
+        # physics2 magnitudes (~7e8, where a float32 ULP is 64) that is an absolute
+        # diff of ~12 on a mathematically identical result. Compare relatively.
+        scale = np.maximum(np.abs(fx["F"]), 1.0)
+        self.assertLess(float(np.nanmax(np.abs(F - fx["F"]) / scale)), 1e-5)
 
     def test_scores_match_training_exactly(self):
         p, _ = v18.predict(self.b, self.fx["F"])
