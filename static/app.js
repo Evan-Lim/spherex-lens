@@ -2426,6 +2426,7 @@ function renderCards(data) {
   }
   setText('card-total', fmt.int(s.n_detections));
   setText('card-unknown', fmt.int(s.n_candidate));
+  document.getElementById('card-unknown')?.closest('.card')?.classList.toggle('has-hit', s.n_candidate > 0);
   setText('card-snr', s.max_snr ? s.max_snr.toFixed(1) : '--');
   setText('card-baseline', s.baseline_days ? String(Math.round(s.baseline_days)) : '--');
 }
@@ -3263,6 +3264,7 @@ async function runPipeline(preloadedData = null, preloadedElapsed = null,
     const el = document.getElementById(id);
     if (el) { el.classList.add('skeleton'); el.textContent = ' '; }
   }
+  document.getElementById('card-unknown')?.closest('.card')?.classList.remove('has-hit');
 
   try {
     let data = preloadedData;
