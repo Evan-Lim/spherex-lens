@@ -5375,3 +5375,93 @@ body[data-uimode="expert"] .coverage-row { margin-top: 6px; gap: 10px; }
 @media (prefers-reduced-motion: no-preference) {
   .v6-intro .v6-cap { transition: opacity 700ms ease, transform 900ms cubic-bezier(.2, .7, .2, 1); }
 }
+
+/* ============================================================================
+   Night-sky identity (visual only; layout, buttons and order untouched).
+   Drops the serif-plus-italic-accent and lilac-glow look for the palette of
+   the intro: night ink, star white, one gold for "needs a human", and the
+   102-band infrared spectrum as the only colour flourish.
+   Type: Schibsted Grotesk (heavy, tight headlines; plain UI text) and
+   Martian Mono for coordinates and measurements.
+   ========================================================================== */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --font-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+html[data-theme="dark"] {
+  --md-surface: #090e24;
+  --md-surface-lowest: #060a1a;
+  --md-surface-low: #0c1230;
+  --md-surface-container: #10173a;
+  --md-surface-high: #19224a;
+  --md-surface-highest: #222c58;
+
+  --md-on-surface: #eceff8;
+  --md-on-surface-variant: #a1aacb;
+  --md-on-surface-muted: #a1aacb;
+  --md-outline: rgba(222, 229, 250, 0.2);
+  --md-outline-variant: rgba(222, 229, 250, 0.1);
+
+  --md-primary: #b8c6ff;
+  --md-on-primary: #090e24;
+  --md-primary-container: #222c58;
+  --md-on-primary-container: #eceff8;
+  --md-secondary-container: #19224a;
+
+  --md-tertiary: #ffd23f;
+  --gold-rgb: 255, 210, 63;
+  --gold-fill: #ffd23f;
+  --v-candidate: #ffd23f;
+
+  --md-hover: rgba(236, 239, 248, 0.06);
+  --md-press: rgba(236, 239, 248, 0.1);
+  --md-scrim: rgba(4, 6, 18, 0.7);
+
+  /* no coloured glow: plain hairline + a dark drop */
+  --ov: 222, 229, 250;
+  --glow: 0, 0, 0;
+  --media: #060a1a;
+  --pill: #eceff8;
+  --on-pill: #090e24;
+  --line: rgba(222, 229, 250, 0.12);
+  --panel-solid: #0e1534;
+  --chart-bg: #070c20;
+  --chart-grid: rgba(222, 229, 250, 0.1);
+  --chart-text: #a1aacb;
+}
+
+/* Headlines: one heavy grotesk, tight; the count stays gold because gold means
+   "needs a human" everywhere in the app. No italic accent, no glow. */
+.briefing-headline,
+body[data-uimode="public"] .briefing-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.briefing-headline .bh-look { font-style: normal; font-weight: inherit; color: inherit; }
+[data-theme="dark"] .briefing-headline .bh-num,
+[data-theme="dark"] .briefing-headline .bh-look { text-shadow: none; }
+.section-label,
+body[data-uimode] .section-label { font-weight: 700; letter-spacing: -0.02em; }
+.brand-name,
+body[data-uimode] .brand-name { font-weight: 700; letter-spacing: -0.03em; }
+body[data-uimode] .brand-wordmark { font-weight: 700; letter-spacing: -0.02em; }
+
+/* Selected states: a raised plate with a thin gold underline instead of a lilac glow */
+[data-theme="dark"] .v6-dock-item[aria-current="page"] {
+  background: var(--md-surface-highest);
+  box-shadow: inset 0 0 0 1px rgba(222, 229, 250, 0.14);
+}
+[data-theme="dark"] .v6-dock-item[aria-current="page"]::after { background: var(--gold-fill); }
+/* The 102-band line under the top bar shows the real infrared rainbow, as in the intro */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --spectrum: linear-gradient(90deg, #6b5bff, #3e8bff 16%, #33d1e6 32%, #7cf29a 48%, #ffe45c 62%, #ff9f43 76%, #ff5a5f 88%, #c2185b);
+}
+@media (min-width: 841px) {
+  body[data-uimode="public"] .briefing-headline { font-size: clamp(32px, 3vw, 46px); line-height: 1.02; }
+}
