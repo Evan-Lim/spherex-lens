@@ -5291,3 +5291,177 @@ body[data-uimode] .det-strip { padding: 18px 20px 20px; }
 /* Expert: room between the KPI cards and the Archives row */
 body[data-uimode="expert"] .ribbon-row { row-gap: 20px; }
 body[data-uimode="expert"] .coverage-row { margin-top: 6px; gap: 10px; }
+
+/* ============================================================================
+   Phone fit for the V6.3 scale pass (≤ 840px). The desktop sizes above
+   (320px search, 340px field picker, 28px wordmark) pushed the page wider
+   than a phone, which also pushed the intro globe and its captions off-centre.
+   Same items, same order: they only shrink and wrap.
+   ========================================================================== */
+@media (max-width: 840px) {
+  body[data-uimode] .chrome {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 6px;
+    min-height: 0;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  }
+  body[data-uimode] .chrome-left { flex: 1 1 auto; min-width: 0; gap: 6px; flex-wrap: nowrap; }
+  /* right-hand items join the bar row directly, so the hint can wrap below */
+  body[data-uimode] .chrome-right { display: contents; }
+  body[data-uimode] .chrome-right > * { flex: 0 0 auto; }
+  body[data-uimode] .brand-name { font-size: 22px; white-space: nowrap; }
+  body[data-uimode] .cmd-trigger { min-width: 0; width: 38px; height: 38px; padding: 0; justify-content: center; gap: 0; margin-left: 0; }
+  body[data-uimode] .chrome .segmented .seg { height: 32px; padding: 0 11px; font-size: 13px; }
+  body[data-uimode] .chrome :is(#btn-theme, .more-menu > summary) { width: 36px; height: 36px; min-height: 36px; }
+  /* row 1: wordmark, search, theme, more. row 2: Public/Expert, then the hint */
+  body[data-uimode] .chrome-right > .mode-switch { order: 9; }
+  body[data-uimode] .chrome-right > .mode-hint {
+    order: 10;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    white-space: normal;
+    font-size: 12px;
+  }
+  body[data-uimode] .control-bar { padding: 12px 12px 8px; gap: 8px; }
+  body[data-uimode] .control-bar #target-select { min-width: 0; width: 100%; flex: 1 1 100%; }
+  body[data-uimode] .workspace { padding-left: 12px; padding-right: 12px; }
+  body[data-uimode="public"] .briefing-headline { font-size: clamp(28px, 8vw, 34px); }
+  body[data-uimode] .section-label { font-size: 21px; }
+  body[data-uimode] .v6-dock-item { min-width: 72px; padding: 8px 10px; }
+}
+@media (max-width: 380px) {
+  body[data-uimode] .brand-name { font-size: 19px; }
+  body[data-uimode] .chrome .segmented .seg { padding: 0 9px; }
+}
+
+/* ============================================================================
+   Intro, prototype look: night-ink sky, see-through rainbow sphere (drawn by
+   v6IntroSky in app.js), light serif captions that rise as they appear.
+   Only the intro overlay changes; the rail logo and the app keep V6.
+   ========================================================================== */
+.v6-intro { background-color: #090e24; color: #eceff8; }
+.v6-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, #0d1433 0%, #090e24 60%, #060a1a 100%);
+  transition: opacity 900ms ease;
+}
+.v6-intro.leaving::before { opacity: 0; }
+.v6-intro .v6-cap {
+  font-family: "Newsreader", var(--font-display);
+  font-weight: 300;
+  color: #eceff8;
+  transform: translate(-50%, 6px);
+}
+.v6-intro .v6-cap.show { transform: translate(-50%, 0); }
+.v6-intro .v6-cap small { font-family: "Schibsted Grotesk", var(--font-ui); color: #a1aacb; }
+.v6-intro .v6-intro-skip {
+  min-height: 0;
+  height: auto;
+  padding: 7px 14px;
+  border: 1px solid rgba(222, 229, 250, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #a1aacb;
+  font: 400 13.5px/1.2 "Schibsted Grotesk", var(--font-ui);
+  box-shadow: none;
+}
+.v6-intro .v6-intro-skip:hover { color: #eceff8; border-color: rgba(222, 229, 250, 0.34); }
+.v6-intro .v6-intro-skip:focus-visible { outline: 1px solid rgba(236, 239, 248, 0.55); outline-offset: 3px; }
+/* the see-through sphere fades as it flies home, so the V6 logo takes over */
+.v6-intro.leaving .v6-intro-sphere { opacity: 0; transition: transform 900ms cubic-bezier(.55, 0, .2, 1), opacity 900ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .v6-intro .v6-cap { transition: opacity 700ms ease, transform 900ms cubic-bezier(.2, .7, .2, 1); }
+}
+
+/* ============================================================================
+   Night-sky identity (visual only; layout, buttons and order untouched).
+   Drops the serif-plus-italic-accent and lilac-glow look for the palette of
+   the intro: night ink, star white, one gold for "needs a human", and the
+   102-band infrared spectrum as the only colour flourish.
+   Type: Schibsted Grotesk (heavy, tight headlines; plain UI text) and
+   Martian Mono for coordinates and measurements.
+   ========================================================================== */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --font-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+html[data-theme="dark"] {
+  --md-surface: #090e24;
+  --md-surface-lowest: #060a1a;
+  --md-surface-low: #0c1230;
+  --md-surface-container: #10173a;
+  --md-surface-high: #19224a;
+  --md-surface-highest: #222c58;
+
+  --md-on-surface: #eceff8;
+  --md-on-surface-variant: #a1aacb;
+  --md-on-surface-muted: #a1aacb;
+  --md-outline: rgba(222, 229, 250, 0.2);
+  --md-outline-variant: rgba(222, 229, 250, 0.1);
+
+  --md-primary: #b8c6ff;
+  --md-on-primary: #090e24;
+  --md-primary-container: #222c58;
+  --md-on-primary-container: #eceff8;
+  --md-secondary-container: #19224a;
+
+  --md-tertiary: #ffd23f;
+  --gold-rgb: 255, 210, 63;
+  --gold-fill: #ffd23f;
+  --v-candidate: #ffd23f;
+
+  --md-hover: rgba(236, 239, 248, 0.06);
+  --md-press: rgba(236, 239, 248, 0.1);
+  --md-scrim: rgba(4, 6, 18, 0.7);
+
+  /* no coloured glow: plain hairline + a dark drop */
+  --ov: 222, 229, 250;
+  --glow: 0, 0, 0;
+  --media: #060a1a;
+  --pill: #eceff8;
+  --on-pill: #090e24;
+  --line: rgba(222, 229, 250, 0.12);
+  --panel-solid: #0e1534;
+  --chart-bg: #070c20;
+  --chart-grid: rgba(222, 229, 250, 0.1);
+  --chart-text: #a1aacb;
+}
+
+/* Headlines: one heavy grotesk, tight; the count stays gold because gold means
+   "needs a human" everywhere in the app. No italic accent, no glow. */
+.briefing-headline,
+body[data-uimode="public"] .briefing-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.briefing-headline .bh-look { font-style: normal; font-weight: inherit; color: inherit; }
+[data-theme="dark"] .briefing-headline .bh-num,
+[data-theme="dark"] .briefing-headline .bh-look { text-shadow: none; }
+.section-label,
+body[data-uimode] .section-label { font-weight: 700; letter-spacing: -0.02em; }
+.brand-name,
+body[data-uimode] .brand-name { font-weight: 700; letter-spacing: -0.03em; }
+body[data-uimode] .brand-wordmark { font-weight: 700; letter-spacing: -0.02em; }
+
+/* Selected states: a raised plate with a thin gold underline instead of a lilac glow */
+[data-theme="dark"] .v6-dock-item[aria-current="page"] {
+  background: var(--md-surface-highest);
+  box-shadow: inset 0 0 0 1px rgba(222, 229, 250, 0.14);
+}
+[data-theme="dark"] .v6-dock-item[aria-current="page"]::after { background: var(--gold-fill); }
+/* The 102-band line under the top bar shows the real infrared rainbow, as in the intro */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --spectrum: linear-gradient(90deg, #6b5bff, #3e8bff 16%, #33d1e6 32%, #7cf29a 48%, #ffe45c 62%, #ff9f43 76%, #ff5a5f 88%, #c2185b);
+}
+@media (min-width: 841px) {
+  body[data-uimode="public"] .briefing-headline { font-size: clamp(32px, 3vw, 46px); line-height: 1.02; }
+}

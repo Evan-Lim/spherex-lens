@@ -8,154 +8,203 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* M3 Tonal Surface Hierarchy (Dark Astronomical Obsidian) */
-  --md-surface: #0e1218;
-  --md-surface-lowest: #080b10;
-  --md-surface-low: #131822;
-  --md-surface-container: #181f2b;
-  --md-surface-high: #202838;
-  --md-surface-highest: #293346;
+  /* V6 night observatory. Existing names kept; values follow SPHEREX-LENS_V6_REDESIGN_SPEC 3.0/3.1. */
+  --md-surface: #0B0720;            /* ink: page */
+  --md-surface-lowest: #070414;     /* media wells */
+  --md-surface-low: #0F0A26;
+  --md-surface-container: #120E2C;  /* plate: cards, panels */
+  --md-surface-high: #1C1640;       /* plate-2: raised, hover, selected */
+  --md-surface-highest: #261E52;
 
-  /* M3 Ink & Borders */
-  --md-on-surface: #e6ecf5;
-  --md-on-surface-variant: #9aa7bd;
-  --md-on-surface-muted: #8a98b0;   /* 5.9:1 on dark cards (was #707e96, 4.2:1) */
-  --md-outline: rgba(176, 196, 226, 0.24);
-  --md-outline-variant: rgba(176, 196, 226, 0.06);
+  --md-on-surface: #EEEAFB;         /* star */
+  --md-on-surface-variant: #A9A3CC; /* dim */
+  --md-on-surface-muted: #A9A3CC;
+  --md-outline: rgba(209, 184, 255, 0.24);
+  --md-outline-variant: rgba(209, 184, 255, 0.12);
 
-  /* M3 Color Roles */
-  --md-primary: #8ec5ff;
-  --md-on-primary: #062d57;
-  --md-primary-container: #173b66;
-  --md-on-primary-container: #d6e8ff;
+  --md-primary: #D1B8FF;
+  --md-on-primary: #0B0720;
+  --md-primary-container: #2A2160;
+  --md-on-primary-container: #E9DEFF;
 
-  --md-secondary: #b7c8e0;
-  --md-on-secondary: #1e2d40;
-  --md-secondary-container: #263448;
-  --md-on-secondary-container: #d5e2f4;
+  --md-secondary: #B9B2DC;
+  --md-on-secondary: #1C1640;
+  --md-secondary-container: #231C4A;
+  --md-on-secondary-container: #DCD6F5;
 
-  --md-tertiary: #ebb866;
-  --md-on-tertiary: #3f2800;
-  --md-tertiary-container: #3f2e10;
-  --md-on-tertiary-container: #ffdfa8;
+  --md-tertiary: #F7D774;           /* gold: candidate */
+  --md-on-tertiary: #1A1200;
+  --md-tertiary-container: #3A3012;
+  --md-on-tertiary-container: #FBE7A6;
 
-  --md-success: #7ad6a2;
-  --md-success-container: #133927;
-  --md-on-success-container: #c5f4d8;
+  --md-success: #7DE0C0;
+  --md-success-container: #0E2E27;
+  --md-on-success-container: #C8F5E6;
 
-  --md-error: #f28b82;
-  --md-error-container: #4d1e1b;
-  --md-on-error-container: #ffd8d4;
+  --md-error: #FF9E80;
+  --md-error-container: #3D1A14;
+  --md-on-error-container: #FFD9CC;
 
-  --md-teal: #5eead4;
-  --md-pink: #f48fb1;
-  --md-purple: #b89dff;
+  --md-teal: #5EEAD4;
+  --md-pink: #FF8FC7;
+  --md-purple: #B9A0FF;
 
-  /* M3 State Layer Overlays */
-  --md-hover: rgba(230, 236, 245, 0.06);
-  --md-press: rgba(230, 236, 245, 0.11);
-  --md-scrim: rgba(4, 7, 12, 0.68);
-  --md-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
-  --md-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
-  --md-shadow-3: 0 18px 48px rgba(0, 0, 0, 0.6), 0 4px 14px rgba(0, 0, 0, 0.4);
+  --md-hover: rgba(209, 184, 255, 0.07);
+  --md-press: rgba(209, 184, 255, 0.12);
+  --md-scrim: rgba(5, 3, 16, 0.66);
+  --md-shadow-1: 0 0 0 1px var(--line), 0 6px 18px -12px rgba(var(--glow), 0.45);
+  --md-shadow-2: 0 0 0 1px var(--line), 0 16px 34px -22px rgba(var(--glow), 0.6);
+  --md-shadow-3: 0 0 0 1px var(--line), 0 18px 50px rgba(0, 0, 0, 0.5);
 
-  /* M3 High-Density Shape Tokens */
+  /* Shape ladder (spec 3.5) */
   --radius-xs: 6px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
 
-  /* Typography */
-  --font-ui: "Public Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography (spec 3.4) */
+  --font-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Chart & Legacy Compatibility Tokens (consumed by app.js chartTheme()) */
-  --panel-solid: #111620;
-  --line: rgba(176, 196, 226, 0.14);
-  --text-soft: #b8c4d8;
-  --muted: #8b98ae;
-  --blue: #8ec5ff;
-  --green: #7ad6a2;
-  --amber: #ebb866;
-  --purple: #b89dff;
-  --chart-bg: #0c1017;
-  --chart-grid: rgba(176, 196, 226, 0.12);
-  --chart-text: #a5b2c7;
-  --chart-blue: #8ec5ff;
-  --chart-green: #7ad6a2;
-  --chart-red: #f28b82;
-  --chart-amber: #ebb866;
+  /* New V6 tokens (no existing equivalent) */
+  --ov: 209, 184, 255;
+  --media: #070414;
+  --glow: 157, 113, 232;
+  --gold-rgb: 247, 215, 116;
+  --gold-fill: #F7D774;
+  --on-gold: #1A1200;
+  --pill: #D9CCFF;
+  --on-pill: #0B0720;
+  --cool: #7FA8FF;
+  --b1: #312185;
+  --b2: #7265C2;
+  --b3: #CCC7F2;
+  --chip-bg: rgba(49, 33, 133, 0.6);
+  --chip-bd: rgba(114, 101, 194, 0.7);
+  --chip-tx: #CCC7F2;
+  --chip-hv: #312185;
+  --chip-glow: 114, 101, 194;
+  --v-candidate: #F7D774;
+  --v-newast: #FF8FC7;
+  --v-static: #FF9E80;
+  --v-variable: #7FA8FF;
+  --v-mover: #7DE0C0;
+  --v-knownast: #5EEAD4;
+  --v-artefact: #A9A3CC;
+  --spectrum: linear-gradient(90deg, #1B2CC8, #3A33E0 18%, #6A2CFF 40%, #9D71E8 62%, #D1B8FF 84%, #F2E9FF);
+  --hud-bg: rgba(7, 4, 20, 0.78);
+  --hud-tx: #EEEAFB;
+  --rail-w: 96px;
+  --dock-h: 74px;
+
+  /* Chart & legacy compatibility tokens (read by app.js chartTheme()) */
+  --panel-solid: #120E2C;
+  --line: rgba(209, 184, 255, 0.12);
+  --text-soft: #C4BEE3;
+  --muted: #A9A3CC;
+  --blue: #D1B8FF;
+  --green: #7DE0C0;
+  --amber: #F7D774;
+  --purple: #B9A0FF;
+  --chart-bg: #120E2C;
+  --chart-grid: rgba(209, 184, 255, 0.1);
+  --chart-text: #A9A3CC;
+  --chart-blue: #9D71E8;
+  --chart-green: #7DE0C0;
+  --chart-red: #FF9E80;
+  --chart-amber: #F7D774;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* M3 Tonal Surface Hierarchy (Light Clinical Laboratory) */
-  --md-surface: #f5f7fc;
-  --md-surface-lowest: #ffffff;
-  --md-surface-low: #edf1f8;
-  --md-surface-container: #e6ecf5;
-  --md-surface-high: #dde5f1;
-  --md-surface-highest: #d2dceb;
+  --md-surface: #F5F3FC;
+  --md-surface-lowest: #FFFFFF;
+  --md-surface-low: #FAF9FE;
+  --md-surface-container: #FFFFFF;
+  --md-surface-high: #EDE9F8;
+  --md-surface-highest: #E2DCF3;
 
-  /* M3 Ink & Borders */
-  --md-on-surface: #141b26;
-  --md-on-surface-variant: #46536a;
-  --md-on-surface-muted: #56637a;   /* 5.4:1 on the light low surface (was #66748c, 4.2:1) */
-  --md-outline: rgba(24, 38, 62, 0.22);
-  --md-outline-variant: rgba(24, 38, 62, 0.11);
+  --md-on-surface: #150A3D;
+  --md-on-surface-variant: #4D4679;
+  --md-on-surface-muted: #4D4679;
+  --md-outline: rgba(21, 10, 61, 0.26);
+  --md-outline-variant: rgba(21, 10, 61, 0.14);
 
-  /* M3 Color Roles */
-  --md-primary: #1a5bb5;
-  --md-on-primary: #ffffff;
-  --md-primary-container: #d8e7ff;
-  --md-on-primary-container: #072957;
+  --md-primary: #5B2BC7;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #E7E3FA;
+  --md-on-primary-container: #1A0F4A;
 
-  --md-secondary: #495d7a;
-  --md-on-secondary: #ffffff;
-  --md-secondary-container: #d9e3f2;
-  --md-on-secondary-container: #19293f;
+  --md-secondary: #4D4679;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #EDE9F8;
+  --md-on-secondary-container: #1A0F4A;
 
-  --md-tertiary: #965f00;
-  --md-on-tertiary: #ffffff;
-  --md-tertiary-container: #ffecc7;
-  --md-on-tertiary-container: #3d2400;
+  --md-tertiary: #8A5E00;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #FBEFCB;
+  --md-on-tertiary-container: #3D2900;
 
-  --md-success: #147a4b;
-  --md-success-container: #d4f4e3;
-  --md-on-success-container: #063b22;
+  --md-success: #0B7A3B;
+  --md-success-container: #D6F2E1;
+  --md-on-success-container: #053A1C;
 
-  --md-error: #ba2d26;
-  --md-error-container: #fadbd8;
-  --md-on-error-container: #4c0d0a;
+  --md-error: #B8352B;
+  --md-error-container: #FADBD6;
+  --md-on-error-container: #4C0D0A;
 
-  --md-teal: #0d7a72;
-  --md-pink: #b52b65;
-  --md-purple: #6441c4;
+  --md-teal: #0F766E;
+  --md-pink: #B3306B;
+  --md-purple: #5B2BC7;
 
-  --md-hover: rgba(20, 27, 38, 0.05);
-  --md-press: rgba(20, 27, 38, 0.09);
-  --md-scrim: rgba(15, 23, 38, 0.42);
-  --md-shadow-1: 0 1px 2px rgba(20, 27, 38, 0.08), 0 1px 1px rgba(20, 27, 38, 0.05);
-  --md-shadow-2: 0 6px 20px rgba(20, 27, 38, 0.12), 0 2px 6px rgba(20, 27, 38, 0.07);
-  --md-shadow-3: 0 16px 40px rgba(20, 27, 38, 0.18), 0 4px 12px rgba(20, 27, 38, 0.08);
+  --md-hover: rgba(21, 10, 61, 0.05);
+  --md-press: rgba(21, 10, 61, 0.09);
+  --md-scrim: rgba(21, 10, 61, 0.42);
+  --md-shadow-1: 0 0 0 1px var(--line), 0 4px 12px -8px rgba(21, 10, 61, 0.18);
+  --md-shadow-2: 0 0 0 1px var(--line), 0 14px 30px -20px rgba(var(--glow), 0.35);
+  --md-shadow-3: 0 0 0 1px var(--line), 0 18px 44px rgba(21, 10, 61, 0.18);
 
-  --panel-solid: #ffffff;
-  --line: rgba(24, 38, 62, 0.12);
-  --text-soft: #3a475e;
-  --muted: #5d6a82;
-  --blue: #1a5bb5;
-  --green: #147a4b;
-  --amber: #965f00;
-  --purple: #6441c4;
-  --chart-bg: #ffffff;
-  --chart-grid: rgba(24, 38, 62, 0.1);
-  --chart-text: #46536a;
-  --chart-blue: #1a5bb5;
-  --chart-green: #147a4b;
-  --chart-red: #ba2d26;
-  --chart-amber: #a86b00;
+  --ov: 21, 10, 61;
+  --media: #070414;                 /* maps stay dark */
+  --glow: 91, 43, 199;
+  --gold-rgb: 138, 94, 0;
+  --gold-fill: #8A5E00;
+  --on-gold: #FFFFFF;
+  --pill: #1A0F4A;
+  --on-pill: #FFFFFF;
+  --cool: #1F5FBF;
+  --chip-bg: #E7E3FA;
+  --chip-bd: #7265C2;
+  --chip-tx: #312185;
+  --chip-hv: #D5CFF5;
+  --chip-glow: 49, 33, 133;
+  --v-candidate: #8A5E00;
+  --v-newast: #B3306B;
+  --v-static: #B8352B;
+  --v-variable: #1F5FBF;
+  --v-mover: #0B7A3B;
+  --v-knownast: #0F766E;
+  --v-artefact: #5B5680;
+
+  --panel-solid: #FFFFFF;
+  --line: rgba(21, 10, 61, 0.14);
+  --text-soft: #3A3366;
+  --muted: #4D4679;
+  --blue: #5B2BC7;
+  --green: #0B7A3B;
+  --amber: #8A5E00;
+  --purple: #5B2BC7;
+  --chart-bg: #FFFFFF;
+  --chart-grid: rgba(21, 10, 61, 0.1);
+  --chart-text: #4D4679;
+  --chart-blue: #5B2BC7;
+  --chart-green: #0B7A3B;
+  --chart-red: #B8352B;
+  --chart-amber: #8A5E00;
 }
 
 /* ============================================================================
@@ -3417,3 +3466,2002 @@ body[data-uimode="public"] .map-col:not(.tools-open) .map-subbar { display: none
   .tb-sep { display: none; }
 }
 .det-strip[hidden] { display: none; }
+
+/* ===== Expert polish ===== */
+/* Detail fixes layered over the rules above. Existing colour tokens and fonts only. */
+
+/* 1. Unit headers: uppercasing turns the Greek mu and lambda into capitals. */
+thead th.th-unit { text-transform: none; }
+
+/* 4. KPI cards keep their own height when the archive chips wrap. */
+.cards { align-self: flex-start; }
+
+/* 5. Keyboard focus ring on fields (the :focus rule above removes the outline). */
+:is(.control-select, .control-input, .dsp-select, .snapshot-select):focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 1px;
+}
+
+/* 6. KPI hierarchy: numeral first, then label, then hint. */
+.card-value { font-size: 30px; font-weight: 400; }
+.card-label { font-size: 12px; }
+.card-hint { font-size: 11px; }
+
+/* 7. Key result. app.js adds .has-hit only when Unaccounted is above 0. */
+.card-red.has-hit {
+  border-color: color-mix(in srgb, var(--md-tertiary) 45%, transparent);
+  background: color-mix(in srgb, var(--md-tertiary) 9%, var(--md-surface-container));
+}
+.card-red.has-hit:hover {
+  background: color-mix(in srgb, var(--md-tertiary) 13%, var(--md-surface-container));
+}
+
+/* 8. Expert inspector: the verdict reads as the outcome. */
+body[data-uimode="expert"] .verdict-head .badge { font-size: 13px; padding: 5px 11px; }
+
+/* 9. Inspector notes line up in two columns. */
+@media (min-width: 841px) {
+  .verdict-flag { display: grid; grid-template-columns: 120px minmax(0, 1fr); }
+  .vf-tag { justify-self: start; }
+}
+
+/* 11. Motion and ML columns use the same numeral font as the other numbers. */
+.detections-table tbody td:nth-child(6),
+.detections-table tbody td:nth-child(7) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+
+/* 12. Epoch pair lines wrap instead of being cut off. */
+.pair-row { white-space: pre-wrap; }
+
+/* 13. Rail brand: larger mark with a wordmark, same position. */
+.rail-brand {
+  width: 52px;
+  height: auto;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.brand-logo { width: 40px; height: 40px; }
+.brand-wordmark {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--md-on-surface);
+}
+/* Short screens: tighten rail group gaps so the taller brand does not push tools away. */
+@media (min-width: 841px) and (max-height: 860px) {
+  .rail-group { margin-top: 12px; }
+  .rail-group:first-child { margin-top: 0; }
+}
+
+/* 14. "No data" archive chips stay readable; the dashed edge and mark carry the state. */
+.coverage-chip[data-state="no"],
+.cov-chip[data-state="no"] {
+  opacity: 1;
+  border: 1px dashed var(--md-outline);
+}
+
+/* 15. Light theme: Kind badge text mixed toward the ink colour for contrast. */
+[data-theme="light"] .badge-dipole { color: color-mix(in srgb, var(--md-success) 72%, var(--md-on-surface)); }
+[data-theme="light"] .badge-monopole { color: color-mix(in srgb, var(--md-tertiary) 72%, var(--md-on-surface)); }
+[data-theme="light"] .badge-monopole_negative { color: color-mix(in srgb, var(--md-primary) 72%, var(--md-on-surface)); }
+
+/* 16. 11px floor for small functional text. */
+.rail-label,
+.tk,
+.cov-detail,
+.mode-hint,
+.badge,
+:is(.detections-table, .movers-table, .objects-table, .sources-table) thead th {
+  font-size: 11px;
+}
+
+/* 18. Click and touch areas of at least 24px. */
+.slider-chip input[type="range"],
+.zscale-field input[type="range"] { height: 24px; }
+.help-btn,
+.row-btn,
+.mode-hint-dismiss { min-width: 24px; min-height: 24px; }
+
+@media (max-width: 840px) {
+  /* 2. First-visit hint takes its own line under the header buttons. */
+  .chrome-right { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .mode-hint { order: 1; white-space: normal; }
+
+  /* 3. Custom Sky fields wrap inside the screen. */
+  .tb-coords { width: 100%; flex-wrap: wrap; }
+
+  /* 10. Inspector table: the number column may wrap so details get room. */
+  .verdict-table .v-num { white-space: normal; max-width: 11ch; }
+
+  /* 19. Search button shows the icon only. */
+  .cmd-trigger .kbd-hint { display: none; }
+  .cmd-trigger { min-width: 30px; padding: 0; justify-content: center; }
+}
+
+/* 25. Keep hidden screen-reader labels inside the table scroll box, so they
+   cannot widen the page on phones. */
+.table-wrap { position: relative; }
+
+/* 26. Text that was 10.5px now meets the 11px floor. */
+.status-pill,
+.coverage-title,
+.cov-mark,
+.briefing-kicker,
+.snapshot-caption,
+.map-info,
+.map-scalebar,
+.vf-tag,
+.watch-tag-pill,
+.tab-count,
+.gloss-pill,
+.guide-kicker,
+.vet-facts dt,
+.freshness-badge,
+.field-legend {
+  font-size: 11px;
+}
+
+/* 28. Map info strip: chips wrap onto more lines instead of scrolling out of
+   view behind a hidden scrollbar. A single live-data chip can be wider than the
+   strip (on desktop too), so text also wraps inside a chip. */
+.map-info {
+  flex-wrap: wrap;
+  white-space: normal;
+  overflow-x: visible;
+}
+.map-info > span {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.map-info .map-chip { flex-wrap: wrap; }
+
+/* 29. An open help pop-up may extend past its panel. Clipping is lifted only
+   while it is open, and the end rows keep the panel's rounded corners. */
+.panel:has(.tip-wrap.open),
+.win-dialog:has(.tip-wrap.open) { overflow: visible; }
+.panel:has(.tip-wrap.open) > :first-child {
+  border-top-left-radius: calc(var(--radius-md) - 1px);
+  border-top-right-radius: calc(var(--radius-md) - 1px);
+}
+.panel:has(.tip-wrap.open) > :last-child {
+  border-bottom-left-radius: calc(var(--radius-md) - 1px);
+  border-bottom-right-radius: calc(var(--radius-md) - 1px);
+}
+/* Phones: anchor the pop-up to the panel title or control bar, not the "?" button.
+   !important is needed because app.js sets left/right inline when it opens. */
+@media (max-width: 840px) {
+  .panel-title-wrap,
+  .control-bar,
+  .win-title-left { position: relative; }
+  .panel-title-wrap .tip-wrap,
+  .control-bar .tip-wrap,
+  .win-title-left .tip-wrap { position: static; }
+  .tip-popover {
+    left: 0 !important;
+    right: auto !important;
+    width: min(260px, calc(100vw - 52px));
+  }
+  .control-bar .tip-popover { left: 12px !important; }
+}
+
+/* 30-41. Expert mode only: layer separation, KPI focus, calmer archives, table
+   scanning and control edges. Same hues as the tokens above. */
+
+/* 30. Dark surfaces, one small lightness step up. Light surfaces are unchanged. */
+[data-theme="dark"] body[data-uimode="expert"] {
+  --md-surface-low: #151b27;
+  --md-surface-container: #1c2432;
+  --md-surface-high: #252f40;
+  --md-surface-highest: #2f3b50;
+}
+/* 31. Borders. 32. Secondary text. */
+[data-theme="dark"] body[data-uimode="expert"] {
+  --md-outline-variant: rgba(176, 196, 226, 0.15);
+  --md-outline: rgba(176, 196, 226, 0.34);
+  --md-on-surface-muted: #9dabc2;
+  --md-on-surface-variant: #b4c0d4;
+}
+[data-theme="light"] body[data-uimode="expert"] {
+  --md-outline-variant: rgba(24, 38, 62, 0.17);
+  --md-outline: rgba(24, 38, 62, 0.32);
+  --md-on-surface-muted: #4b586f;
+  --md-on-surface-variant: #3a475e;
+}
+
+/* 33. KPI cards: tint and a faded top bar in each card's own numeral colour. */
+body[data-uimode="expert"] .card-blue { --kpi: var(--md-primary); }
+body[data-uimode="expert"] .card-red { --kpi: var(--md-tertiary); }
+body[data-uimode="expert"] .card-green { --kpi: var(--md-success); }
+body[data-uimode="expert"] .card-amber { --kpi: var(--md-secondary); }
+body[data-uimode="expert"] .cards .card {
+  background: color-mix(in srgb, var(--kpi) 9%, var(--md-surface-container));
+  border-color: color-mix(in srgb, var(--kpi) 28%, transparent);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--kpi) 55%, transparent);
+}
+body[data-uimode="expert"] .cards .card:hover {
+  background: color-mix(in srgb, var(--kpi) 13%, var(--md-surface-container));
+}
+/* 34. Unaccounted above zero is the strongest card: full-strength, thicker bar.
+   Declared after :hover so its tint stays on hover. */
+body[data-uimode="expert"] .cards .card.has-hit {
+  background: color-mix(in srgb, var(--kpi) 18%, var(--md-surface-container));
+  border-color: color-mix(in srgb, var(--kpi) 70%, transparent);
+  box-shadow: inset 0 4px 0 var(--kpi);
+}
+
+/* 35. Larger cards. Sizes step down so long values still fit. */
+body[data-uimode="expert"] .card-label { font-size: 13px; }
+body[data-uimode="expert"] .card-hint { font-size: 11px; color: var(--md-on-surface-variant); }
+@media (min-width: 1181px) {
+  body[data-uimode="expert"] .cards { gap: 10px; }
+  body[data-uimode="expert"] .cards .card { min-height: 80px; padding: 12px 14px 10px; gap: 8px; }
+  body[data-uimode="expert"] .card-value { font-size: 42px; font-weight: 500; letter-spacing: -0.03em; }
+}
+/* .98 limits: display scaling gives fractional widths such as 1279.2px. */
+@media (min-width: 1181px) and (max-width: 1399.98px) {
+  body[data-uimode="expert"] .card-value { font-size: 34px; }
+  body[data-uimode="expert"] .cards .card { padding: 12px 10px 10px; gap: 6px; }
+}
+@media (min-width: 1181px) and (max-width: 1279.98px) {
+  body[data-uimode="expert"] .card-value { font-size: 30px; }
+  body[data-uimode="expert"] .cards .card { padding: 12px 8px 10px; gap: 4px; }
+}
+@media (min-width: 841px) and (max-width: 1180.98px) {
+  body[data-uimode="expert"] .card-value { font-size: 30px; font-weight: 500; }
+  body[data-uimode="expert"] .cards .card { flex-wrap: wrap; padding: 11px 10px 9px; gap: 4px 8px; }
+}
+@media (max-width: 840px) {
+  body[data-uimode="expert"] .card-value { font-size: 32px; font-weight: 500; }
+  body[data-uimode="expert"] .cards .card { flex-wrap: wrap; padding: 11px 12px 9px; }
+}
+
+/* A. Archives: full-width strip under the cards, with the Public-mode chip look. */
+body[data-uimode="expert"] .ribbon-row { flex-direction: column; flex-wrap: nowrap; }
+body[data-uimode="expert"] .cards { flex: none; width: 100%; align-self: stretch; }
+@media (min-width: 841px) {
+  body[data-uimode="expert"] .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+body[data-uimode="expert"] .coverage-row { flex: none; width: 100%; }
+/* The strip and its chips keep the original token values (the same ones Public
+   mode uses), so rules 30-32 above do not retint them. */
+[data-theme="dark"] body[data-uimode="expert"] .coverage-row {
+  --md-surface-low: #131822;
+  --md-surface-container: #181f2b;
+  --md-outline-variant: rgba(176, 196, 226, 0.06);
+  --md-outline: rgba(176, 196, 226, 0.24);
+  --md-on-surface-muted: #8a98b0;
+  --md-on-surface-variant: #9aa7bd;
+}
+[data-theme="light"] body[data-uimode="expert"] .coverage-row {
+  --md-outline-variant: rgba(24, 38, 62, 0.11);
+  --md-outline: rgba(24, 38, 62, 0.22);
+  --md-on-surface-muted: #56637a;
+  --md-on-surface-variant: #46536a;
+}
+/* One line per chip. Phones wrap as Public mode does: the longest chips are
+   wider than the screen. */
+@media (min-width: 841px) {
+  body[data-uimode="expert"] .cov-chip { white-space: nowrap; }
+}
+
+/* ---- Inspector fit: both modes (Public and Expert). These rules are
+   deliberately NOT scoped to Expert; the owner asked for the same fit in both.
+   They only reach the Triage Inspector (.verdict-col / .verdict-box). ---- */
+@media (min-width: 1181px) {
+  /* Hug the content; the 640px max-height above still applies, then it scrolls. */
+  .verdict-col { align-self: start; }
+  .verdict-box { flex: 0 1 auto; min-height: 0; }
+}
+.verdict-box > * { flex-shrink: 0; }
+/* One shared label column, as wide as the longest note label. */
+.verdict-box .verdict-flags {
+  display: grid;
+  grid-template-columns: fit-content(160px) minmax(0, 1fr);
+  gap: 4px 8px;
+  align-items: baseline;
+}
+.verdict-box .verdict-flag { display: contents; }
+.verdict-box .vf-tag { justify-self: start; max-width: 100%; }
+.verdict-box .vf-text,
+.verdict-box .v-detail { min-width: 0; overflow-wrap: break-word; }
+.verdict-box .score-chip { max-width: 100%; }
+.verdict-box .watch-tag-pill { height: auto; min-height: 20px; padding: 2px 7px; }
+/* Measurements fold: ease the height where the browser supports it; elsewhere
+   it opens at once, as before. The global reduced-motion rule does not reach
+   ::details-content, so it is switched off again below. */
+@supports selector(::details-content) {
+  .verdict-box .measure-details { interpolate-size: allow-keywords; }
+  .verdict-box .measure-details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 180ms ease, content-visibility 180ms ease allow-discrete;
+  }
+  .verdict-box .measure-details[open]::details-content { block-size: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .verdict-box .measure-details::details-content { transition: none; }
+  }
+}
+/* ---- end of Inspector fit: both modes ---- */
+
+/* 37. Panel titles and a light lift. */
+body[data-uimode="expert"] .section-label { font-size: 13px; }
+body[data-uimode="expert"] .panel { box-shadow: var(--md-shadow-1); }
+
+/* 38. Table scanning: clearer header, hover, and a selection marker that is a
+   shape as well as a tint. */
+body[data-uimode="expert"] :is(.detections-table, .movers-table, .objects-table, .sources-table) thead th {
+  color: var(--md-on-surface-variant);
+  border-bottom: 1px solid var(--md-outline);
+}
+body[data-uimode="expert"] :is(.detections-table, .movers-table, .objects-table) tbody tr:not(.selected):hover {
+  background: color-mix(in srgb, var(--md-primary) 9%, transparent);
+}
+body[data-uimode="expert"] .detections-table tbody tr.selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--md-primary);
+}
+
+/* 39. Detection rows of about 36px on desktop. */
+@media (min-width: 841px) {
+  body[data-uimode="expert"] .star-btn { width: 24px; height: 24px; }
+  body[data-uimode="expert"] .detections-table tbody td { padding: 6px 8px; }
+}
+
+/* 40. Inspector: separate the measurements from the notes. */
+body[data-uimode="expert"] .verdict-table { border-top: 1px solid var(--md-outline); }
+body[data-uimode="expert"] .verdict-table .v-num { color: var(--md-on-surface); }
+body[data-uimode="expert"] .score-chip { border: 1px solid var(--md-outline-variant); }
+
+/* 41. Map controls: visible edges. */
+body[data-uimode="expert"] .tool-chip:not([aria-pressed="true"]) { border-color: var(--md-outline); }
+body[data-uimode="expert"] .segmented .seg.active {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-primary) 55%, transparent);
+}
+
+/* ============================================================================
+   V6 redesign layer (SPHEREX-LENS_V6_REDESIGN_SPEC v6.1)
+   Night-observatory look layered over the rules above. Ids, data attributes
+   and behaviour are unchanged; only presentation lives here.
+   ============================================================================ */
+
+/* ---- V6 P1: page, type, focus ---- */
+html, body {
+  background: var(--md-surface);
+  font-size: 14px;
+  line-height: 1.5;
+}
+b, strong { font-weight: 600; }
+:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 3px;
+}
+::selection { background: rgba(var(--glow), 0.35); color: var(--md-on-surface); }
+.mono, code, kbd { font-family: var(--font-mono); }
+
+/* ---- V6 P1: rail (desktop; phone keeps the bottom bar) ---- */
+@media (min-width: 841px) {
+  .m3-rail {
+    width: var(--rail-w);
+    flex: 0 0 var(--rail-w);
+    background: var(--md-surface);
+    border-right: 1px solid var(--line);
+    padding: 14px 6px 12px;
+  }
+  .rail-brand { width: auto; gap: 6px; }
+  .rail-item { width: 80px; padding: 6px 2px 7px; border-radius: 16px; }
+  .rail-pill { width: 44px; height: 30px; border-radius: 15px; }
+  .rail-item.active::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(#3A33E0, #6A2CFF, #B36BFF, #E0B3FF);
+    box-shadow: 0 0 10px rgba(var(--glow), 0.6);
+  }
+}
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+}
+.rail-group {
+  width: auto;
+  margin-top: 14px;
+  margin-bottom: 3px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--md-on-surface-variant);
+}
+.rail-group:first-child { margin-top: 0; }
+.rail-label { font-size: 11.5px; font-weight: 500; }
+.rail-item { color: var(--md-on-surface-variant); transition: color 200ms ease; }
+.rail-item:hover { color: var(--md-on-surface); }
+.rail-item:hover .rail-pill { background: rgba(var(--ov), 0.08); color: inherit; }
+.rail-item.active .rail-pill,
+.rail-item[aria-expanded="true"] .rail-pill {
+  background: var(--md-surface-high);
+  color: var(--md-on-surface);
+  box-shadow: inset 0 0 0 1px rgba(var(--ov), 0.18);
+}
+.rail-badge {
+  top: -4px;
+  right: -2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+/* ---- V6 P1: top bar (sticky, solid, never see-through) + spectrum strip ---- */
+.chrome {
+  background: var(--md-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--line);
+  min-height: 60px;
+}
+@media (min-width: 841px) {
+  .chrome { padding: 12px clamp(16px, 2.2vw, 34px); gap: 14px; }
+  .chrome-left { gap: 18px; }
+}
+.brand-lockup { align-items: baseline; gap: 10px; }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-size: 12.5px;
+  letter-spacing: 0;
+  color: var(--md-on-surface-variant);
+}
+.bandswrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(var(--glow), 0.6));
+}
+[data-theme="light"] .bandswrap { filter: drop-shadow(0 0 5px rgba(var(--glow), 0.25)); }
+.bands {
+  height: 3px;
+  background: var(--spectrum);
+  opacity: 0.95;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 102 - 1px), transparent calc(100% / 102 - 1px) calc(100% / 102));
+          mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 102 - 1px), transparent calc(100% / 102 - 1px) calc(100% / 102));
+}
+
+/* ---- V6 P1: motion (spec 3.7) ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---- V6 P2: buttons (spec 5) ---- */
+.btn {
+  height: 34px;
+  padding: 0 16px;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  border-radius: var(--radius-pill);
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 220ms ease, filter 200ms ease, opacity 200ms ease;
+}
+.btn:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+.btn:disabled,
+.btn.is-disabled { opacity: 0.45; box-shadow: none; filter: none; }
+.btn-primary {
+  background: var(--pill);
+  color: var(--on-pill);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 0 22px rgba(var(--glow), 0.32);
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 0 0 4px rgba(var(--glow), 0.14), 0 0 30px rgba(var(--glow), 0.5);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); filter: brightness(0.98); }
+.btn-tonal,
+.btn-secondary,
+.btn-ghost {
+  background: transparent;
+  color: var(--md-on-surface);
+  border: 1px solid rgba(var(--ov), 0.28);
+}
+.btn-tonal:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled) {
+  background: var(--md-surface-high);
+  border-color: rgba(var(--glow), 0.45);
+  color: var(--md-on-surface);
+  filter: none;
+}
+.btn-ghost.active,
+.btn-tonal[aria-pressed="true"],
+.btn-ghost[aria-pressed="true"] {
+  background: var(--md-surface-high);
+  color: var(--md-primary);
+  border-color: rgba(var(--glow), 0.55);
+}
+.btn-icon-only {
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  border: 1px solid var(--line);
+}
+.btn-icon-only:hover { background: var(--md-surface-high); color: var(--md-on-surface); border-color: rgba(var(--ov), 0.32); }
+.btn-xs { height: 28px; padding: 0 11px; font-size: 12.5px; }
+.link-btn { color: var(--md-primary); }
+
+/* ---- V6 P2: segmented (Public/Expert, layers, views) ---- */
+.segmented {
+  padding: 3px;
+  gap: 2px;
+  background: var(--md-surface-container);
+  border: 0;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.segmented .seg {
+  height: 28px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+  transition: background 200ms ease, color 200ms ease;
+}
+.segmented .seg:hover:not(.active) { background: transparent; color: var(--md-on-surface); }
+.segmented .seg.active,
+.segmented .seg[aria-pressed="true"] {
+  background: var(--pill);
+  color: var(--on-pill);
+  font-weight: 600;
+  box-shadow: none;
+}
+body[data-uimode="expert"] .segmented .seg.active { box-shadow: none; }
+
+/* ---- V6 P2: tool chips, status pill, search trigger ---- */
+.tool-chip {
+  height: 30px;
+  padding: 0 12px;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--md-on-surface-variant);
+  font-size: 12.5px;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.tool-chip:hover { background: var(--md-surface-high); color: var(--md-on-surface); }
+.tool-chip[aria-pressed="true"],
+.tool-chip.active {
+  background: var(--md-surface-high);
+  color: var(--md-primary);
+  border-color: rgba(var(--glow), 0.55);
+}
+.status-pill {
+  height: 34px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--md-on-surface);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.status-pill:hover { background: var(--md-surface-high); border-color: rgba(var(--ov), 0.32); }
+.cmd-trigger {
+  height: 36px;
+  padding: 0 14px;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--md-on-surface-variant);
+  font-size: 13.5px;
+}
+.cmd-trigger:hover { color: var(--md-on-surface); border-color: rgba(var(--ov), 0.32); background: transparent; }
+.kbd-hint {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+}
+.more-menu-list {
+  background: var(--md-surface-container);
+  border: 0;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+.more-menu-item { border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+.more-menu-item:hover { background: var(--md-surface-high); }
+
+/* ---- V6 P2: inputs and selects ---- */
+.control-select,
+.control-input {
+  height: 36px;
+  padding: 0 12px;
+  background: var(--md-surface-high);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.dsp-select,
+.snapshot-select {
+  height: 30px;
+  font-size: 12.5px;
+  background: var(--md-surface-high);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.control-select:hover,
+.control-input:hover,
+.dsp-select:hover,
+.snapshot-select:hover { border-color: rgba(var(--glow), 0.45); }
+.control-select:focus,
+.control-input:focus,
+.dsp-select:focus,
+.snapshot-select:focus { border-color: rgba(var(--glow), 0.7); background: var(--md-surface-high); }
+:is(.control-select, .control-input, .dsp-select, .snapshot-select):focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 3px;
+}
+.control-input[aria-invalid="true"],
+.is-error > .control-select { border-color: var(--md-tertiary); }
+.control-input::placeholder { color: var(--md-on-surface-variant); opacity: 0.8; }
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] { accent-color: var(--md-primary); }
+
+/* ---- V6 P2: verdict badges, all 8 categories (spec 6). Text stays from CATEGORY_INFO. ---- */
+.badge {
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--badge-c, var(--md-on-surface-variant)) 14%, transparent);
+  color: var(--badge-c, var(--md-on-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--badge-c, var(--md-on-surface-variant)) 38%, transparent);
+}
+.badge-candidate { --badge-c: var(--v-candidate); }
+.badge-newast { --badge-c: var(--v-newast); }
+.badge-static { --badge-c: var(--v-static); }
+.badge-variable { --badge-c: var(--v-variable); }
+.badge-known,
+.badge-mover { --badge-c: var(--v-mover); }
+.badge-asteroid { --badge-c: var(--v-knownast); }
+.badge-artefact { --badge-c: var(--v-artefact); }
+/* Kind badges match the map legend: dipole, brighter, fainter */
+.badge-dipole { --badge-c: var(--v-mover); }
+.badge-monopole { --badge-c: var(--v-static); }
+.badge-monopole_negative { --badge-c: var(--v-variable); }
+.badge-candidate,
+.badge-newast,
+.badge-static,
+.badge-variable,
+.badge-known,
+.badge-mover,
+.badge-asteroid,
+.badge-artefact,
+.badge-dipole,
+.badge-monopole,
+.badge-monopole_negative {
+  background: color-mix(in srgb, var(--badge-c) 14%, transparent);
+  color: var(--badge-c);
+}
+[data-theme="light"] .badge-dipole,
+[data-theme="light"] .badge-monopole { color: var(--badge-c); }
+
+/* Count pills */
+.tab-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.wb-tab.active .tab-count { background: var(--gold-fill); color: var(--on-gold); }
+
+/* ---- V6 P2: tables ---- */
+.table-wrap { border-radius: var(--radius-md); }
+table.detections-table,
+table.movers-table,
+table.objects-table,
+table.sources-table { font-size: 14px; font-variant-numeric: tabular-nums; }
+:is(.detections-table, .movers-table, .objects-table, .sources-table) thead th {
+  background: var(--md-surface-container);
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+:is(.detections-table, .movers-table, .objects-table, .sources-table) tbody td { border-bottom: 0; }
+:is(.detections-table, .movers-table, .objects-table, .sources-table) tbody tr:hover { background: rgba(var(--ov), 0.06); }
+.detections-table tbody tr.selected,
+:is(.detections-table, .movers-table, .objects-table, .sources-table) tbody tr[aria-selected="true"] {
+  background: rgba(var(--glow), 0.15);
+  box-shadow: inset 2px 0 0 var(--md-primary);
+}
+:is(.detections-table, .movers-table, .objects-table, .sources-table) tbody tr:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: -2px;
+}
+
+/* ---- V6 P2: popovers, tooltips, map tip (always a dark chip over the map) ---- */
+.tip-popover {
+  background: var(--md-surface-high);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 44px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#glossary-popover {
+  background: var(--md-surface-high);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+#map-tip {
+  background: var(--hud-bg);
+  color: var(--hud-tx);
+  border-color: rgba(209, 184, 255, 0.2);
+}
+
+/* ---- V6 P2: dialog surfaces (titles and close buttons in P6) ---- */
+.win-dialog,
+.guide-sheet {
+  background: var(--md-surface-container);
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+.guide {
+  background: rgba(5, 3, 16, 0.66);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+[data-theme="light"] .guide { background: rgba(21, 10, 61, 0.42); }
+
+/* ---- V6 P2: phone header brand size ---- */
+@media (max-width: 840px) {
+  .brand-name { font-size: 21px; }
+  .chrome { min-height: 52px; }
+}
+
+/* ---- V6 P3: the V6 tokens replace the Expert-polish retint (rules 30-32 and A above) ---- */
+[data-theme="dark"] body[data-uimode="expert"],
+[data-theme="dark"] body[data-uimode="expert"] .coverage-row {
+  --md-surface-low: #0F0A26;
+  --md-surface-container: #120E2C;
+  --md-surface-high: #1C1640;
+  --md-surface-highest: #261E52;
+  --md-outline-variant: rgba(209, 184, 255, 0.12);
+  --md-outline: rgba(209, 184, 255, 0.24);
+  --md-on-surface-muted: #A9A3CC;
+  --md-on-surface-variant: #A9A3CC;
+}
+[data-theme="light"] body[data-uimode="expert"],
+[data-theme="light"] body[data-uimode="expert"] .coverage-row {
+  --md-surface-low: #FAF9FE;
+  --md-surface-container: #FFFFFF;
+  --md-surface-high: #EDE9F8;
+  --md-surface-highest: #E2DCF3;
+  --md-outline-variant: rgba(21, 10, 61, 0.14);
+  --md-outline: rgba(21, 10, 61, 0.26);
+  --md-on-surface-muted: #4D4679;
+  --md-on-surface-variant: #4D4679;
+}
+
+/* ---- V6 P3: KPI cards (spec 8.1, 3.6). No coloured top line; glow-and-echo on the selected card. ---- */
+body[data-uimode] .cards { gap: 14px; padding: 8px 8px 0; margin: 0 -8px; }
+body[data-uimode] .cards .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: 0;
+  min-height: 0;
+  padding: 16px 20px 14px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--md-surface-container);
+  box-shadow: 0 0 0 1px var(--line), 0 16px 34px -22px rgba(var(--glow), 0.6);
+  cursor: pointer;
+  transition: box-shadow 250ms ease, background 250ms ease;
+}
+body[data-uimode] .cards .card:hover {
+  background: var(--md-surface-container);
+  box-shadow: 0 0 0 1px rgba(var(--glow), 0.45), 0 0 26px rgba(var(--glow), 0.22);
+}
+body[data-uimode] .cards .card[aria-pressed="true"],
+body[data-uimode] .cards .card.has-hit[aria-pressed="true"] {
+  background: linear-gradient(155deg, rgba(var(--glow), 0.17), var(--md-surface-container) 62%);
+  box-shadow: 0 0 0 1px rgba(var(--glow), 0.7), 0 0 0 6px rgba(var(--glow), 0.11),
+              0 0 0 13px rgba(var(--glow), 0.05), 0 0 42px rgba(var(--glow), 0.4);
+}
+body[data-uimode] .cards .card.has-hit:not([aria-pressed="true"]) {
+  background: var(--md-surface-container);
+  border: 0;
+  box-shadow: 0 0 0 1px rgba(var(--gold-rgb), 0.35), 0 16px 34px -22px rgba(var(--gold-rgb), 0.5);
+}
+body[data-uimode] .cards .card:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+body[data-uimode] .cards .card .card-meta { display: contents; }
+body[data-uimode] .cards .card-label {
+  order: 1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+body[data-uimode] .cards .card-value {
+  order: 2;
+  margin: 4px 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.2vw, 58px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--md-on-surface);
+}
+body[data-uimode] .cards .card-hint {
+  order: 3;
+  font-size: 13.5px;
+  color: var(--md-on-surface-variant);
+}
+body[data-uimode] .cards #card-unknown { color: var(--v-candidate); }
+body[data-uimode] .cards .card[aria-pressed="true"] .card-value { text-shadow: 0 0 26px rgba(var(--glow), 0.7); }
+body[data-uimode] .cards .card[aria-pressed="true"] #card-unknown { text-shadow: 0 0 26px rgba(var(--gold-rgb), 0.55); }
+[data-theme="light"] body[data-uimode] .cards .card[aria-pressed="true"] .card-value,
+[data-theme="light"] body[data-uimode] .cards .card[aria-pressed="true"] #card-unknown { text-shadow: none; }
+body[data-uimode] .cards .card .gloss-term { cursor: help; }
+
+/* ---- V6 P3: Archives coverage row (spec 7.3, 5). Restyle only; markup from renderCoverage. ---- */
+body[data-uimode] .coverage-row {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+}
+body[data-uimode] .coverage-title,
+.quick-fields-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--md-on-surface-variant);
+}
+.coverage-chips,
+.quick-fields-list {
+  position: relative; /* keeps .sr-only text inside the scroller */
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  gap: 10px;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 2px 5px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  cursor: grab;
+}
+.coverage-chips::-webkit-scrollbar,
+.quick-fields-list::-webkit-scrollbar { display: none; }
+.coverage-chips.dragging,
+.quick-fields-list.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+body[data-uimode] .cov-chip {
+  flex: none;
+  scroll-snap-align: start;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 1;
+  background: var(--chip-bg);
+  color: var(--chip-tx);
+  border: 1px solid var(--chip-bd);
+  transition: background 200ms ease;
+}
+body[data-uimode] .cov-chip:hover { background: var(--chip-hv); }
+body[data-uimode] .cov-chip[data-state="no"] { opacity: 0.55; border-style: solid; }
+body[data-uimode] .cov-chip[data-state="unknown"] { border-style: dashed; }
+body[data-uimode] .cov-chip[data-state="error"],
+body[data-uimode] .cov-chip[data-state="unavailable"] { border-style: dashed; }
+.cov-chip .cov-mark { font-family: var(--font-ui); font-size: 13px; font-weight: 700; opacity: 1; }
+.cov-chip[data-state="yes"] .cov-mark { color: var(--md-success); }
+.cov-chip[data-state="no"] .cov-mark,
+.cov-chip[data-state="unknown"] .cov-mark { color: var(--md-on-surface-variant); }
+.cov-chip .cov-detail { font-family: var(--font-mono); font-size: 12px; font-weight: 400; opacity: 0.9; }
+
+/* Shared scroll affordance (only when the row overflows) */
+.v6-scroller { position: relative; }
+.v6-scroller.is-overflow:not(.at-end) :is(.coverage-chips, .quick-fields-list) {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent);
+}
+.chip-scroll-next {
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--md-surface-high);
+  color: var(--md-on-surface);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+.v6-scroller.is-overflow:not(.at-end) .chip-scroll-next { display: grid; }
+.chip-scroll-next:hover { background: var(--md-surface-highest); }
+@media (prefers-reduced-motion: no-preference) {
+  .v6-scroller.nudge-once.is-overflow:not(.at-end) .chip-scroll-next { animation: v6-nudge 1.6s ease-in-out 4; }
+  @keyframes v6-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+}
+
+/* ---- V6 P3: Quick fields (built from #target-select options) ---- */
+.quick-fields {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 4px;
+  min-width: 0;
+}
+.quick-fields[hidden] { display: none; }
+.quick-fields-title { flex: none; }
+.quick-fields-list { justify-content: flex-start; flex: 1 1 auto; min-width: 0; padding-right: 44px; }
+.quick-field {
+  flex: none;
+  scroll-snap-align: start;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--chip-bd);
+  background: var(--chip-bg);
+  color: var(--chip-tx);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 200ms ease, box-shadow 220ms ease;
+}
+.quick-field:hover { background: var(--chip-hv); }
+.quick-field[aria-pressed="true"] {
+  background: var(--b3);
+  color: #0A0224;
+  border-color: transparent;
+  box-shadow: 0 0 0 4px rgba(var(--chip-glow), 0.22), 0 0 24px rgba(var(--chip-glow), 0.6);
+}
+[data-theme="light"] .quick-field[aria-pressed="true"] { background: var(--b1); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(var(--chip-glow), 0.18); }
+.quick-field:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+@media (max-width: 840px) {
+  .quick-fields { padding: 8px 10px 2px; }
+  .quick-fields-title { display: none; }
+}
+
+/* ---- V6 P4: page grid (spec 7.1 Public, 7.2 Expert). .map-layout dissolves into the grid. ---- */
+:root,
+[data-theme] { --mark-ring: #FFE9A8; }
+body[data-uimode] .workspace {
+  display: grid;
+  gap: 18px 28px;
+  align-items: start;
+  max-width: 1840px;
+  padding: 18px clamp(16px, 2.2vw, 34px) 46px;
+}
+body[data-uimode] .workspace > * { min-width: 0; }
+body[data-uimode] .map-layout { display: contents; }
+body[data-uimode] .verdict-col { max-height: none; }
+
+body[data-uimode="public"] .workspace {
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  grid-template-areas: "arch arch" "brief viewer" "strip strip" "deck deck";
+}
+/* The fixed dock never covers the last content or the footer. */
+body[data-uimode="public"] .app-main { padding-bottom: calc(var(--dock-h) + 30px); }
+body[data-uimode="public"] .ribbon-row { grid-area: arch; }
+body[data-uimode="public"] .public-briefing { grid-area: brief; }
+body[data-uimode="public"] .map-col { grid-area: viewer; }
+body[data-uimode="public"] .det-strip { grid-area: strip; }
+body[data-uimode="public"] .workbench-deck { grid-area: deck; }
+body[data-uimode="public"] .verdict-col { grid-column: 1 / -1; grid-row: 1; }
+
+/* Public pages (dock). Sky is the default when no page is set yet. */
+body[data-uimode="public"]:not([data-v6page="triage"]) .verdict-col { display: none; }
+body[data-uimode="public"][data-v6page="triage"] .verdict-col {
+  width: 100%;
+  max-width: 940px;
+  margin-inline: auto;
+}
+body[data-uimode="public"][data-v6page]:not([data-v6page="sky"]) :is(.public-briefing, .ribbon-row, .map-col, .det-strip) {
+  display: none !important;
+}
+body[data-uimode="public"]:not([data-v6page]) .workbench-deck,
+body[data-uimode="public"]:is([data-v6page="sky"], [data-v6page="triage"]) .workbench-deck { display: none; }
+body[data-uimode="public"] .wb-tabbar { display: none; }
+
+body[data-uimode="expert"] .workspace {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: "xtop xtop" "viewer aside" "stripx aside" "deck deck";
+}
+body[data-uimode="expert"] .ribbon-row { grid-area: xtop; }
+body[data-uimode="expert"] .map-col { grid-area: viewer; }
+body[data-uimode="expert"] .det-strip { grid-area: stripx; }
+body[data-uimode="expert"] .verdict-col { grid-area: aside; align-self: start; }
+body[data-uimode="expert"] .workbench-deck { grid-area: deck; }
+
+@media (max-width: 1060px) {
+  body[data-uimode="public"] .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "arch" "brief" "viewer" "strip" "deck";
+  }
+  body[data-uimode="expert"] .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "xtop" "viewer" "stripx" "aside" "deck";
+  }
+}
+
+/* ---- V6 P4: panels and the sky viewer frame (spec 8.3) ---- */
+body[data-uimode] .panel {
+  background: var(--md-surface-container);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--line), 0 16px 34px -22px rgba(var(--glow), 0.45);
+}
+body[data-uimode] .panel-bar {
+  padding: 12px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+.section-label {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--md-on-surface);
+}
+body[data-uimode] .map-wrap {
+  width: min(100%, 78vh);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 12px auto;
+  border-radius: 10px;
+  background: var(--media);
+}
+body[data-uimode="expert"] .map-wrap { width: min(100% - 24px, 70vh); }
+@media (max-width: 840px) {
+  body[data-uimode] .map-wrap { width: 100%; margin: 0; border-radius: 0; }
+}
+:is(#map-readout, .map-zoom, .map-scalebar) {
+  background: var(--hud-bg);
+  color: var(--hud-tx);
+  border-color: rgba(209, 184, 255, 0.18);
+}
+/* HUD chips sit on the dark map in both themes, so their contents use HUD colours */
+.map-zoom button,
+.map-zoom #zoom-label {
+  background: transparent;
+  color: var(--hud-tx);
+  border-color: rgba(209, 184, 255, 0.25);
+}
+.map-zoom button:hover { background: rgba(209, 184, 255, 0.16); }
+.sw-dipole { background: var(--v-mover); }
+.sw-monopole { background: var(--v-static); }
+.sw-fainter { background: var(--v-variable); }
+.sw-asteroid { background: var(--v-knownast); }
+.sw-newast { background: var(--v-newast); }
+
+/* ---- V6 P4: public briefing, three voices (spec 8.2). Never sticky. ---- */
+body[data-uimode] .public-briefing {
+  position: static;
+  display: grid;
+  align-content: start;
+  justify-content: stretch;
+  gap: 6px;
+  padding: 6px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.public-briefing .briefing-kicker {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--md-on-surface-variant);
+}
+.briefing-headline {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  color: var(--md-on-surface);
+  text-wrap: balance;
+}
+body[data-uimode="public"] .briefing-headline { font-size: clamp(30px, 3.4vw, 50px); }
+.briefing-headline .bh-num { font-size: 1.22em; color: var(--v-candidate); }
+.briefing-headline .bh-look { font-style: italic; font-weight: 600; color: var(--md-primary); }
+[data-theme="dark"] .briefing-headline .bh-num { text-shadow: 0 0 28px rgba(var(--gold-rgb), 0.55); }
+[data-theme="dark"] .briefing-headline .bh-look { text-shadow: 0 0 26px rgba(var(--glow), 0.8); }
+.briefing-summary {
+  margin: 0 0 14px;
+  max-width: 70ch;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--md-on-surface-variant);
+  text-wrap: pretty;
+}
+.briefing-summary b { font-weight: 600; color: var(--md-on-surface); }
+.briefing-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+.briefing-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--md-on-surface);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 200ms ease;
+}
+.briefing-jump:hover { background: rgba(var(--glow), 0.14); }
+.briefing-jump-dot { width: 9px; height: 9px; border-radius: 50%; }
+.briefing-jump .jump-snr { font-weight: 700; }
+
+/* ---- V6 P4: detection strip (spec 5, 7.1) ---- */
+body[data-uimode] .det-strip {
+  gap: 12px;
+  padding: 16px 18px 18px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--md-surface-container);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.det-strip-head { font-size: 13.5px; color: var(--md-on-surface-variant); }
+.det-strip-all { color: var(--md-primary); font-weight: 500; }
+body[data-uimode] .det-strip-list {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 10px;
+  overflow: visible;
+  padding: 4px;
+}
+body[data-uimode="expert"] .det-strip-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1200px) {
+  body[data-uimode] .det-strip-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  body[data-uimode] .det-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.det-chip {
+  gap: 5px;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--md-surface-container);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: background 200ms ease, box-shadow 220ms ease;
+}
+.det-chip:hover { background: var(--md-surface-high); border-color: transparent; }
+.det-chip.selected {
+  background: var(--md-surface-high);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--v-candidate), 0 0 0 4px rgba(var(--gold-rgb), 0.13), 0 0 22px rgba(var(--gold-rgb), 0.3);
+}
+.det-chip:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+.det-chip-stamp { border-radius: 6px; background: var(--media); }
+.det-chip-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.det-chip-label::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, var(--v-artefact));
+}
+.det-chip[data-cat="CANDIDATE"] { --dot: var(--v-candidate); }
+.det-chip[data-cat="POSSIBLE_UNKNOWN_ASTEROID"] { --dot: var(--v-newast); }
+.det-chip[data-cat="KNOWN_STATIC_CHANGED"] { --dot: var(--v-static); }
+.det-chip[data-cat="KNOWN_VARIABLE"] { --dot: var(--v-variable); }
+.det-chip[data-cat="KNOWN_MOVER"] { --dot: var(--v-mover); }
+.det-chip[data-cat="KNOWN_ASTEROID"] { --dot: var(--v-knownast); }
+.det-chip-snr { font-size: 12px; color: var(--md-on-surface-variant); }
+
+/* ---- V6 P4: triage inspector (spec 8.4). Text from renderVerdict unchanged. ---- */
+.verdict-box { padding: 16px 18px; }
+.verdict-box canvas,
+.verdict-box img { border-radius: 10px; }
+.verdict-table th { color: var(--md-on-surface-variant); font-weight: 500; }
+.verdict-head .badge { font-size: 13px; padding: 5px 12px; }
+
+/* ---- V6 P4: Public bottom dock (built in app.js; Public only) ---- */
+.v6-dock {
+  position: fixed;
+  left: calc(50% + var(--rail-w) / 2);
+  bottom: 14px;
+  z-index: 110;
+  display: flex;
+  gap: 2px;
+  max-width: calc(100vw - var(--rail-w) - 32px);
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--md-surface-container);
+  box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.v6-dock::-webkit-scrollbar { display: none; }
+.v6-dock-item {
+  position: relative;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-width: 88px;
+  min-height: 52px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+.v6-dock-item:hover { color: var(--md-on-surface); background: rgba(var(--ov), 0.06); }
+.v6-dock-item[aria-current="page"] {
+  color: var(--md-on-surface);
+  background: var(--md-surface-high);
+  box-shadow: inset 0 0 0 1px rgba(var(--glow), 0.35), 0 0 18px rgba(var(--glow), 0.22);
+}
+.v6-dock-item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--md-primary);
+}
+.v6-dock-item:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+@media (max-width: 840px) {
+  .v6-dock {
+    left: 8px;
+    right: 8px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    transform: none;
+  }
+  body[data-uimode="public"] .app-main { padding-bottom: calc(var(--dock-h) + 24px); }
+}
+
+/* ---- V6 P4: phone fixes (keep the owner's phone choices) ---- */
+@media (max-width: 840px) {
+  .briefing-actions { display: none; }
+  .cmd-trigger { width: 36px; padding: 0; justify-content: center; gap: 0; }
+  .cmd-trigger .kbd-hint { display: none; }
+}
+
+/* ---- V6 P5: workbench tab bar (centred, Expert) and panels (spec 7.2, 5) ---- */
+.workbench-deck { gap: 18px; }
+body[data-uimode] .wb-tabbar {
+  align-self: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  gap: 2px;
+  padding: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--md-surface-container);
+  box-shadow: 0 0 0 1px var(--line);
+  scrollbar-width: none;
+}
+.wb-tabbar::-webkit-scrollbar { display: none; }
+.wb-tab {
+  height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: 9px;
+  color: var(--md-on-surface-variant);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 200ms ease, color 200ms ease;
+}
+.wb-tab:hover:not(.active) { background: rgba(var(--ov), 0.06); color: var(--md-on-surface); }
+.wb-tab.active {
+  background: var(--md-surface-high);
+  color: var(--md-on-surface);
+  font-weight: 600;
+}
+.wb-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--md-primary);
+}
+.wb-tab:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+.wb-panel { display: grid; gap: 18px; }
+.wb-panel[hidden] { display: none; }
+.split-row { gap: 18px; }
+body[data-uimode="expert"] .wb-panel .panel-bar { padding: 12px 20px; }
+.panel-title-wrap h2.section-label,
+.panel-title-wrap h3.section-label { font-size: 21px; }
+.tab-empty-note {
+  margin: 12px;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  color: var(--md-on-surface-variant);
+}
+
+/* ---- V6 P5: charts (spec 8.6). Bars, bins and values come from app.js unchanged. ---- */
+.chart-grid { gap: 14px; padding: 16px 18px 18px; justify-items: center; }
+.chart {
+  width: 100%;
+  max-width: 720px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--chart-bg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.chart figcaption {
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--md-on-surface);
+}
+.chart canvas { height: 200px; border-radius: 6px; }
+body[data-uimode="expert"] .chart canvas { height: 180px; max-height: 230px; }
+
+/* ---- V6 P5: notes, pairs and provenance boxes (spec 8.7) ---- */
+#history-out,
+.history-out {
+  background: var(--md-surface-high);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.pair-row { font-family: var(--font-mono); font-size: 13px; border-bottom: 1px solid var(--line); }
+.archive-line { font-size: 13.5px; border-bottom: 1px solid var(--line); }
+.expert-access { background: transparent; }
+
+/* ---- V6 P6: dialogs, drawers, palette (spec 8.8, 5). Behaviour (focus trap, Esc, drag) unchanged. ---- */
+.win-dialog,
+.guide-sheet,
+.cmd-sheet,
+dialog.modal {
+  background: var(--md-surface-container);
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, 0.55);
+  color: var(--md-on-surface);
+}
+[data-theme="light"] :is(.win-dialog, .guide-sheet, .cmd-sheet, dialog.modal) {
+  box-shadow: 0 0 0 1px var(--line), 0 30px 70px rgba(21, 10, 61, 0.22);
+}
+dialog.modal::backdrop {
+  background: rgba(5, 3, 16, 0.66);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.drawer-backdrop { background: rgba(5, 3, 16, 0.66); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+[data-theme="light"] .drawer-backdrop,
+[data-theme="light"] dialog.modal::backdrop { background: rgba(21, 10, 61, 0.42); }
+.m3-drawer {
+  background: var(--md-surface-container);
+  border-left: 0;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  box-shadow: 0 0 0 1px var(--line), -30px 0 80px rgba(0, 0, 0, 0.45);
+}
+
+/* Title bars and titles */
+.win-titlebar {
+  padding: 14px 16px 12px 20px;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+.win-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+dialog.modal .win-title { font-size: 30px; }
+.win-title-meta { font-size: 12.5px; color: var(--md-on-surface-variant); }
+.guide-head { padding: 18px 20px 14px 24px; border-bottom: 1px solid var(--line); background: transparent; }
+.guide-head h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.guide-kicker {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--md-on-surface-variant);
+}
+.win-close {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--md-on-surface);
+  font-size: 22px;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.win-close:hover { background: var(--md-surface-high); border-color: rgba(var(--ov), 0.32); }
+.win-close:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+.win-body { padding: 16px 20px; }
+
+/* Guide tabs */
+.guide-tabs { gap: 2px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
+.guide-tab {
+  border-radius: 9px 9px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+.guide-tab.active {
+  background: var(--md-surface-high);
+  color: var(--md-on-surface);
+  box-shadow: inset 0 -2px 0 var(--md-primary);
+}
+
+/* Command palette */
+.cmd-backdrop { background: rgba(5, 3, 16, 0.66); }
+[data-theme="light"] .cmd-backdrop { background: rgba(21, 10, 61, 0.42); }
+.cmd-input-row { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.cmd-input { font-size: 16px; background: transparent; color: var(--md-on-surface); }
+.cmd-group-label { font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--md-on-surface-variant); }
+.cmd-item { padding: 9px 12px; border-radius: 10px; font-size: 14px; }
+.cmd-item:hover,
+.cmd-item.active {
+  background: var(--md-surface-high);
+  color: var(--md-on-surface);
+  box-shadow: inset 2px 0 0 var(--md-primary);
+}
+.cmd-item-sub { font-size: 12.5px; color: var(--md-on-surface-variant); }
+.cmd-item.active .cmd-item-sub,
+.cmd-item:hover .cmd-item-sub { color: var(--md-on-surface-variant); }
+
+/* ---- V6 P7: accessibility (spec 10). Contrast wins over the 55% opacity in spec 5. ---- */
+body[data-uimode] .cov-chip[data-state="no"] {
+  opacity: 1;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  border-color: var(--chip-bd);
+}
+.tsep { color: var(--md-on-surface-variant); }
+
+/* Minimum 12px for reading text; coordinates 12.5px (spec 3.4). Rail labels and
+   count pills keep their spec sizes (11.5px, 11px). */
+:is(.tb-label, #tog-live-label, .help-btn, #action-message, .gloss-pill, .legend-item, .legend-item .gloss-term,
+    .footer, .footer *, .tk, .tsep, .snapshot-caption, .snapshot-play, #snapshot-play-label, .snapshot-play-icon,
+    .map-info, .map-info-tag, .map-chip, .mi-line, .mi-k, .mi-v, #det-pos-label, .score-chip, .v-pill,
+    .lbl-expert, .vf-text, .vf-tag, #det-filter-count, .m3-chip, .det-slider-label, #det-min-snr-val, #det-min-ml-val,
+    .detections-table th, .movers-table th, .objects-table th, .sources-table th, .card-hint,
+    .freshness-badge, .field-legend, .guide-kicker, .vet-facts dt, .win-title-meta, .mode-hint) {
+  font-size: max(12px, 1em);
+}
+:is(.tb-label, #tog-live-label, #action-message, .legend-item, .footer, .tk, .tsep, .snapshot-caption,
+    #snapshot-play-label, .map-info, .map-info-tag, .map-chip, .mi-line, .mi-k, .mi-v, #det-pos-label,
+    .score-chip, .v-pill, .vf-text, .vf-tag, #det-filter-count, .m3-chip, #det-min-snr-val, #det-min-ml-val,
+    .freshness-badge, .field-legend, .win-title-meta, .mode-hint) { font-size: 12px; }
+.help-btn { font-size: 12px; }
+:is(#kv-ra, #kv-dec, #kv-type) { font-size: 12.5px; }
+:is(.detections-table, .movers-table, .objects-table, .sources-table) th { font-size: 12.5px; }
+.lbl-expert { font-size: inherit; }
+
+/* Targets >= 40px on touch for chips and dock items (spec 10) */
+@media (pointer: coarse) {
+  .quick-field, .briefing-jump, .tool-chip, .m3-chip, .v6-dock-item { min-height: 40px; }
+}
+
+.det-sliders span { font-size: 12px; }
+
+/* Table text: 13px minimum in cells (spec 3.4 asks 14px; numeric columns stay compact) */
+:is(.detections-table, .movers-table, .objects-table, .sources-table) tbody td { font-size: 13px; }
+.detections-table tbody td:nth-child(6), .detections-table tbody td:nth-child(7) { font-size: 12.5px; }
+.row-btn { font-size: 12px; }
+:is(.obj-note, .det-strip-head) { font-size: 12px; }
+
+/* ---- V6 P7: web interface guideline fixes ---- */
+/* The sticky top bar and the Public dock never cover a focused or scrolled-to element. */
+html { scroll-padding-top: 84px; }
+body[data-uimode="public"] { scroll-padding-bottom: calc(var(--dock-h) + 30px); }
+html:has(body[data-uimode="public"]) { scroll-padding-bottom: calc(var(--dock-h) + 30px); }
+/* Scrolling inside a sheet, drawer or palette does not scroll the page behind it. */
+:is(.m3-drawer, .guide-sheet, .sheet-body, .cmd-results, .win-body, dialog.modal) { overscroll-behavior: contain; }
+/* No double-tap zoom delay on controls. */
+:is(button, .btn, .seg, .tool-chip, .quick-field, .cov-chip, .v6-dock-item, .det-chip, .cards .card) { touch-action: manipulation; }
+
+/* ---- V6 P8: intro overlay and sphere logo (drop with the P8 section in app.js) ---- */
+.rail-brand .v6-logo { display: block; width: 44px; height: 44px; }
+.rail-brand:has(.v6-logo) .brand-logo { display: none; }
+.v6-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: var(--md-surface);
+}
+.v6-intro[hidden] { display: none; }
+.v6-intro-sphere { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v6-intro-skip { position: absolute; top: 18px; right: 18px; }
+.v6-intro-caps { position: absolute; left: 0; right: 0; bottom: 12vh; height: 7.5em; pointer-events: none; }
+.v6-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(92vw, 820px);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 46px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--md-on-surface);
+  opacity: 0;
+}
+.v6-cap.show { opacity: 1; }
+.v6-cap small {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--md-on-surface-variant);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v6-cap { transition: opacity 700ms ease; }
+}
+
+
+/* ============================================================================
+   V6.2 fidelity pass: match spherex-lens-draft-v6.1.html more closely.
+   Presentation only. Owner feedback 2026-12-04.
+   ========================================================================== */
+
+/* Control bar: draft spacing (room under the spectrum line, 42px controls, 15px text) */
+body[data-uimode] .control-bar {
+  gap: 10px 12px;
+  padding: 16px clamp(16px, 2.2vw, 34px) 10px;
+  background: transparent;
+  border-bottom: 0;
+}
+body[data-uimode="public"] .control-bar { justify-content: center; }
+body[data-uimode] .control-bar .tb-group { gap: 10px; }
+body[data-uimode] .control-bar .tb-label { font-size: 13.5px; margin-right: 2px; }
+body[data-uimode] .control-bar #target-select {
+  height: 42px;
+  min-width: 260px;
+  padding: 0 14px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+body[data-uimode] .control-bar :is(#btn-run, #btn-coords) {
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+body[data-uimode] .control-bar .control-input { height: 40px; font-size: 14.5px; }
+body[data-uimode] .telemetry-strip,
+body[data-uimode] .telemetry-strip:has(.action-msg:not(:empty)),
+body[data-uimode] .telemetry-strip:has(.hint-inline:not(:empty)) {
+  padding: 2px clamp(16px, 2.2vw, 34px) 10px;
+  background: transparent;
+  border-bottom: 0;
+  font-size: 13px;
+}
+body[data-uimode="public"] .telemetry-strip { justify-content: center; }
+
+
+/* Rail sphere logo: larger, as in the draft */
+.rail-brand .v6-logo { width: 56px; height: 56px; }
+body.v6-intro-on .rail-brand .v6-logo { opacity: 0; }
+
+/* Intro: the sphere flies to the logo, the backdrop fades to the page */
+.v6-intro-sphere { transition: transform 900ms cubic-bezier(.55, 0, .2, 1); }
+.v6-intro.leaving {
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 900ms ease;
+}
+.v6-intro.leaving :is(.v6-intro-caps, .v6-intro-skip) { opacity: 0; transition: opacity 300ms ease; }
+@media (prefers-reduced-motion: reduce) { .v6-intro-sphere { transition: none; } }
+
+/* Public layout: Archives sit under the briefing (left column), like the draft's
+   above-the-fold arrangement; the viewer spans both rows. */
+@media (min-width: 1061px) {
+  body[data-uimode="public"] .workspace {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: "brief viewer" "arch viewer" "strip strip" "deck deck";
+  }
+  body[data-uimode="public"] .ribbon-row { align-self: start; margin-top: 6px; }
+  body[data-uimode="public"] .coverage-row { justify-content: flex-start; text-align: left; }
+  body[data-uimode="public"] .coverage-row :is(.coverage-title, .cov-title, h3, .section-title) { text-align: left; }
+}
+
+/* Sky Viewer: use the full panel width (the all-sky view needs the room). */
+body[data-uimode="public"] .map-wrap {
+  width: calc(100% - 24px);
+  aspect-ratio: auto;
+  height: clamp(440px, calc(100vh - 220px), 880px);
+  margin: 12px auto;
+}
+body[data-uimode="expert"] .map-wrap {
+  width: calc(100% - 24px);
+  aspect-ratio: auto;
+  height: clamp(420px, 70vh, 820px);
+}
+@media (max-width: 840px) {
+  body[data-uimode] .map-wrap { width: 100%; height: min(100vw, 520px); margin: 0; }
+}
+
+/* Briefing jump chips: label regular, sigma bold (draft) */
+body[data-uimode="public"] .briefing-jump { font-weight: 400; font-size: 14.5px; min-height: 40px; padding: 0 16px; }
+body[data-uimode="public"] .briefing-jump .jump-snr { font-weight: 600; margin-left: 6px; }
+body[data-uimode="public"] .briefing-headline { font-size: clamp(34px, 3.6vw, 56px); line-height: 1.04; }
+body[data-uimode="public"] .public-briefing { padding-top: 22px; }
+
+/* Public, desktop: Archives in the briefing column wrap onto lines instead of scrolling. */
+@media (min-width: 1061px) {
+  body[data-uimode="public"] .coverage-row .coverage-chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    justify-content: flex-start;
+  }
+  body[data-uimode="public"] .coverage-row .chip-scroll-next { display: none !important; }
+  body[data-uimode="public"] .coverage-row { align-items: flex-start; }
+  body[data-uimode="public"] .coverage-title { font-size: 13.5px; font-weight: 500; color: var(--md-on-surface-variant); }
+}
+
+/* ============================================================================
+   V6.3 scale pass: sizes, spacing and rhythm measured from
+   spherex-lens-draft-v6.1.html at 1536 px (draft root text is 16 px).
+   Presentation only. Owner feedback 2026-12-04 12:04.
+   ========================================================================== */
+body[data-uimode] { font-size: 15px; }
+
+/* Rail: 96 px, 64 px items, larger sphere logo (draft --logo: 64px) */
+body[data-uimode] .rail-brand { padding: 16px 6px 12px; gap: 6px; }
+body[data-uimode] .rail-brand .v6-logo { width: 88px; height: 88px; margin: -12px; }
+body[data-uimode] .brand-wordmark { font-family: var(--font-display); font-size: 15px; line-height: 1.1; }
+body[data-uimode] .rail-item { min-height: 64px; padding: 6px 2px 7px; font-size: 11.5px; }
+
+/* Top bar: 66 px, 40 px search, 34-38 px pills, 28 px wordmark */
+body[data-uimode] .chrome { min-height: 66px; padding-top: 13px; padding-bottom: 13px; gap: 16px; }
+body[data-uimode] .brand-name { font-size: 28px; }
+body[data-uimode] .cmd-trigger { height: 40px; min-width: 320px; padding: 0 14px; font-size: 14px; }
+body[data-uimode] .chrome .status-pill { height: 36px; font-size: 12.5px; padding: 0 14px; }
+body[data-uimode] .chrome .segmented { padding: 3px; }
+body[data-uimode] .chrome .segmented .seg { height: 34px; padding: 0 15px; font-size: 14px; font-weight: 500; }
+body[data-uimode] .chrome :is(#btn-export, #btn-theme, .more-menu > summary) { height: 38px; min-height: 38px; font-size: 14px; }
+body[data-uimode] .chrome #btn-theme { width: 38px; }
+
+/* Control bar: 18 px under the spectrum line, sentence-case label */
+body[data-uimode] .control-bar { padding-top: 20px; padding-bottom: 8px; gap: 12px 14px; }
+body[data-uimode] .control-bar .tb-label { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--md-on-surface-variant); }
+body[data-uimode] .control-bar #target-select { min-width: 340px; height: 42px; }
+body[data-uimode] .control-bar :is(.fresh-toggle, label) { font-size: 15px; }
+body[data-uimode] .telemetry-strip { padding-bottom: 14px; font-size: 13.5px; }
+body[data-uimode] .workspace { padding-top: 26px; row-gap: 22px; column-gap: 30px; }
+
+/* Panels: 16/18 px padding, 25 px serif titles */
+body[data-uimode] .section-label { font-size: 25px; line-height: 1.15; }
+body[data-uimode] :is(.map-col, .verdict-col, .det-strip, .wb-panel) .panel-head,
+body[data-uimode] .map-col > header { padding: 16px 18px 12px; }
+body[data-uimode] .segmented .seg { height: 34px; padding: 0 14px; font-size: 14px; font-weight: 500; }
+body[data-uimode] .display-tools-btn { height: 34px; font-size: 13.5px; padding: 0 14px; }
+body[data-uimode] .tool-chip { height: 33px; padding: 0 13px; font-size: 13.5px; }
+body[data-uimode] .quick-field, body[data-uimode] .qf-chip { height: 36px; font-size: 14px; }
+
+/* Public briefing: draft rhythm */
+body[data-uimode="public"] .public-briefing { gap: 10px; }
+body[data-uimode="public"] .briefing-kicker { font-size: 15px; }
+body[data-uimode="public"] #briefing-summary { font-size: 17px; line-height: 1.6; margin-top: 6px; }
+body[data-uimode="public"] #briefing-jumps { gap: 10px; margin-top: 10px; }
+body[data-uimode="public"] .briefing-jump { min-height: 42px; font-size: 15px; padding: 0 18px; }
+
+/* Dock: 26 px radius pill bar, 20 px items, gold count badges */
+body[data-uimode] .v6-dock { border-radius: 26px; padding: 6px; gap: 4px; }
+body[data-uimode] .v6-dock-item { position: relative; min-height: 54px; padding: 8px 14px; border-radius: 20px; font-size: 12.5px; }
+.v6-dock-badge {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 10px);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gold-fill, #F7D774);
+  color: var(--on-gold, #1A1200);
+  font: 700 11px/20px var(--font-ui);
+  text-align: center;
+}
+.v6-dock-badge:empty { display: none; }
+
+/* Expert: KPI cards, archive chips, workbench, tables, inspector */
+body[data-uimode="expert"] .cards .card { padding: 18px 22px 16px; }
+body[data-uimode="expert"] .card-label { font-size: 14px; }
+body[data-uimode="expert"] .card-hint { font-size: 14px; }
+body[data-uimode] .cov-chip { min-height: 40px; padding: 8px 18px; font-size: 14.5px; }
+body[data-uimode] .coverage-title { font-size: 14px; }
+body[data-uimode] .wb-tabbar { gap: 4px; padding: 6px; border-radius: 26px; }
+body[data-uimode] .wb-tab { height: 44px; padding: 0 18px; border-radius: 20px; font-size: 14.5px; font-weight: 500; }
+body[data-uimode] .wb-panel { font-size: 15px; }
+body[data-uimode] .wb-panel :is(td, th) { padding: 11px 10px; font-size: 14px; }
+body[data-uimode] .wb-panel th { font-weight: 500; color: var(--md-on-surface-variant); }
+body[data-uimode] .v-detail { font-size: 13.5px; padding: 7px 8px; }
+body[data-uimode] #verdict-box { font-size: 15px; }
+body[data-uimode] .det-strip { padding: 18px 20px 20px; }
+
+/* Expert: room between the KPI cards and the Archives row */
+body[data-uimode="expert"] .ribbon-row { row-gap: 20px; }
+body[data-uimode="expert"] .coverage-row { margin-top: 6px; gap: 10px; }
+
+/* ============================================================================
+   Phone fit for the V6.3 scale pass (≤ 840px). The desktop sizes above
+   (320px search, 340px field picker, 28px wordmark) pushed the page wider
+   than a phone, which also pushed the intro globe and its captions off-centre.
+   Same items, same order: they only shrink and wrap.
+   ========================================================================== */
+@media (max-width: 840px) {
+  body[data-uimode] .chrome {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 6px;
+    min-height: 0;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  }
+  body[data-uimode] .chrome-left { flex: 1 1 auto; min-width: 0; gap: 6px; flex-wrap: nowrap; }
+  /* right-hand items join the bar row directly, so the hint can wrap below */
+  body[data-uimode] .chrome-right { display: contents; }
+  body[data-uimode] .chrome-right > * { flex: 0 0 auto; }
+  body[data-uimode] .brand-name { font-size: 22px; white-space: nowrap; }
+  body[data-uimode] .cmd-trigger { min-width: 0; width: 38px; height: 38px; padding: 0; justify-content: center; gap: 0; margin-left: 0; }
+  body[data-uimode] .chrome .segmented .seg { height: 32px; padding: 0 11px; font-size: 13px; }
+  body[data-uimode] .chrome :is(#btn-theme, .more-menu > summary) { width: 36px; height: 36px; min-height: 36px; }
+  /* row 1: wordmark, search, theme, more. row 2: Public/Expert, then the hint */
+  body[data-uimode] .chrome-right > .mode-switch { order: 9; }
+  body[data-uimode] .chrome-right > .mode-hint {
+    order: 10;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    white-space: normal;
+    font-size: 12px;
+  }
+  body[data-uimode] .control-bar { padding: 12px 12px 8px; gap: 8px; }
+  body[data-uimode] .control-bar #target-select { min-width: 0; width: 100%; flex: 1 1 100%; }
+  body[data-uimode] .workspace { padding-left: 12px; padding-right: 12px; }
+  body[data-uimode="public"] .briefing-headline { font-size: clamp(28px, 8vw, 34px); }
+  body[data-uimode] .section-label { font-size: 21px; }
+  body[data-uimode] .v6-dock-item { min-width: 72px; padding: 8px 10px; }
+}
+@media (max-width: 380px) {
+  body[data-uimode] .brand-name { font-size: 19px; }
+  body[data-uimode] .chrome .segmented .seg { padding: 0 9px; }
+}
+
+/* ============================================================================
+   Intro, prototype look: night-ink sky, see-through rainbow sphere (drawn by
+   v6IntroSky in app.js), light serif captions that rise as they appear.
+   Only the intro overlay changes; the rail logo and the app keep V6.
+   ========================================================================== */
+.v6-intro { background-color: #090e24; color: #eceff8; }
+.v6-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, #0d1433 0%, #090e24 60%, #060a1a 100%);
+  transition: opacity 900ms ease;
+}
+.v6-intro.leaving::before { opacity: 0; }
+.v6-intro .v6-cap {
+  font-family: "Newsreader", var(--font-display);
+  font-weight: 300;
+  color: #eceff8;
+  transform: translate(-50%, 6px);
+}
+.v6-intro .v6-cap.show { transform: translate(-50%, 0); }
+.v6-intro .v6-cap small { font-family: "Schibsted Grotesk", var(--font-ui); color: #a1aacb; }
+.v6-intro .v6-intro-skip {
+  min-height: 0;
+  height: auto;
+  padding: 7px 14px;
+  border: 1px solid rgba(222, 229, 250, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #a1aacb;
+  font: 400 13.5px/1.2 "Schibsted Grotesk", var(--font-ui);
+  box-shadow: none;
+}
+.v6-intro .v6-intro-skip:hover { color: #eceff8; border-color: rgba(222, 229, 250, 0.34); }
+.v6-intro .v6-intro-skip:focus-visible { outline: 1px solid rgba(236, 239, 248, 0.55); outline-offset: 3px; }
+/* the see-through sphere fades as it flies home, so the V6 logo takes over */
+.v6-intro.leaving .v6-intro-sphere { opacity: 0; transition: transform 900ms cubic-bezier(.55, 0, .2, 1), opacity 900ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .v6-intro .v6-cap { transition: opacity 700ms ease, transform 900ms cubic-bezier(.2, .7, .2, 1); }
+}
+
+/* ============================================================================
+   Night-sky identity (visual only; layout, buttons and order untouched).
+   Drops the serif-plus-italic-accent and lilac-glow look for the palette of
+   the intro: night ink, star white, one gold for "needs a human", and the
+   102-band infrared spectrum as the only colour flourish.
+   Type: Schibsted Grotesk (heavy, tight headlines; plain UI text) and
+   Martian Mono for coordinates and measurements.
+   ========================================================================== */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --font-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+html[data-theme="dark"] {
+  --md-surface: #090e24;
+  --md-surface-lowest: #060a1a;
+  --md-surface-low: #0c1230;
+  --md-surface-container: #10173a;
+  --md-surface-high: #19224a;
+  --md-surface-highest: #222c58;
+
+  --md-on-surface: #eceff8;
+  --md-on-surface-variant: #a1aacb;
+  --md-on-surface-muted: #a1aacb;
+  --md-outline: rgba(222, 229, 250, 0.2);
+  --md-outline-variant: rgba(222, 229, 250, 0.1);
+
+  --md-primary: #b8c6ff;
+  --md-on-primary: #090e24;
+  --md-primary-container: #222c58;
+  --md-on-primary-container: #eceff8;
+  --md-secondary-container: #19224a;
+
+  --md-tertiary: #ffd23f;
+  --gold-rgb: 255, 210, 63;
+  --gold-fill: #ffd23f;
+  --v-candidate: #ffd23f;
+
+  --md-hover: rgba(236, 239, 248, 0.06);
+  --md-press: rgba(236, 239, 248, 0.1);
+  --md-scrim: rgba(4, 6, 18, 0.7);
+
+  /* no coloured glow: plain hairline + a dark drop */
+  --ov: 222, 229, 250;
+  --glow: 0, 0, 0;
+  --media: #060a1a;
+  --pill: #eceff8;
+  --on-pill: #090e24;
+  --line: rgba(222, 229, 250, 0.12);
+  --panel-solid: #0e1534;
+  --chart-bg: #070c20;
+  --chart-grid: rgba(222, 229, 250, 0.1);
+  --chart-text: #a1aacb;
+}
+
+/* Headlines: one heavy grotesk, tight; the count stays gold because gold means
+   "needs a human" everywhere in the app. No italic accent, no glow. */
+.briefing-headline,
+body[data-uimode="public"] .briefing-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.briefing-headline .bh-look { font-style: normal; font-weight: inherit; color: inherit; }
+[data-theme="dark"] .briefing-headline .bh-num,
+[data-theme="dark"] .briefing-headline .bh-look { text-shadow: none; }
+.section-label,
+body[data-uimode] .section-label { font-weight: 700; letter-spacing: -0.02em; }
+.brand-name,
+body[data-uimode] .brand-name { font-weight: 700; letter-spacing: -0.03em; }
+body[data-uimode] .brand-wordmark { font-weight: 700; letter-spacing: -0.02em; }
+
+/* Selected states: a raised plate with a thin gold underline instead of a lilac glow */
+[data-theme="dark"] .v6-dock-item[aria-current="page"] {
+  background: var(--md-surface-highest);
+  box-shadow: inset 0 0 0 1px rgba(222, 229, 250, 0.14);
+}
+[data-theme="dark"] .v6-dock-item[aria-current="page"]::after { background: var(--gold-fill); }
+/* The 102-band line under the top bar shows the real infrared rainbow, as in the intro */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --spectrum: linear-gradient(90deg, #6b5bff, #3e8bff 16%, #33d1e6 32%, #7cf29a 48%, #ffe45c 62%, #ff9f43 76%, #ff5a5f 88%, #c2185b);
+}
+@media (min-width: 841px) {
+  body[data-uimode="public"] .briefing-headline { font-size: clamp(32px, 3vw, 46px); line-height: 1.02; }
+}
