@@ -2050,10 +2050,12 @@ function drawDetections(ctx) {
     const minus = d.pos_minus || d.position_minus;
     if (d.kind === 'dipole' && minus) {
       const m2 = toCanvas(minus[1], minus[0]);
-      ctx.strokeStyle = 'rgba(15, 157, 88, .8)';
+      ctx.strokeStyle = DET_COLORS.dipole;
+      ctx.globalAlpha = 0.8;
       ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(m2.cx, m2.cy); ctx.lineTo(cx, cy); ctx.stroke();
       ctx.beginPath(); ctx.arc(m2.cx, m2.cy, 2.4, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
     }
 
     const astColor = ASTEROID_COLORS[d.category];
@@ -2073,6 +2075,7 @@ function drawDetections(ctx) {
         ctx.beginPath(); ctx.moveTo(cx - r + 2.5, cy); ctx.lineTo(cx + r - 2.5, cy); ctx.stroke();
       }
     }
+    if (big) v6DrawSelectedMark(ctx, cx, cy, r);
     if (big) {
       ctx.fillStyle = astColor || color;
       ctx.font = '10px ui-monospace, Menlo, monospace';
@@ -2426,6 +2429,7 @@ function renderCards(data) {
   }
   setText('card-total', fmt.int(s.n_detections));
   setText('card-unknown', fmt.int(s.n_candidate));
+  document.getElementById('card-unknown')?.closest('.card')?.classList.toggle('has-hit', s.n_candidate > 0);
   setText('card-snr', s.max_snr ? s.max_snr.toFixed(1) : '--');
   setText('card-baseline', s.baseline_days ? String(Math.round(s.baseline_days)) : '--');
 }
@@ -3263,6 +3267,7 @@ async function runPipeline(preloadedData = null, preloadedElapsed = null,
     const el = document.getElementById(id);
     if (el) { el.classList.add('skeleton'); el.textContent = ' '; }
   }
+  document.getElementById('card-unknown')?.closest('.card')?.classList.remove('has-hit');
 
   try {
     let data = preloadedData;
@@ -6627,6 +6632,7 @@ function toggleTheme() {
 // ------------------------------------------------------------ Tabbed Workbench
 function switchWorkbenchTab(name) {
   m3State.activeTab = name;
+  v6OnWorkbenchTab(name);
   document.querySelectorAll('.wb-tab').forEach((btn) => {
     const on = btn.dataset.wbtab === name;
     btn.classList.toggle('active', on);
@@ -7140,30 +7146,30 @@ function renderPublicBriefing(data) {
   } else if (!dets.length) {
     parts.push('This sky patch stayed calm above the detection threshold between visits.');
   }
-  summaryEl.textContent = parts.join(' ');
+  v6SetSummary(summaryEl, parts.join(' '));
   const headEl = $('briefing-headline');
   if (headEl) {
     const nLook = nCand + nStaticChanged + nNewAst;
-    headEl.textContent = !dets.length
+    v6SetHeadline(headEl, !dets.length
       ? 'Nothing changed enough to flag here'
       : nLook
         ? `${nLook} change${nLook === 1 ? '' : 's'} here need${nLook === 1 ? 's' : ''} a human look`
-        : `All ${dets.length} change${dets.length === 1 ? ' is' : 's are'} explained by known objects`;
+        : `All ${dets.length} change${dets.length === 1 ? ' is' : 's are'} explained by known objects`);
   }
 
   const jumps = [];
-  if (bestCandIdx >= 0) jumps.push({ idx: bestCandIdx, label: `Unmatched candidate (${dets[bestCandIdx].snr.toFixed(1)}\u03c3)`, color: '#ebb866' });
-  if (bestStaticIdx >= 0) jumps.push({ idx: bestStaticIdx, label: `Changed star (${dets[bestStaticIdx].snr.toFixed(1)}\u03c3)`, color: '#f28b82' });
-  if (bestAstIdx >= 0) jumps.push({ idx: bestAstIdx, label: `Asteroid signal (${dets[bestAstIdx].snr.toFixed(1)}\u03c3)`, color: '#f48fb1' });
-  if (bestMoverIdx >= 0) jumps.push({ idx: bestMoverIdx, label: `Moving star (${dets[bestMoverIdx].snr.toFixed(1)}\u03c3)`, color: '#7ad6a2' });
-  if (bestVarIdx >= 0) jumps.push({ idx: bestVarIdx, label: `Variable star (${dets[bestVarIdx].snr.toFixed(1)}\u03c3)`, color: '#8ec5ff' });
+  if (bestCandIdx >= 0) jumps.push({ idx: bestCandIdx, label: `Unmatched candidate (${dets[bestCandIdx].snr.toFixed(1)}\u03c3)`, color: 'var(--v-candidate)' });
+  if (bestStaticIdx >= 0) jumps.push({ idx: bestStaticIdx, label: `Changed star (${dets[bestStaticIdx].snr.toFixed(1)}\u03c3)`, color: 'var(--v-static)' });
+  if (bestAstIdx >= 0) jumps.push({ idx: bestAstIdx, label: `Asteroid signal (${dets[bestAstIdx].snr.toFixed(1)}\u03c3)`, color: 'var(--v-newast)' });
+  if (bestMoverIdx >= 0) jumps.push({ idx: bestMoverIdx, label: `Moving star (${dets[bestMoverIdx].snr.toFixed(1)}\u03c3)`, color: 'var(--v-mover)' });
+  if (bestVarIdx >= 0) jumps.push({ idx: bestVarIdx, label: `Variable star (${dets[bestVarIdx].snr.toFixed(1)}\u03c3)`, color: 'var(--v-variable)' });
   if (!jumps.length && dets.length) {
-    jumps.push({ idx: 0, label: `Brightest peak (${dets[0].snr.toFixed(1)}\u03c3)`, color: '#8ec5ff' });
+    jumps.push({ idx: 0, label: `Brightest peak (${dets[0].snr.toFixed(1)}\u03c3)`, color: 'var(--v-variable)' });
   }
 
   jumpsEl.innerHTML = jumps.map((j) =>
     `<button type="button" class="briefing-jump" data-jump-det="${j.idx}">` +
-    `<span class="briefing-jump-dot" style="background:${j.color}" aria-hidden="true"></span>${fmt.escape(j.label)}</button>`
+    `<span class="briefing-jump-dot" style="background:${j.color}" aria-hidden="true"></span>${fmt.escape(j.label).replace(/(\([^()]*\))$/, '<b class="jump-snr">$1</b>')}</button>`
   ).join('');
   jumpsEl.querySelectorAll('[data-jump-det]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -7325,13 +7331,17 @@ function wireInspectorWatchBlock(box, det) {
 function openWatchlistDrawer() {
   const drawer = $('watchlist-drawer');
   if (!drawer) return;
+  if (drawer.classList.contains('hidden')) drawer._opener = document.activeElement; // V6 10: focus returns on close
   drawer.classList.remove('hidden');
   renderWatchlistDrawer();
   $('watchlist-search')?.focus();
 }
 
 function closeWatchlistDrawer() {
-  $('watchlist-drawer')?.classList.add('hidden');
+  const drawer = $('watchlist-drawer');
+  if (!drawer || drawer.classList.contains('hidden')) return;
+  drawer.classList.add('hidden');
+  v6ReturnFocus(drawer);
 }
 
 function renderWatchlistDrawer() {
@@ -7638,6 +7648,7 @@ function openCommandPalette() {
   if (!pal || !inp) return;
   m3State.cmdOpen = true;
   m3State.cmdIndex = 0;
+  if (pal.classList.contains('hidden')) pal._opener = document.activeElement; // V6 10: focus returns on close
   pal.classList.remove('hidden');
   inp.value = '';
   renderCommandResults();
@@ -7646,7 +7657,10 @@ function openCommandPalette() {
 
 function closeCommandPalette() {
   m3State.cmdOpen = false;
-  $('cmd-palette')?.classList.add('hidden');
+  const pal = $('cmd-palette');
+  if (!pal || pal.classList.contains('hidden')) return;
+  pal.classList.add('hidden');
+  v6ReturnFocus(pal);
 }
 
 function openShortcutsModal() {
@@ -7968,7 +7982,7 @@ function chartTheme() {
     red: v('--chart-red', '#ff5a3c'),
     amber: v('--chart-amber', v('--amber', '#c98a4b')),
     purple: v('--purple', '#a78bfa'),
-    font: '13px "DM Mono", ui-monospace, Menlo, monospace',  /* P9 s3/s9: DM Mono 13px */
+    font: '12px "IBM Plex Sans", "Segoe UI", system-ui, sans-serif',  /* V6 8.6: chart text 12px */
   };
   return THEME;
 }
@@ -8000,6 +8014,11 @@ function chartFrame(id, title) {
     const y = (h - 26) * (i / 4) + 10;
     ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(w - 8, y); ctx.stroke();
   }
+  // V6 8.6: an x-axis line, so bars visibly stand on it
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = T.text;
+  ctx.beginPath(); ctx.moveTo(30, h - 26 + 0.5); ctx.lineTo(w - 8, h - 26 + 0.5); ctx.stroke();
+  ctx.globalAlpha = 1;
   ctx.fillStyle = chartTheme().muted;
   ctx.font = chartTheme().font;
   ctx.textAlign = 'left';
@@ -8320,3 +8339,588 @@ function renderCharts(data) {
     ? `Detections per epoch pair: ${pairs.map((p) => `${p.pair} ${p.n_detections}`).join(', ')}.`
     : 'Detections per epoch pair: no data.');
 }
+
+// ============================================================================
+// V6 presentation layer (SPHEREX-LENS_V6_REDESIGN_SPEC v6.1)
+// Presentation only: no data is read, changed, filtered or fetched here.
+// ============================================================================
+function initV6Presentation() {
+  v6KpiSelection();
+  v6ChipScroller($('coverage-row'), $('coverage-chips'));
+  v6QuickFields();
+  v6MapPalette();
+  v6Dock();
+  v6Logo();
+  v6Intro();
+}
+
+const V6_REDUCED_MOTION = window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+// KPI cards: selectable like a radio group. Selection is visual only (spec 8.1).
+function v6KpiSelection() {
+  const cards = [...document.querySelectorAll('.cards .card')];
+  if (!cards.length) return;
+  const select = (card) => cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
+  cards.forEach((card) => {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.gloss-term')) return; // glossary term keeps its own job
+      select(card);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(card); }
+    });
+  });
+  select($('card-unknown')?.closest('.card') || cards[0]);
+}
+
+// Horizontal chip row: hidden scrollbar, right-edge fade, nudge arrow,
+// drag to scroll. Only shows its scroll affordances when the chips overflow.
+function v6ChipScroller(row, list) {
+  if (!row || !list || row.dataset.v6Scroller) return;
+  row.dataset.v6Scroller = 'on';
+  row.classList.add('v6-scroller');
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'chip-scroll-next';
+  next.setAttribute('aria-label', 'Show more chips');
+  next.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+  row.appendChild(next);
+  let nudged = false;
+  const update = () => {
+    const over = list.scrollWidth > list.clientWidth + 2;
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    row.classList.toggle('is-overflow', over);
+    row.classList.toggle('at-end', !over || atEnd);
+    if (over && !nudged) { nudged = true; row.classList.add('nudge-once'); }
+  };
+  next.addEventListener('click', () => {
+    list.scrollBy({ left: list.clientWidth * 0.6, behavior: V6_REDUCED_MOTION.matches ? 'auto' : 'smooth' });
+  });
+  list.addEventListener('scroll', update, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(update).observe(list);
+  new MutationObserver(update).observe(list, { childList: true, subtree: true });
+  let drag = null;
+  list.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: list.scrollLeft };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) list.classList.add('dragging');
+    if (list.classList.contains('dragging')) list.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    drag = null;
+    setTimeout(() => list.classList.remove('dragging'), 0);
+  });
+  // A drag must not also click the chip under the pointer.
+  list.addEventListener('click', (e) => {
+    if (list.classList.contains('dragging')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  update();
+}
+
+// Quick fields: a chip per #target-select option (same values, same labels).
+// A click sets the select and fires its own change event, so no new data path exists.
+function v6QuickFields() {
+  const sel = $('target-select');
+  const panel = document.querySelector('.map-col');
+  const bar = panel && panel.querySelector(':scope > .panel-bar');
+  if (!sel || !bar) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'quick-fields';
+  wrap.hidden = true;
+  wrap.innerHTML = '<span class="quick-fields-title" id="quick-fields-title">Quick fields</span>' +
+    '<div class="quick-fields-list" role="group" aria-labelledby="quick-fields-title"></div>';
+  bar.after(wrap);
+  const list = wrap.querySelector('.quick-fields-list');
+  const sync = () => {
+    list.querySelectorAll('.quick-field').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.quickField === sel.value)));
+  };
+  const build = () => {
+    const opts = [...sel.options].filter((o) => o.value && !o.disabled);
+    wrap.hidden = opts.length < 2;
+    list.innerHTML = opts.map((o) =>
+      `<button type="button" class="quick-field" data-quick-field="${fmt.escape(o.value)}" aria-pressed="false">` +
+      `${fmt.escape(o.textContent)}</button>`).join('');
+    sync();
+  };
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.quick-field');
+    if (!b || sel.disabled || sel.value === b.dataset.quickField) return;
+    sel.value = b.dataset.quickField;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    sync();
+  });
+  sel.addEventListener('change', sync);
+  new MutationObserver(build).observe(sel, { childList: true });
+  // The app also sets the field without a change event (start-up, share links);
+  // it retitles the page on every load, so follow the title.
+  const title = document.querySelector('title');
+  if (title) new MutationObserver(sync).observe(title, { childList: true, characterData: true, subtree: true });
+  build();
+  v6ChipScroller(wrap, list);
+}
+
+// ---- V6 P4: briefing voices (same string, split into styled nodes) ----
+function v6SetHeadline(el, text) {
+  el.textContent = '';
+  const m = /^(\d+)( .* )(human look)$/.exec(text);
+  if (!m) { el.textContent = text; return; }
+  const num = document.createElement('span');
+  num.className = 'bh-num';
+  num.textContent = m[1];
+  const look = document.createElement('em');
+  look.className = 'bh-look';
+  look.textContent = m[3];
+  el.append(num, document.createTextNode(m[2]), look);
+}
+
+// Counts and the baseline in bold; the text itself is not changed.
+function v6SetSummary(el, text) {
+  el.textContent = '';
+  const re = /\d+(?= (?:days|infrared|possible|unmatched|normally|moving|variable|known))/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const b = document.createElement('b');
+    b.textContent = m[0];
+    el.appendChild(b);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+}
+
+// ---- V6 P4: map mark colours from the verdict tokens. The map sits on the dark
+// media well in both themes, so the dark values are read (spec 6). ----
+const V6_MARK = { ring: '#FFE9A8', gold: '#F7D774' };
+function v6MapPalette() {
+  const probe = document.createElement('span');
+  probe.setAttribute('data-theme', 'dark');
+  probe.hidden = true;
+  document.body.appendChild(probe);
+  const css = getComputedStyle(probe);
+  const v = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+  DET_COLORS.dipole = v('--v-mover', DET_COLORS.dipole);
+  DET_COLORS.monopole = v('--v-static', DET_COLORS.monopole);
+  DET_COLORS.monopole_negative = v('--v-variable', DET_COLORS.monopole_negative);
+  ASTEROID_COLORS.KNOWN_ASTEROID = v('--v-knownast', ASTEROID_COLORS.KNOWN_ASTEROID);
+  ASTEROID_COLORS.POSSIBLE_UNKNOWN_ASTEROID = v('--v-newast', ASTEROID_COLORS.POSSIBLE_UNKNOWN_ASTEROID);
+  V6_MARK.ring = v('--mark-ring', V6_MARK.ring);
+  V6_MARK.gold = v('--v-candidate', V6_MARK.gold);
+  probe.remove();
+}
+
+// Selected mark: gold ring plus two fading echo rings (r+5, r+11).
+function v6DrawSelectedMark(ctx, cx, cy, r) {
+  ctx.save();
+  ctx.strokeStyle = V6_MARK.ring;
+  ctx.lineWidth = 1.3;
+  ctx.shadowColor = V6_MARK.gold;
+  ctx.shadowBlur = 3;
+  ctx.beginPath(); ctx.arc(cx, cy, r + 2, 0, Math.PI * 2); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = V6_MARK.gold;
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = 0.4;
+  ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 0.16;
+  ctx.beginPath(); ctx.arc(cx, cy, r + 11, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+// ---- V6 P4: Public bottom dock. Pages reuse the existing panels:
+// "sky" = briefing + viewer + strip, "triage" = the inspector, the rest = the
+// workbench panels via switchWorkbenchTab. ----
+const V6_ICON = (d) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const V6_PAGES = [
+  ['sky', 'Sky Viewer', V6_ICON('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>')],
+  ['triage', 'Triage Inspector', V6_ICON('<circle cx="11" cy="11" r="6.5"/><line x1="20" y1="20" x2="15.8" y2="15.8"/>')],
+  ['detections', 'Detections & Pairs', V6_ICON('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')],
+  ['diagnostics', 'Diagnostics', V6_ICON('<line x1="5" y1="20" x2="5" y2="12"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="19" y1="20" x2="19" y2="9"/>')],
+  ['history', 'History & SED', V6_ICON('<polyline points="3 17 9 11 13 15 21 7"/>')],
+  ['catalogue', 'Movers & Catalogue', V6_ICON('<path d="M4 5h16M4 12h16M4 19h10"/>')],
+  ['provenance', 'Sources & Provenance', V6_ICON('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>')],
+];
+let v6SwitchingPage = false;
+
+function v6SetPage(page, opts = {}) {
+  const known = V6_PAGES.some(([id]) => id === page);
+  if (!known) return;
+  document.body.dataset.v6page = page;
+  document.querySelectorAll('.v6-dock-item').forEach((b) => {
+    if (b.dataset.v6Page === page) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  if (page !== 'sky' && page !== 'triage' && m3State.activeTab !== page) {
+    v6SwitchingPage = true;
+    try { switchWorkbenchTab(page); } finally { v6SwitchingPage = false; }
+  }
+  // The map canvas sizes itself on resize; it was hidden while another page showed.
+  if (page === 'sky') requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+// Called from switchWorkbenchTab: in Public mode a workbench tab is a dock page.
+function v6OnWorkbenchTab(name) {
+  if (!document.body.dataset.v6page) return; // dock not built yet
+  if (v6SwitchingPage || document.body.dataset.uimode !== 'public') return;
+  v6SetPage(name, { scroll: false });
+}
+
+function v6Dock() {
+  const host = document.querySelector('.app-main');
+  if (!host) return;
+  const nav = document.createElement('nav');
+  nav.className = 'v6-dock public-only';
+  nav.setAttribute('aria-label', 'Pages');
+  nav.innerHTML = V6_PAGES.map(([id, label, icon]) =>
+    `<button type="button" class="v6-dock-item" data-v6-page="${id}">${icon}<span>${label}</span></button>`).join('');
+  host.appendChild(nav);
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('.v6-dock-item');
+    if (b) v6SetPage(b.dataset.v6Page);
+  });
+  // The rail's Sky item returns to the sky page.
+  $('rail-workbench')?.addEventListener('click', () => {
+    if (document.body.dataset.uimode === 'public') v6SetPage('sky', { scroll: false });
+  });
+  v6SetPage('sky', { scroll: false });
+  // Gold count badges, read from numbers the page already shows (no new data):
+  // Triage = the headline's 'need a human look' count, Detections = the Detections card.
+  const badge = (page) => {
+    const btn = nav.querySelector(`[data-v6-page="${page}"]`);
+    let b = btn && btn.querySelector('.v6-dock-badge');
+    if (btn && !b) { b = document.createElement('span'); b.className = 'v6-dock-badge'; b.setAttribute('aria-hidden', 'true'); btn.appendChild(b); }
+    return b;
+  };
+  const sync = () => {
+    const look = document.querySelector('#briefing-headline .bh-num')?.textContent.trim() || '';
+    const total = $('card-total')?.textContent.trim() || '';
+    const t = badge('triage'), d = badge('detections');
+    if (t) t.textContent = /^\d+$/.test(look) && look !== '0' ? look : '';
+    if (d) d.textContent = /^\d+$/.test(total) && total !== '0' ? total : '';
+  };
+  ['briefing-headline', 'card-total'].forEach((id) => { const el = $(id); if (el) new MutationObserver(sync).observe(el, { childList: true, characterData: true, subtree: true }); });
+  sync();
+}
+
+// ---- V6 P7: focus goes back to the control that opened a dialog (spec 10) ----
+function v6ReturnFocus(el) {
+  const opener = el._opener;
+  el._opener = null;
+  if (opener && opener !== document.body && document.contains(opener) && typeof opener.focus === 'function') {
+    opener.focus({ preventScroll: true });
+  }
+}
+
+// ============================================================================
+// V6 P8: intro and sphere logo (purely visual; drop this section to remove it).
+// Blue-to-violet-to-lilac sphere with speckle dots, halo, echo rings while the
+// intro plays, and a gold dot on the current field. No data is read except the
+// loaded field's RA/Dec (to turn the dot) and the field count (caption).
+// ============================================================================
+const V6_INTRO_KEY = 'spx-intro-seen';
+const v6Sphere = (() => {
+  // Port of the draft v6.1 globe: spectral dots (blue top to lilac bottom), a white
+  // Milky Way band, a lift glow, intro echo rings and the 102-colour scan line.
+  const TAU = Math.PI * 2;
+  const rad = (d) => d * Math.PI / 180;
+  const vec = (ra, dec) => [Math.cos(rad(dec)) * Math.cos(rad(ra)), Math.sin(rad(dec)), Math.cos(rad(dec)) * Math.sin(rad(ra))];
+  const P = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < 1700; i++) {
+    const y = 1 - (i / 1699) * 2, r = Math.sqrt(1 - y * y), t = golden * i;
+    P.push({ v: [Math.cos(t) * r, y, Math.sin(t) * r], s: 0.9, mw: 0 });
+  }
+  // Milky Way band around the galactic pole (RA 192.86, Dec 27.13)
+  const n = vec(192.86, 27.13);
+  let u = [n[1], -n[0], 0]; const ul = Math.hypot(...u); u = u.map((a) => a / ul);
+  const w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  for (let i = 0; i < 1100; i++) {
+    const th = rnd() * TAU, off = gauss() * 0.09;
+    let v = [0, 1, 2].map((k) => Math.cos(th) * u[k] + Math.sin(th) * w[k] + off * n[k]);
+    const l = Math.hypot(...v); v = v.map((a) => a / l);
+    P.push({ v, s: 0.6 + rnd() * 0.9, mw: 1 });
+  }
+  const SPEC = ['#2B3FE0', '#4A3CF0', '#7A4CFF', '#A06BF2', '#C79DFF', '#E8D8FF'].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+  const spec = (t) => { t = Math.max(0, Math.min(0.9999, t)) * (SPEC.length - 1); const i = Math.floor(t), f = t - i, a = SPEC[i], b = SPEC[i + 1]; return [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * f); };
+  P.forEach((p) => { p.al = Math.atan2(p.v[0], p.v[2]); p.c = spec((p.v[1] + 1) / 2); });
+  const SCAN_AT = 0.32, YAW0 = 1.2;
+
+  // o: { scale, cyFrac, rings, yaw, pitch, scan (0..1, default 1), field ({ra,dec} for the gold dot) }
+  function draw(canvas, o) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!W || !H) return;
+    if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
+    if (canvas.height !== Math.round(H * dpr)) canvas.height = Math.round(H * dpr);
+    const g = canvas.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const light = document.documentElement.dataset.theme === 'light';
+    const cx = W / 2, cy = H * (o.cyFrac || 0.5), r = Math.min(W, H) * (o.scale || 0.34);
+    const yaw = o.yaw ?? YAW0, pitch = o.pitch ?? 0.3, scan = o.scan ?? 1, R = scan * TAU;
+    const sc = Math.min(1, 0.2 + scan * 0.8);
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const proj = (v) => { const x1 = v[0] * cyw - v[2] * syw, z1 = v[0] * syw + v[2] * cyw; return [x1, v[1] * cp - z1 * sp, v[1] * sp + z1 * cp]; };
+    // halo
+    const hk = light ? 0.5 : 1;
+    const halo = g.createRadialGradient(cx, cy, r * 0.82, cx, cy, r * 1.5);
+    halo.addColorStop(0, `rgba(139,92,246,${0.62 * sc * hk})`);
+    halo.addColorStop(0.35, `rgba(99,70,230,${0.26 * sc * hk})`);
+    halo.addColorStop(1, 'rgba(99,70,230,0)');
+    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, r * 1.5, 0, TAU); g.fill();
+    // echo rings (intro only)
+    if (o.rings) {
+      const ink = light ? '91,43,199' : '209,184,255', fade = o.rings * sc;
+      g.lineWidth = 1;
+      [[1.45, 0.2, -1.55], [1.2, 0.15, -1.3], [0.92, 0.1, -1.1]].forEach(([ew, eh, off]) => {
+        g.strokeStyle = `rgba(${ink},${(light ? 0.32 : 0.2) * fade})`;
+        g.beginPath(); g.ellipse(cx, cy + r * off, r * ew, r * eh, 0, 0, TAU); g.stroke();
+      });
+      [[2.3, 0.42], [1.85, 0.33], [1.5, 0.26]].forEach(([ew, eh]) => {
+        g.strokeStyle = `rgba(${ink},${(light ? 0.26 : 0.16) * fade})`;
+        g.beginPath(); g.ellipse(cx, cy + r * 1.12, r * ew, r * eh, 0, 0, TAU); g.stroke();
+      });
+    }
+    // body: blue (top) to violet to lilac (bottom), with a lift glow at the bottom
+    const body = g.createLinearGradient(cx, cy - r, cx, cy + r);
+    body.addColorStop(0, `rgba(24,36,170,${0.95 * sc})`);
+    body.addColorStop(0.42, `rgba(52,50,225,${0.92 * sc})`);
+    body.addColorStop(0.72, `rgba(122,84,238,${0.9 * sc})`);
+    body.addColorStop(1, `rgba(214,196,255,${0.95 * sc})`);
+    g.fillStyle = body; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+    const lift = g.createRadialGradient(cx, cy + r * 0.95, 0, cx, cy + r * 0.95, r * 0.8);
+    lift.addColorStop(0, `rgba(240,230,255,${0.55 * sc})`); lift.addColorStop(1, 'rgba(240,230,255,0)');
+    g.save(); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.clip(); g.fillStyle = lift; g.fillRect(cx - r, cy, r * 2, r); g.restore();
+    g.strokeStyle = `rgba(200,170,255,${0.35 * sc})`; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+    // dots
+    const k = Math.max(r / 260, 0.62);
+    for (const p of P) {
+      const [x, y, z] = proj(p.v);
+      const d = (((p.al - YAW0 - SCAN_AT) % TAU) + TAU) % TAU;
+      const painted = scan >= 1 || R >= d, front = z > 0;
+      let a = front ? 0.35 + 0.65 * z : 0.07 + 0.06 * (1 + z);
+      let col;
+      if (painted) {
+        const fresh = scan >= 1 ? 0 : Math.max(0, 1 - (R - d) * 0.55);
+        const base = p.mw ? [244, 238, 255] : p.c, mix = p.mw ? 0.25 : 0.45;
+        col = base.map((c, kk) => (c * mix + 246 * (1 - mix)) * (1 - fresh) + p.c[kk] * fresh);
+        a *= p.mw ? 0.8 : 0.7; a = Math.min(1, a + fresh * 0.8);
+      } else { col = [170, 160, 220]; a *= 0.3; }
+      const s = p.s * (p.mw ? 0.8 : 1.1) * (front ? 1 + z * 0.6 : 0.7) * k;
+      g.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a})`;
+      g.fillRect(cx + x * r - s / 2, cy - y * r - s / 2, s * 1.4 + 0.4, s * 1.4 + 0.4);
+    }
+    // the scan line: 102 coloured segments, one per SPHEREx band
+    if (scan > 0 && scan < 1) {
+      const pv = (v) => [v[0], v[1] * cp - v[2] * sp, v[1] * sp + v[2] * cp];
+      g.lineWidth = Math.max(3, r / 60); g.lineCap = 'butt'; g.shadowBlur = r / 14;
+      for (let i = 0; i < 102; i++) {
+        const l0 = -Math.PI / 2 + Math.PI * i / 102, l1 = -Math.PI / 2 + Math.PI * (i + 0.8) / 102;
+        const A = pv([Math.cos(l0) * Math.sin(SCAN_AT), Math.sin(l0), Math.cos(l0) * Math.cos(SCAN_AT)]);
+        const B = pv([Math.cos(l1) * Math.sin(SCAN_AT), Math.sin(l1), Math.cos(l1) * Math.cos(SCAN_AT)]);
+        const c = spec(i / 101), al = A[2] > 0 ? 0.95 : 0.18;
+        g.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${al})`; g.shadowColor = g.strokeStyle;
+        g.beginPath(); g.moveTo(cx + A[0] * r, cy - A[1] * r); g.lineTo(cx + B[0] * r, cy - B[1] * r); g.stroke();
+      }
+      g.shadowBlur = 0;
+    }
+    // gold dot on the current field (logo only; the intro passes no field)
+    if (o.field) {
+      const [x, y, z] = proj(vec(o.field.ra, o.field.dec));
+      if (z > 0) {
+        const px = cx + x * r, py = cy - y * r;
+        g.fillStyle = 'rgba(247,215,116,.3)'; g.beginPath(); g.arc(px, py, Math.max(5, r * 0.2), 0, TAU); g.fill();
+        g.fillStyle = '#F7D774'; g.beginPath(); g.arc(px, py, Math.max(2.4, r * 0.09), 0, TAU); g.fill();
+      }
+    }
+  }
+  // yaw/pitch that bring a field to the front (same maths as the draft's focus())
+  function faceField(f, from) {
+    if (!f) return { yaw: YAW0, pitch: 0.3 };
+    const v = vec(f.ra, f.dec);
+    let yaw = Math.atan2(v[0], v[2]);
+    if (Number.isFinite(from)) { while (yaw - from > Math.PI) yaw -= TAU; while (yaw - from < -Math.PI) yaw += TAU; }
+    return { yaw, pitch: Math.max(-1.2, Math.min(1.2, Math.atan2(v[1], Math.hypot(v[0], v[2])))) };
+  }
+  return { draw, faceField, YAW0 };
+})();
+
+function v6CurrentField() {
+  const d = state && state.data;
+  return d && Number.isFinite(d.ra) && Number.isFinite(d.dec) ? { ra: d.ra, dec: d.dec } : null;
+}
+
+// Rail logo: a small sphere, redrawn when the field or theme changes.
+function v6Logo() {
+  const brand = document.querySelector('.rail-brand');
+  if (!brand) return;
+  const c = document.createElement('canvas');
+  c.className = 'v6-logo';
+  c.setAttribute('role', 'img');
+  c.setAttribute('aria-label', 'SPHERExLens');
+  brand.prepend(c);
+  // The globe keeps its own yaw/pitch so a new field makes it turn, not jump,
+  // until the gold dot of that field faces the viewer (as in the draft).
+  const start = v6Sphere.faceField(v6CurrentField());
+  let yaw = start.yaw, pitch = start.pitch, anim = 0, fieldKey = '';
+  const paint = () => v6Sphere.draw(c, { scale: V6_LOGO_SCALE, field: v6CurrentField(), yaw, pitch });
+  const turn = () => {
+    const f = v6CurrentField();
+    const key = f ? `${f.ra},${f.dec}` : '';
+    if (key === fieldKey) { paint(); return; }
+    fieldKey = key;
+    cancelAnimationFrame(anim);
+    const target = v6Sphere.faceField(f, yaw);
+    if (!f || V6_REDUCED_MOTION.matches) { yaw = target.yaw; pitch = target.pitch; paint(); return; }
+    const step = () => {
+      yaw += (target.yaw - yaw) * 0.07;
+      pitch += (target.pitch - pitch) * 0.07;
+      const done = Math.abs(target.yaw - yaw) < 0.002 && Math.abs(target.pitch - pitch) < 0.002;
+      if (done) { yaw = target.yaw; pitch = target.pitch; }
+      paint();
+      if (!done) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  };
+  fieldKey = (() => { const f = v6CurrentField(); return f ? `${f.ra},${f.dec}` : ''; })();
+  paint();
+  // The title changes when a field is chosen; the coordinates arrive a moment later
+  // with the new data, so the headline and RA readout are watched too.
+  const watch = new MutationObserver(() => requestAnimationFrame(turn));
+  [document.querySelector('title'), $('briefing-headline'), $('kv-ra')].forEach((el) => {
+    if (el) watch.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
+
+const V6_LOGO_SCALE = 0.36; // sphere radius / logo canvas size (canvas 88px, sphere 64px)
+let v6IntroRun = 0;
+function v6PlayIntro() {
+  const run = ++v6IntroRun;
+  const reduce = V6_REDUCED_MOTION.matches;
+  const opener = document.activeElement;
+  let ov = $('v6-intro');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'v6-intro';
+    ov.className = 'v6-intro';
+    ov.innerHTML = '<canvas class="v6-intro-sphere" aria-hidden="true"></canvas>' +
+      '<button type="button" class="btn btn-ghost v6-intro-skip">Skip intro</button>' +
+      '<div class="v6-intro-caps" aria-live="polite">' +
+      '<p class="v6-cap">Every six months, SPHEREx photographs the entire sky.</p>' +
+      '<p class="v6-cap">In 102 colours of infrared light.</p>' +
+      '<p class="v6-cap">SPHERExLens shows you what changed.<small class="v6-cap-count"></small></p></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.v6-intro-skip').addEventListener('click', () => v6EndIntro());
+  }
+  ov.hidden = false;
+  ov.classList.remove('leaving');
+  ov.querySelector('canvas').style.transform = '';
+  document.body.classList.add('v6-intro-on');
+  ov._opener = opener;
+  const caps = [...ov.querySelectorAll('.v6-cap')];
+  const canvas = ov.querySelector('canvas');
+  // The field count comes from the loaded target list when the last caption shows.
+  const fillCount = () => {
+    const n = [...($('target-select')?.options || [])].filter((o) => o.value && !o.disabled).length;
+    ov.querySelector('.v6-cap-count').textContent = n > 1 ? `${n} patches of sky, compared photo against photo.` : '';
+  };
+  ov.querySelector('.v6-intro-skip').focus({ preventScroll: true });
+  if (reduce) {
+    // No motion: one still frame with the last caption until the visitor continues.
+    fillCount();
+    caps.forEach((c, i) => c.classList.toggle('show', i === caps.length - 1));
+    v6Sphere.draw(canvas, { scale: 0.3, cyFrac: 0.43, rings: 1, ...v6Sphere.faceField(v6CurrentField()) });
+    return;
+  }
+  const t0 = performance.now();
+  const T = { c1: 0.4, c2: 2.4, c3: 4.5, end: 7.4 };
+  const step = (now) => {
+    if (run !== v6IntroRun) return;
+    const t = (now - t0) / 1000;
+    caps[0].classList.toggle('show', t > T.c1 && t < T.c2 - 0.3);
+    caps[1].classList.toggle('show', t > T.c2 && t < T.c3 - 0.3);
+    if (t > T.c3 && !caps[2].classList.contains('show')) fillCount();
+    caps[2].classList.toggle('show', t > T.c3);
+    const scan = Math.max(0, Math.min(1, (t - 0.9) / 4.1));
+    const y0 = v6Sphere.YAW0 + Math.PI * 2;
+    let yaw = v6Sphere.YAW0 + scan * Math.PI * 2, pitch = 0.3;
+    if (scan >= 1) {
+      const face = v6Sphere.faceField(v6CurrentField(), y0);
+      const e0 = Math.min(1, Math.max(0, (t - 5.0) / 1.6)), e = e0 * e0 * (3 - 2 * e0);
+      yaw = y0 + e * (face.yaw - y0); pitch = 0.3 + e * (face.pitch - 0.3);
+    }
+    v6Sphere.draw(canvas, { scale: 0.3, cyFrac: 0.43, rings: 1, yaw, pitch, scan });
+    if (t < T.end) requestAnimationFrame(step); else v6EndIntro();
+  };
+  requestAnimationFrame(step);
+}
+
+// End of the intro: the sphere flies into the rail logo slot, then the page shows (spec P8, draft v6.1).
+function v6EndIntro() {
+  v6IntroRun++;
+  const ov = $('v6-intro');
+  if (!ov || ov.hidden || ov.classList.contains('leaving')) return;
+  try { localStorage.setItem(V6_INTRO_KEY, '1'); } catch (e) { /* private mode */ }
+  const back = ov._opener;
+  ov._opener = null;
+  const canvas = ov.querySelector('canvas');
+  const finish = () => {
+    ov.hidden = true;
+    ov.classList.remove('leaving');
+    canvas.style.transform = '';
+    canvas.style.transformOrigin = '';
+    document.body.classList.remove('v6-intro-on');
+    if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
+  };
+  const logo = document.querySelector('.rail-brand .v6-logo');
+  const lr = logo ? logo.getBoundingClientRect() : null;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  if (V6_REDUCED_MOTION.matches || !lr || !lr.width || !W || !H) { finish(); return; }
+  // Same geometry as the intro draw: centre (W/2, 0.43H), radius 0.3*min(W,H); logo radius V6_LOGO_SCALE*size.
+  const cx = W / 2, cy = H * 0.43, r = Math.min(W, H) * 0.3;
+  const s = (Math.min(lr.width, lr.height) * V6_LOGO_SCALE) / r;
+  const dx = lr.left + lr.width / 2 - cx, dy = lr.top + lr.height / 2 - cy;
+  canvas.style.transformOrigin = `${cx}px ${cy}px`;
+  ov.classList.add('leaving');
+  requestAnimationFrame(() => { canvas.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`; });
+  setTimeout(finish, 950);
+}
+
+function v6Intro() {
+  // "Replay intro" in the more menu
+  const list = document.querySelector('#more-menu .more-menu-list');
+  if (list) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'more-menu-item';
+    b.textContent = 'Replay intro';
+    b.addEventListener('click', () => { $('more-menu')?.removeAttribute('open'); v6PlayIntro(); });
+    list.prepend(b);
+  }
+  document.addEventListener('keydown', (e) => {
+    const ov = $('v6-intro');
+    if (!ov || ov.hidden) return;
+    if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); v6EndIntro(); }
+  }, true);
+  // Plays on every page load, as in the draft; never under reduced motion, never in a shared deep link.
+  const deepLink = /[?&](target|ra|dec)=/.test(window.location.search);
+  if (!V6_REDUCED_MOTION.matches && !deepLink) v6PlayIntro();
+}
+
+// Runs after every declaration above; init() resumes only after this script ends.
+initV6Presentation();
