@@ -8808,6 +8808,87 @@ function v6Logo() {
 }
 
 const V6_LOGO_SCALE = 0.36; // sphere radius / logo canvas size (canvas 88px, sphere 64px)
+// Intro look (owner's "SPHEREx Lens" prototype): a see-through celestial sphere whose
+// dots take the infrared rainbow by latitude, painted by a 102-band scanner. The rail
+// logo keeps v6Sphere's look; only the intro uses this renderer. Same geometry as
+// v6Sphere at scale 0.3 / cyFrac 0.43, so the fly-to-logo maths in v6EndIntro holds.
+const v6IntroSky = (() => {
+  const TAU = Math.PI * 2, SCAN_AT = 0.32, YAW0 = 1.2;
+  const rad = (d) => d * Math.PI / 180;
+  const vec = (ra, dec) => [Math.cos(rad(dec)) * Math.cos(rad(ra)), Math.sin(rad(dec)), Math.cos(rad(dec)) * Math.sin(rad(ra))];
+  const SPEC = ['#6B5BFF', '#3E8BFF', '#33D1E6', '#7CF29A', '#FFE45C', '#FF9F43', '#FF5A5F', '#C2185B']
+    .map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+  const spec = (t) => { t = Math.max(0, Math.min(0.9999, t)) * (SPEC.length - 1); const i = Math.floor(t), f = t - i, a = SPEC[i], b = SPEC[i + 1]; return [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * f); };
+  const P = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < 1700; i++) {
+    const y = 1 - (i / 1699) * 2, r = Math.sqrt(1 - y * y), t = golden * i;
+    P.push({ v: [Math.cos(t) * r, y, Math.sin(t) * r], s: 0.9, mw: 0 });
+  }
+  const n = vec(192.86, 27.13);
+  let u = [n[1], -n[0], 0]; const ul = Math.hypot(...u); u = u.map((a) => a / ul);
+  const w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(TAU * rnd());
+  for (let i = 0; i < 1100; i++) {
+    const th = rnd() * TAU, off = gauss() * 0.09;
+    let v = [0, 1, 2].map((k) => Math.cos(th) * u[k] + Math.sin(th) * w[k] + off * n[k]);
+    const l = Math.hypot(...v); v = v.map((a) => a / l);
+    P.push({ v, s: 0.6 + rnd() * 0.9, mw: 1 });
+  }
+  P.forEach((p) => { p.al = Math.atan2(p.v[0], p.v[2]); p.c = spec((p.v[1] + 1) / 2); });
+  return function draw(canvas, o) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!W || !H) return;
+    if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
+    if (canvas.height !== Math.round(H * dpr)) canvas.height = Math.round(H * dpr);
+    const g = canvas.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H * 0.43, r = Math.min(W, H) * 0.3;
+    const yaw = o.yaw ?? YAW0, pitch = o.pitch ?? 0.3, scan = o.scan ?? 1, R = scan * TAU;
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const proj = (v) => { const x1 = v[0] * cyw - v[2] * syw, z1 = v[0] * syw + v[2] * cyw; return [x1, v[1] * cp - z1 * sp, v[1] * sp + z1 * cp]; };
+    // a faint atmosphere and the sphere's edge
+    const halo = g.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 1.35);
+    halo.addColorStop(0, 'rgba(107,91,255,0.10)'); halo.addColorStop(1, 'rgba(107,91,255,0)');
+    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, r * 1.35, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(222,229,250,0.10)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+    // the sky: unscanned dots are grey, scanned ones glow in their band colour, then settle
+    for (const p of P) {
+      const [x, y, z] = proj(p.v);
+      const d = (((p.al - YAW0 - SCAN_AT) % TAU) + TAU) % TAU;
+      const painted = scan >= 1 || R >= d, front = z > 0;
+      let a = front ? 0.35 + 0.65 * z : 0.07 + 0.06 * (1 + z), col;
+      if (painted) {
+        const fresh = scan >= 1 ? 0 : Math.max(0, 1 - (R - d) * 0.55);
+        const base = p.mw ? [236, 239, 248] : p.c, mix = p.mw ? 0.3 : 0.82;
+        col = base.map((c, k) => (c * mix + 236 * (1 - mix)) * (1 - fresh) + p.c[k] * fresh);
+        a *= p.mw ? 0.85 : 0.75; a = Math.min(1, a + fresh * 0.8);
+      } else { col = [150, 160, 200]; a *= 0.35; }
+      const s = p.s * (p.mw ? 0.8 : 1.1) * (front ? 1 + z * 0.6 : 0.7) * (r / 260);
+      g.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a})`;
+      g.fillRect(cx + x * r - s / 2, cy - y * r - s / 2, s * 1.4 + 0.4, s * 1.4 + 0.4);
+    }
+    // the scanner: 102 coloured segments along the leading meridian, one per SPHEREx band
+    if (scan > 0 && scan < 1) {
+      const pv = (v) => [v[0], v[1] * cp - v[2] * sp, v[1] * sp + v[2] * cp];
+      g.lineWidth = Math.max(3, r / 60); g.lineCap = 'butt'; g.shadowBlur = r / 14;
+      for (let i = 0; i < 102; i++) {
+        const l0 = -Math.PI / 2 + Math.PI * i / 102, l1 = -Math.PI / 2 + Math.PI * (i + 0.8) / 102;
+        const A = pv([Math.cos(l0) * Math.sin(SCAN_AT), Math.sin(l0), Math.cos(l0) * Math.cos(SCAN_AT)]);
+        const B = pv([Math.cos(l1) * Math.sin(SCAN_AT), Math.sin(l1), Math.cos(l1) * Math.cos(SCAN_AT)]);
+        const c = spec(i / 101);
+        g.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${A[2] > 0 ? 0.95 : 0.18})`; g.shadowColor = g.strokeStyle;
+        g.beginPath(); g.moveTo(cx + A[0] * r, cy - A[1] * r); g.lineTo(cx + B[0] * r, cy - B[1] * r); g.stroke();
+      }
+      g.shadowBlur = 0;
+    }
+  };
+})();
+
 let v6IntroRun = 0;
 function v6PlayIntro() {
   const run = ++v6IntroRun;
@@ -8844,7 +8925,7 @@ function v6PlayIntro() {
     // No motion: one still frame with the last caption until the visitor continues.
     fillCount();
     caps.forEach((c, i) => c.classList.toggle('show', i === caps.length - 1));
-    v6Sphere.draw(canvas, { scale: 0.3, cyFrac: 0.43, rings: 1, ...v6Sphere.faceField(v6CurrentField()) });
+    v6IntroSky(canvas, { ...v6Sphere.faceField(v6CurrentField()) });
     return;
   }
   const t0 = performance.now();
@@ -8864,7 +8945,7 @@ function v6PlayIntro() {
       const e0 = Math.min(1, Math.max(0, (t - 5.0) / 1.6)), e = e0 * e0 * (3 - 2 * e0);
       yaw = y0 + e * (face.yaw - y0); pitch = 0.3 + e * (face.pitch - 0.3);
     }
-    v6Sphere.draw(canvas, { scale: 0.3, cyFrac: 0.43, rings: 1, yaw, pitch, scan });
+    v6IntroSky(canvas, { yaw, pitch, scan });
     if (t < T.end) requestAnimationFrame(step); else v6EndIntro();
   };
   requestAnimationFrame(step);

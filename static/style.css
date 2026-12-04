@@ -5334,3 +5334,44 @@ body[data-uimode="expert"] .coverage-row { margin-top: 6px; gap: 10px; }
   body[data-uimode] .brand-name { font-size: 19px; }
   body[data-uimode] .chrome .segmented .seg { padding: 0 9px; }
 }
+
+/* ============================================================================
+   Intro, prototype look: night-ink sky, see-through rainbow sphere (drawn by
+   v6IntroSky in app.js), light serif captions that rise as they appear.
+   Only the intro overlay changes; the rail logo and the app keep V6.
+   ========================================================================== */
+.v6-intro { background-color: #090e24; color: #eceff8; }
+.v6-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, #0d1433 0%, #090e24 60%, #060a1a 100%);
+  transition: opacity 900ms ease;
+}
+.v6-intro.leaving::before { opacity: 0; }
+.v6-intro .v6-cap {
+  font-family: "Newsreader", var(--font-display);
+  font-weight: 300;
+  color: #eceff8;
+  transform: translate(-50%, 6px);
+}
+.v6-intro .v6-cap.show { transform: translate(-50%, 0); }
+.v6-intro .v6-cap small { font-family: "Schibsted Grotesk", var(--font-ui); color: #a1aacb; }
+.v6-intro .v6-intro-skip {
+  min-height: 0;
+  height: auto;
+  padding: 7px 14px;
+  border: 1px solid rgba(222, 229, 250, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #a1aacb;
+  font: 400 13.5px/1.2 "Schibsted Grotesk", var(--font-ui);
+  box-shadow: none;
+}
+.v6-intro .v6-intro-skip:hover { color: #eceff8; border-color: rgba(222, 229, 250, 0.34); }
+.v6-intro .v6-intro-skip:focus-visible { outline: 1px solid rgba(236, 239, 248, 0.55); outline-offset: 3px; }
+/* the see-through sphere fades as it flies home, so the V6 logo takes over */
+.v6-intro.leaving .v6-intro-sphere { opacity: 0; transition: transform 900ms cubic-bezier(.55, 0, .2, 1), opacity 900ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .v6-intro .v6-cap { transition: opacity 700ms ease, transform 900ms cubic-bezier(.2, .7, .2, 1); }
+}
