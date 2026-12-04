@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0720">
   <title>SPHERExLens — Discovery Triage</title>
   <meta name="description" content="Discovery triage portal for NASA/IPAC IRSA SPHEREx DR1 multi-epoch infrared difference imaging, ZOGY source detection, spectral classification, and citizen-science vetting.">
   <meta property="og:title" content="SPHERExLens — Discovery Triage">
@@ -10,7 +11,7 @@
   <link rel="icon" href="assets/icons/logo-spherex-lens.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&display=swap">
   <script>
     (function () {
       try {
@@ -28,7 +29,8 @@
     <!-- ===================== slim M3 navigation rail ===================== -->
     <aside class="m3-rail" aria-label="Primary workbench navigation">
       <div class="rail-brand" title="SPHERExLens — NASA/IPAC IRSA SPHEREx DR1">
-        <img class="brand-logo" src="assets/icons/logo-spherex-lens.svg" alt="SPHERExLens" width="24" height="24">
+        <img class="brand-logo" src="assets/icons/logo-spherex-lens.svg" alt="SPHERExLens" width="40" height="40">
+        <span class="brand-wordmark" aria-hidden="true">SPHEREx<br>Lens</span>
       </div>
 
       <nav class="rail-nav">
@@ -180,6 +182,7 @@
             </div>
           </details>
         </div>
+        <div class="bandswrap" aria-hidden="true"><div class="bands"></div></div>
       </header>
       <p id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
@@ -460,13 +463,14 @@
               <span class="legend-item"><i class="sw sw-newast" aria-hidden="true"></i> New asteroid?</span>
             </div>
 
-            <div class="det-strip" id="det-strip" hidden>
-              <div class="det-strip-head">
-                <span id="det-strip-caption">Detections</span>
-                <button type="button" class="det-strip-all" id="det-strip-all">Open full table</button>
-              </div>
-              <ol class="det-strip-list" id="det-strip-list" aria-labelledby="det-strip-caption"></ol>
+          </div>
+
+          <div class="det-strip" id="det-strip" hidden>
+            <div class="det-strip-head">
+              <span id="det-strip-caption">Detections</span>
+              <button type="button" class="det-strip-all" id="det-strip-all">Open full table</button>
             </div>
+            <ol class="det-strip-list" id="det-strip-list" aria-labelledby="det-strip-caption"></ol>
           </div>
 
           <aside class="panel verdict-col" aria-label="Triage verdict">
